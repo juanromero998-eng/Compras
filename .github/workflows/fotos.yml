@@ -25,6 +25,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - run: python scripts/fotos_frescos.py
       - run: python scripts/fotos.py
         env:
           FOTOS_MAX: ${{ github.event.inputs.max || '5000' }}

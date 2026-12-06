@@ -1,0 +1,834 @@
+[
+{
+"id": "f:banana",
+"n": "Banana",
+"g": "Frutas",
+"u": "kg",
+"src": "carrefour",
+"q": "Banana x kg"
+},
+{
+"id": "f:manzana-roja",
+"n": "Manzana roja",
+"g": "Frutas",
+"u": "kg",
+"src": "carrefour",
+"q": "Manzana roja x kg"
+},
+{
+"id": "f:manzana-verde",
+"n": "Manzana verde",
+"g": "Frutas",
+"u": "kg",
+"src": "carrefour",
+"q": "Manzana verde x kg"
+},
+{
+"id": "f:naranja",
+"n": "Naranja",
+"g": "Frutas",
+"u": "kg",
+"src": "carrefour",
+"q": "Naranja x kg"
+},
+{
+"id": "f:mandarina",
+"n": "Mandarina",
+"g": "Frutas",
+"u": "kg",
+"src": "carrefour",
+"q": "Mandarina x kg"
+},
+{
+"id": "f:limon",
+"n": "Limón",
+"g": "Frutas",
+"u": "kg",
+"src": "carrefour",
+"q": "Limón x kg"
+},
+{
+"id": "f:pera",
+"n": "Pera",
+"g": "Frutas",
+"u": "kg",
+"src": "carrefour",
+"q": "Pera x kg"
+},
+{
+"id": "f:durazno",
+"n": "Durazno",
+"g": "Frutas",
+"u": "kg",
+"src": "carrefour",
+"q": "Durazno x kg"
+},
+{
+"id": "f:ciruela",
+"n": "Ciruela",
+"g": "Frutas",
+"u": "kg",
+"src": "carrefour",
+"q": "Ciruela x kg"
+},
+{
+"id": "f:uva",
+"n": "Uva",
+"g": "Frutas",
+"u": "kg",
+"src": "carrefour",
+"q": "Uva x kg"
+},
+{
+"id": "f:frutilla",
+"n": "Frutilla",
+"g": "Frutas",
+"u": "kg",
+"src": "carrefour",
+"q": "Frutilla x kg"
+},
+{
+"id": "f:kiwi",
+"n": "Kiwi",
+"g": "Frutas",
+"u": "kg",
+"src": "carrefour",
+"q": "Kiwi x kg"
+},
+{
+"id": "f:anana",
+"n": "Ananá",
+"g": "Frutas",
+"u": "u",
+"src": "carrefour",
+"q": "Ananá"
+},
+{
+"id": "f:melon",
+"n": "Melón",
+"g": "Frutas",
+"u": "u",
+"src": "carrefour",
+"q": "Melón"
+},
+{
+"id": "f:sandia",
+"n": "Sandía",
+"g": "Frutas",
+"u": "kg",
+"src": "carrefour",
+"q": "Sandía x kg"
+},
+{
+"id": "f:palta",
+"n": "Palta",
+"g": "Frutas",
+"u": "u",
+"src": "carrefour",
+"q": "Palta"
+},
+{
+"id": "f:pomelo",
+"n": "Pomelo",
+"g": "Frutas",
+"u": "kg",
+"src": "carrefour",
+"q": "Pomelo x kg"
+},
+{
+"id": "f:damasco",
+"n": "Damasco",
+"g": "Frutas",
+"u": "kg",
+"src": "carrefour",
+"q": "Damasco x kg"
+},
+{
+"id": "f:cereza",
+"n": "Cereza",
+"g": "Frutas",
+"u": "kg",
+"src": "carrefour",
+"q": "Cereza x kg"
+},
+{
+"id": "f:arandanos",
+"n": "Arándanos",
+"g": "Frutas",
+"u": "u",
+"src": "carrefour",
+"q": "Arándanos"
+},
+{
+"id": "f:papa",
+"n": "Papa",
+"g": "Verduras",
+"u": "kg",
+"src": "carrefour",
+"q": "Papa x kg"
+},
+{
+"id": "f:batata",
+"n": "Batata",
+"g": "Verduras",
+"u": "kg",
+"src": "carrefour",
+"q": "Batata x kg"
+},
+{
+"id": "f:cebolla",
+"n": "Cebolla",
+"g": "Verduras",
+"u": "kg",
+"src": "carrefour",
+"q": "Cebolla x kg"
+},
+{
+"id": "f:cebolla-morada",
+"n": "Cebolla morada",
+"g": "Verduras",
+"u": "kg",
+"src": "carrefour",
+"q": "Cebolla morada x kg"
+},
+{
+"id": "f:zanahoria",
+"n": "Zanahoria",
+"g": "Verduras",
+"u": "kg",
+"src": "carrefour",
+"q": "Zanahoria x kg"
+},
+{
+"id": "f:tomate",
+"n": "Tomate",
+"g": "Verduras",
+"u": "kg",
+"src": "carrefour",
+"q": "Tomate x kg"
+},
+{
+"id": "f:tomate-perita",
+"n": "Tomate perita",
+"g": "Verduras",
+"u": "kg",
+"src": "carrefour",
+"q": "Tomate perita x kg"
+},
+{
+"id": "f:lechuga",
+"n": "Lechuga",
+"g": "Verduras",
+"u": "kg",
+"src": "carrefour",
+"q": "Lechuga x kg"
+},
+{
+"id": "f:zapallito",
+"n": "Zapallito",
+"g": "Verduras",
+"u": "kg",
+"src": "carrefour",
+"q": "Zapallito x kg"
+},
+{
+"id": "f:zapallo-anco",
+"n": "Zapallo anco",
+"g": "Verduras",
+"u": "kg",
+"src": "carrefour",
+"q": "Zapallo anco x kg"
+},
+{
+"id": "f:calabaza",
+"n": "Calabaza",
+"g": "Verduras",
+"u": "kg",
+"src": "carrefour",
+"q": "Calabaza x kg"
+},
+{
+"id": "f:berenjena",
+"n": "Berenjena",
+"g": "Verduras",
+"u": "kg",
+"src": "carrefour",
+"q": "Berenjena x kg"
+},
+{
+"id": "f:morron-rojo",
+"n": "Morrón rojo",
+"g": "Verduras",
+"u": "kg",
+"src": "carrefour",
+"q": "Morrón rojo x kg"
+},
+{
+"id": "f:morron-verde",
+"n": "Morrón verde",
+"g": "Verduras",
+"u": "kg",
+"src": "carrefour",
+"q": "Morrón verde x kg"
+},
+{
+"id": "f:pepino",
+"n": "Pepino",
+"g": "Verduras",
+"u": "kg",
+"src": "carrefour",
+"q": "Pepino x kg"
+},
+{
+"id": "f:choclo",
+"n": "Choclo",
+"g": "Verduras",
+"u": "u",
+"src": "carrefour",
+"q": "Choclo"
+},
+{
+"id": "f:ajo",
+"n": "Ajo",
+"g": "Verduras",
+"u": "u",
+"src": "carrefour",
+"q": "Ajo"
+},
+{
+"id": "f:brocoli",
+"n": "Brócoli",
+"g": "Verduras",
+"u": "u",
+"src": "carrefour",
+"q": "Brócoli"
+},
+{
+"id": "f:coliflor",
+"n": "Coliflor",
+"g": "Verduras",
+"u": "u",
+"src": "carrefour",
+"q": "Coliflor"
+},
+{
+"id": "f:repollo",
+"n": "Repollo",
+"g": "Verduras",
+"u": "kg",
+"src": "carrefour",
+"q": "Repollo x kg"
+},
+{
+"id": "f:acelga",
+"n": "Acelga",
+"g": "Verduras",
+"u": "u",
+"src": "carrefour",
+"q": "Acelga"
+},
+{
+"id": "f:espinaca",
+"n": "Espinaca",
+"g": "Verduras",
+"u": "u",
+"src": "carrefour",
+"q": "Espinaca"
+},
+{
+"id": "f:remolacha",
+"n": "Remolacha",
+"g": "Verduras",
+"u": "kg",
+"src": "carrefour",
+"q": "Remolacha x kg"
+},
+{
+"id": "f:puerro",
+"n": "Puerro",
+"g": "Verduras",
+"u": "u",
+"src": "carrefour",
+"q": "Puerro"
+},
+{
+"id": "f:apio",
+"n": "Apio",
+"g": "Verduras",
+"u": "u",
+"src": "carrefour",
+"q": "Apio"
+},
+{
+"id": "f:champinones",
+"n": "Champiñones",
+"g": "Verduras",
+"u": "kg",
+"src": "carrefour",
+"q": "Champiñones x kg"
+},
+{
+"id": "f:rucula",
+"n": "Rúcula",
+"g": "Verduras",
+"u": "u",
+"src": "carrefour",
+"q": "Rúcula"
+},
+{
+"id": "f:verdeo",
+"n": "Verdeo",
+"g": "Verduras",
+"u": "u",
+"src": "carrefour",
+"q": "Verdeo"
+},
+{
+"id": "f:perejil",
+"n": "Perejil",
+"g": "Verduras",
+"u": "u",
+"src": "carrefour",
+"q": "Perejil"
+},
+{
+"id": "f:huevos-docena",
+"n": "Huevos (docena)",
+"g": "Verduras",
+"u": "u",
+"src": "carrefour",
+"q": "Huevos"
+},
+{
+"id": "f:asado",
+"n": "Asado",
+"g": "Carne vacuna",
+"u": "kg",
+"src": "res",
+"q": "Asado"
+},
+{
+"id": "f:vacio",
+"n": "Vacío",
+"g": "Carne vacuna",
+"u": "kg",
+"src": "res",
+"q": "Vacío"
+},
+{
+"id": "f:matambre",
+"n": "Matambre",
+"g": "Carne vacuna",
+"u": "kg",
+"src": "res",
+"q": "Matambre"
+},
+{
+"id": "f:entrana",
+"n": "Entraña",
+"g": "Carne vacuna",
+"u": "kg",
+"src": "res",
+"q": "Entraña"
+},
+{
+"id": "f:bife-de-chorizo",
+"n": "Bife de chorizo",
+"g": "Carne vacuna",
+"u": "kg",
+"src": "res",
+"q": "Bife de chorizo"
+},
+{
+"id": "f:bife-ancho",
+"n": "Bife ancho",
+"g": "Carne vacuna",
+"u": "kg",
+"src": "res",
+"q": "Bife ancho"
+},
+{
+"id": "f:ojo-de-bife",
+"n": "Ojo de bife",
+"g": "Carne vacuna",
+"u": "kg",
+"src": "res",
+"q": "Ojo de bife"
+},
+{
+"id": "f:lomo",
+"n": "Lomo",
+"g": "Carne vacuna",
+"u": "kg",
+"src": "res",
+"q": "Lomo"
+},
+{
+"id": "f:cuadril",
+"n": "Cuadril",
+"g": "Carne vacuna",
+"u": "kg",
+"src": "res",
+"q": "Cuadril"
+},
+{
+"id": "f:colita-de-cuadril",
+"n": "Colita de cuadril",
+"g": "Carne vacuna",
+"u": "kg",
+"src": "res",
+"q": "Colita de cuadril"
+},
+{
+"id": "f:peceto",
+"n": "Peceto",
+"g": "Carne vacuna",
+"u": "kg",
+"src": "res",
+"q": "Peceto"
+},
+{
+"id": "f:nalga",
+"n": "Nalga",
+"g": "Carne vacuna",
+"u": "kg",
+"src": "res",
+"q": "Nalga"
+},
+{
+"id": "f:bola-de-lomo",
+"n": "Bola de lomo",
+"g": "Carne vacuna",
+"u": "kg",
+"src": "res",
+"q": "Bola de lomo"
+},
+{
+"id": "f:cuadrada",
+"n": "Cuadrada",
+"g": "Carne vacuna",
+"u": "kg",
+"src": "res",
+"q": "Cuadrada"
+},
+{
+"id": "f:paleta",
+"n": "Paleta",
+"g": "Carne vacuna",
+"u": "kg",
+"src": "res",
+"q": "Paleta"
+},
+{
+"id": "f:roast-beef",
+"n": "Roast beef",
+"g": "Carne vacuna",
+"u": "kg",
+"src": "res",
+"q": "Roast beef"
+},
+{
+"id": "f:osobuco",
+"n": "Osobuco",
+"g": "Carne vacuna",
+"u": "kg",
+"src": "res",
+"q": "Osobuco"
+},
+{
+"id": "f:tapa-de-asado",
+"n": "Tapa de asado",
+"g": "Carne vacuna",
+"u": "kg",
+"src": "res",
+"q": "Tapa de asado"
+},
+{
+"id": "f:falda",
+"n": "Falda",
+"g": "Carne vacuna",
+"u": "kg",
+"src": "res",
+"q": "Falda"
+},
+{
+"id": "f:carne-picada",
+"n": "Carne picada",
+"g": "Carne vacuna",
+"u": "kg",
+"src": "res",
+"q": "Carne picada"
+},
+{
+"id": "f:carne-picada-especial",
+"n": "Carne picada especial",
+"g": "Carne vacuna",
+"u": "kg",
+"src": "res",
+"q": "Carne picada especial"
+},
+{
+"id": "f:milanesas-de-carne",
+"n": "Milanesas de carne",
+"g": "Carne vacuna",
+"u": "kg",
+"src": "res",
+"q": "Milanesas de carne"
+},
+{
+"id": "f:hamburguesas-caseras",
+"n": "Hamburguesas caseras",
+"g": "Carne vacuna",
+"u": "kg",
+"src": "res",
+"q": "Hamburguesas caseras"
+},
+{
+"id": "f:pollo-entero",
+"n": "Pollo entero",
+"g": "Pollo",
+"u": "kg",
+"src": "res",
+"q": "Pollo entero"
+},
+{
+"id": "f:pechuga-de-pollo",
+"n": "Pechuga de pollo",
+"g": "Pollo",
+"u": "kg",
+"src": "res",
+"q": "Pechuga de pollo"
+},
+{
+"id": "f:suprema-de-pollo",
+"n": "Suprema de pollo",
+"g": "Pollo",
+"u": "kg",
+"src": "res",
+"q": "Suprema de pollo"
+},
+{
+"id": "f:pata-muslo",
+"n": "Pata muslo",
+"g": "Pollo",
+"u": "kg",
+"src": "res",
+"q": "Pata muslo"
+},
+{
+"id": "f:alitas-de-pollo",
+"n": "Alitas de pollo",
+"g": "Pollo",
+"u": "kg",
+"src": "res",
+"q": "Alitas de pollo"
+},
+{
+"id": "f:milanesas-de-pollo",
+"n": "Milanesas de pollo",
+"g": "Pollo",
+"u": "kg",
+"src": "res",
+"q": "Milanesas de pollo"
+},
+{
+"id": "f:hamburguesas-de-pollo",
+"n": "Hamburguesas de pollo",
+"g": "Pollo",
+"u": "kg",
+"src": "res",
+"q": "Hamburguesas de pollo"
+},
+{
+"id": "f:bondiola-de-cerdo",
+"n": "Bondiola de cerdo",
+"g": "Cerdo",
+"u": "kg",
+"src": "res",
+"q": "Bondiola de cerdo"
+},
+{
+"id": "f:carre-de-cerdo",
+"n": "Carré de cerdo",
+"g": "Cerdo",
+"u": "kg",
+"src": "res",
+"q": "Carré de cerdo"
+},
+{
+"id": "f:costillitas-de-cerdo",
+"n": "Costillitas de cerdo",
+"g": "Cerdo",
+"u": "kg",
+"src": "res",
+"q": "Costillitas de cerdo"
+},
+{
+"id": "f:matambre-de-cerdo",
+"n": "Matambre de cerdo",
+"g": "Cerdo",
+"u": "kg",
+"src": "res",
+"q": "Matambre de cerdo"
+},
+{
+"id": "f:pechito-de-cerdo",
+"n": "Pechito de cerdo",
+"g": "Cerdo",
+"u": "kg",
+"src": "res",
+"q": "Pechito de cerdo"
+},
+{
+"id": "f:solomillo-de-cerdo",
+"n": "Solomillo de cerdo",
+"g": "Cerdo",
+"u": "kg",
+"src": "res",
+"q": "Solomillo de cerdo"
+},
+{
+"id": "f:chorizo",
+"n": "Chorizo",
+"g": "Embutidos y achuras",
+"u": "kg",
+"src": "res",
+"q": "Chorizo"
+},
+{
+"id": "f:morcilla",
+"n": "Morcilla",
+"g": "Embutidos y achuras",
+"u": "kg",
+"src": "res",
+"q": "Morcilla"
+},
+{
+"id": "f:salchicha-parrillera",
+"n": "Salchicha parrillera",
+"g": "Embutidos y achuras",
+"u": "kg",
+"src": "res",
+"q": "Salchicha parrillera"
+},
+{
+"id": "f:chinchulines",
+"n": "Chinchulines",
+"g": "Embutidos y achuras",
+"u": "kg",
+"src": "res",
+"q": "Chinchulines"
+},
+{
+"id": "f:mollejas",
+"n": "Mollejas",
+"g": "Embutidos y achuras",
+"u": "kg",
+"src": "res",
+"q": "Mollejas"
+},
+{
+"id": "f:rinon",
+"n": "Riñón",
+"g": "Embutidos y achuras",
+"u": "kg",
+"src": "res",
+"q": "Riñón"
+},
+{
+"id": "f:higado",
+"n": "Hígado",
+"g": "Embutidos y achuras",
+"u": "kg",
+"src": "res",
+"q": "Hígado"
+},
+{
+"id": "f:merluza-filet",
+"n": "Merluza (filet)",
+"g": "Pescado",
+"u": "kg",
+"src": "carrefour",
+"q": "Merluza x kg"
+},
+{
+"id": "f:salmon",
+"n": "Salmón",
+"g": "Pescado",
+"u": "kg",
+"src": "carrefour",
+"q": "Salmón x kg"
+},
+{
+"id": "f:langostinos",
+"n": "Langostinos",
+"g": "Pescado",
+"u": "kg",
+"src": "carrefour",
+"q": "Langostinos x kg"
+},
+{
+"id": "f:abadejo",
+"n": "Abadejo",
+"g": "Pescado",
+"u": "kg",
+"src": "carrefour",
+"q": "Abadejo x kg"
+},
+{
+"id": "f:jamon-cocido",
+"n": "Jamón cocido",
+"g": "Fiambrería",
+"u": "kg",
+"src": "carrefour",
+"q": "Jamón cocido x kg"
+},
+{
+"id": "f:jamon-crudo",
+"n": "Jamón crudo",
+"g": "Fiambrería",
+"u": "kg",
+"src": "carrefour",
+"q": "Jamón crudo x kg"
+},
+{
+"id": "f:queso-de-maquina",
+"n": "Queso de máquina",
+"g": "Fiambrería",
+"u": "kg",
+"src": "carrefour",
+"q": "Queso de máquina x kg"
+},
+{
+"id": "f:queso-cremoso",
+"n": "Queso cremoso",
+"g": "Fiambrería",
+"u": "kg",
+"src": "carrefour",
+"q": "Queso cremoso x kg"
+},
+{
+"id": "f:salame",
+"n": "Salame",
+"g": "Fiambrería",
+"u": "kg",
+"src": "carrefour",
+"q": "Salame x kg"
+},
+{
+"id": "f:mortadela",
+"n": "Mortadela",
+"g": "Fiambrería",
+"u": "kg",
+"src": "carrefour",
+"q": "Mortadela x kg"
+},
+{
+"id": "f:queso-rallado",
+"n": "Queso rallado",
+"g": "Fiambrería",
+"u": "kg",
+"src": "carrefour",
+"q": "Queso rallado x kg"
+}
+]
