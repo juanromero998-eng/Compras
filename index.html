@@ -155,6 +155,27 @@ label{display:block;font-size:13px;color:var(--mute);margin-bottom:4px}
   <div class="mt num" id="hmes" style="font-family:Inter,sans-serif"></div>
   <div id="hlist"></div>
 </section>
+<style>
+.inf{margin-top:26px;background:var(--paper);color:var(--ink);border-radius:18px;padding:16px;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.inf h2{margin:0;font-size:20px}.inf .lead{font-size:14px;color:var(--mute);margin:2px 0 12px}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.kpi{border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.kpi span{display:block;font-size:13px;color:var(--mute)}.kpi b{font-size:clamp(30px,9vw,40px);line-height:1.05}.kpi small{display:block;font-size:12px;color:var(--mute)}
+.up{color:var(--acc)}.dn{color:light-dark(#1f7a4a,#6fd39b)}
+.inf .fig{position:relative;height:200px;margin:14px 0 4px}.inf .fig svg{position:absolute;inset:0;width:100%;height:100%}
+.inf h3{font-size:15px;margin:14px 0 4px}
+.months{display:flex;flex-wrap:wrap;gap:6px;font-size:13px}.months span{border:1px solid var(--line);border-radius:10px;padding:4px 8px}
+.pr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:9px 0;border-top:1px dashed var(--line)}
+.pr .n{font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pr .d{font-size:13px;color:var(--mute)}
+.pr .v{grid-row:1/3;grid-column:2;align-self:center;font-size:20px;font-weight:700}
+.inf .more{color:var(--acc);font-weight:500;width:100%}
+.inf .empty{color:var(--mute);padding:8px 0}
+</style>
+<section class="inf" id="inf">
+  <h2>Mi inflación</h2>
+  <div class="lead">Calculada con los precios que pagaste en tus compras cerradas, ponderada por lo que gastás en cada producto.</div>
+  <div id="infbody"></div>
+</section>
 <section class="acct" id="acct" hidden>
   <h3>Tus datos</h3>
   <p id="acctt">Tus compras se guardan en internet, asociadas a este celular.</p>
@@ -222,7 +243,7 @@ function render(){
     <div class="s num">${money(i.p*i.q)}</div>
     <div class="x"><button type="button" data-e="${k}" aria-label="Editar">✎</button><button type="button" data-d="${k}" aria-label="Borrar">×</button></div>
   </div>`).join(''):'<div class="empty">Cargá el precio y las unidades de lo que vas metiendo al carrito.</div>';
-  sub();save();renderH();
+  sub();save();renderH();renderInf();
 }
 
 // ---- Compras cerradas ----
@@ -243,6 +264,64 @@ function renderH(){
     <div class="hb">${c.items.map(i=>`<div class="it"><div class="n">${esc(i.n||'Producto')}</div><div class="d"><span class="num" style="font-size:15px">${fmt.format(i.q)} × ${money(i.p)}</span></div><div class="s num">${money(i.p*i.q)}</div></div>`).join('')}
     <div class="ha"><button type="button" data-hf="${k}">Cambiar fecha</button><button type="button" data-hc="${k}">Copiar</button><button type="button" data-hr="${k}">Reabrir</button><button type="button" data-hx="${k}">Borrar</button></div></div>
   </details>`).join(''):'<div class="empty">Cuando termines una compra, tocá "Cerrar compra" y queda guardada acá con su fecha.</div>';
+}
+
+// ---- Mi inflación ----
+// Índice encadenado: en cada fecha de compra, para los productos que ya habías comprado antes,
+// compara el precio con el anterior y promedia (geométrico) ponderando por lo gastado.
+const keyOf=i=>i.e?'e:'+String(i.e).replace(/^0+/,''):'n:'+String(i.n||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+let infAll=false;
+function calcInf(){
+  const obs=[];
+  for(const c of H)for(const i of c.items){const k=keyOf(i);if(k==='n:'||!(i.p>0))continue;obs.push({k,n:i.n||'Producto',d:c.d,ts:c.ts||0,p:+i.p,w:i.p*(i.q||1)})}
+  obs.sort((a,b)=>a.d.localeCompare(b.d)||a.ts-b.ts);
+  const last={},first={},byDate=new Map();
+  for(const o of obs){
+    const pv=last[o.k];
+    if(pv&&pv.d<o.d){const r=o.p/pv.p;if(r>.33&&r<3){const g=byDate.get(o.d)||{sw:0,sl:0,n:0};g.sw+=o.w;g.sl+=o.w*Math.log(r);g.n++;byDate.set(o.d,g)}}
+    if(!first[o.k])first[o.k]=o;
+    last[o.k]=o;
+  }
+  // serie acumulada (base 100 en la primera compra)
+  const dates=[...new Set(obs.map(o=>o.d))].sort();
+  let I=1;const serie=dates.map(d=>{const g=byDate.get(d);if(g)I*=Math.exp(g.sl/g.sw);return{d,I,n:g?g.n:0}});
+  const meses={};for(const [d,g] of byDate){const m=d.slice(0,7);meses[m]=(meses[m]||1)*Math.exp(g.sl/g.sw)}
+  const hoy=today(),hace30=(()=>{const t=new Date();t.setDate(t.getDate()-30);return t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0')})();
+  let r30=1;for(const [d,g] of byDate)if(d>hace30&&d<=hoy)r30*=Math.exp(g.sl/g.sw);
+  const prods=Object.keys(last).filter(k=>first[k].d<last[k].d).map(k=>({n:last[k].n,p0:first[k].p,d0:first[k].d,p1:last[k].p,d1:last[k].d,v:last[k].p/first[k].p-1})).sort((a,b)=>b.v-a.v);
+  return{serie,meses,acum:I-1,r30:r30-1,prods,nObs:byDate.size,desde:dates[0]};
+}
+const pct=v=>(v>0?'+':'')+(v*100).toLocaleString('es-AR',{maximumFractionDigits:1,minimumFractionDigits:1})+'%';
+const cls=v=>v>0.0005?'up':v<-0.0005?'dn':'';
+const fcorta=s=>{const [y,m,d]=s.split('-');return d+'/'+m+'/'+y.slice(2)};
+let infRO=null;
+function renderInf(){
+  const R=calcInf(),b=$('infbody');
+  if(!R.nObs){b.innerHTML='<div class="empty">Todavía no hay con qué comparar. Cuando cierres compras en fechas distintas y repitas productos, acá vas a ver cuánto subieron tus precios.</div>';return}
+  const mesNom=m=>{const [y,mm]=m.split('-');return new Date(+y,+mm-1,1).toLocaleDateString('es-AR',{month:'short',year:'2-digit'})};
+  const ms=Object.keys(R.meses).sort();
+  const lista=infAll?R.prods:R.prods.slice(0,8);
+  b.innerHTML=`<div class="kpis">
+      <div class="kpi"><span>Acumulada</span><b class="num ${cls(R.acum)}">${pct(R.acum)}</b><small>desde el ${esc(fcorta(R.desde))}</small></div>
+      <div class="kpi"><span>Últimos 30 días</span><b class="num ${cls(R.r30)}">${pct(R.r30)}</b><small>${R.prods.length} productos repetidos</small></div></div>
+    <div class="fig"><svg id="infsvg" role="img" aria-label="Evolución de tu inflación acumulada"></svg></div>
+    ${ms.length?'<h3>Por mes</h3><div class="months">'+ms.map(m=>`<span>${esc(mesNom(m))} <b class="num ${cls(R.meses[m]-1)}">${pct(R.meses[m]-1)}</b></span>`).join('')+'</div>':''}
+    <h3>Lo que más cambió</h3>
+    ${lista.map(x=>`<div class="pr"><div class="n">${esc(x.n)}</div><div class="d"><span class="num">${money(x.p0)}</span> (${esc(fcorta(x.d0))}) → <span class="num">${money(x.p1)}</span> (${esc(fcorta(x.d1))})</div><div class="v num ${cls(x.v)}">${pct(x.v)}</div></div>`).join('')}
+    ${R.prods.length>8?`<button type="button" class="more" id="infmore">${infAll?'Ver menos':'Ver los '+R.prods.length+' productos'}</button>`:''}`;
+  const m=$('infmore');if(m)m.onclick=()=>{infAll=!infAll;renderInf()};
+  const sv=$('infsvg'),S2=R.serie;
+  const draw=()=>{const W=sv.clientWidth,Hh=sv.clientHeight;if(!W)return;
+    const L=46,Rr=10,T=12,B=24,vals=S2.map(x=>(x.I-1)*100),mn=Math.min(0,...vals),mx=Math.max(0.5,...vals),sp=(mx-mn)||1;
+    const X=i=>L+(S2.length<2?0:(W-L-Rr)*i/(S2.length-1)),Y=v=>T+(Hh-T-B)*(1-(v-mn)/sp);
+    const ticks=[mn,(mn+mx)/2,mx];
+    let g=ticks.map(t=>`<line x1="${L}" x2="${W-Rr}" y1="${Y(t)}" y2="${Y(t)}" stroke="var(--line)" stroke-width="1"/><text x="${L-6}" y="${Y(t)+4}" text-anchor="end" font-size="11" fill="var(--mute)">${t.toLocaleString('es-AR',{maximumFractionDigits:1})}%</text>`).join('');
+    g+=`<line x1="${L}" x2="${W-Rr}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--mute)" stroke-width="1" stroke-dasharray="3 3"/>`;
+    g+=`<polyline fill="none" stroke="var(--acc)" stroke-width="2" stroke-linejoin="round" points="${S2.map((x,i)=>X(i)+','+Y(vals[i])).join(' ')}"/>`;
+    g+=S2.map((x,i)=>`<circle cx="${X(i)}" cy="${Y(vals[i])}" r="3" fill="var(--paper)" stroke="var(--acc)" stroke-width="1.5"><title>${fcorta(x.d)}: ${vals[i].toLocaleString('es-AR',{maximumFractionDigits:1})}%</title></circle>`).join('');
+    if(W>=360&&S2.length)g+=`<text x="${X(0)}" y="${Hh-6}" font-size="11" fill="var(--mute)">${fcorta(S2[0].d)}</text><text x="${X(S2.length-1)}" y="${Hh-6}" font-size="11" text-anchor="end" fill="var(--mute)">${fcorta(S2[S2.length-1].d)}</text>`;
+    sv.innerHTML=g};
+  if(infRO)infRO.disconnect();infRO=new ResizeObserver(draw);infRO.observe(sv);draw();
 }
 $('closeb').addEventListener('click',()=>{
   if(!S.items.length){toast('El ticket está vacío',null);return}
