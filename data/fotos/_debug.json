@@ -1,54 +1,267 @@
-[
- {
-  "url": "https://www.res.com.ar",
-  "status": 200,
-  "final": "https://www.res.com.ar",
-  "bytes": 125755,
-  "title": "<title>Res Tradición en carnes - Tienda Online - La carnicería de tu barrio Res - Tradición en Carnes",
-  "muestra": "<!doctype html>\n<html lang=\"es\">\n    <head >\n        <script>\n    var LOCALE = 'es\\u002DAR';\n    var BASE_URL = 'https\\u003A\\u002F\\u002Fwww.res.com.ar\\u002F';\n    var require = {\n        'baseUrl': 'https\\u003A\\u002F\\u002Fwww.res.com.ar\\u002Fstatic\\u002Fversion1786367069\\u002Ffrontend\\u002FRes\\u002F"
- },
- {
-  "url": "https://res.com.ar",
-  "status": 200,
-  "final": "https://www.res.com.ar/",
-  "bytes": 125755,
-  "title": "<title>Res Tradición en carnes - Tienda Online - La carnicería de tu barrio Res - Tradición en Carnes",
-  "muestra": "<!doctype html>\n<html lang=\"es\">\n    <head >\n        <script>\n    var LOCALE = 'es\\u002DAR';\n    var BASE_URL = 'https\\u003A\\u002F\\u002Fwww.res.com.ar\\u002F';\n    var require = {\n        'baseUrl': 'https\\u003A\\u002F\\u002Fwww.res.com.ar\\u002Fstatic\\u002Fversion1786367069\\u002Ffrontend\\u002FRes\\u002F"
- },
- {
-  "url": "https://www.carniceriares.com.ar",
-  "error": "URLError(gaierror(-2, 'Name or service not known'))"
- },
- {
-  "url": "https://carniceriares.com",
-  "error": "URLError(gaierror(-2, 'Name or service not known'))"
- },
- {
-  "url": "https://www.res.com.ar/products.json",
-  "error": "<HTTPError 404: 'Not Found'>"
- },
- {
-  "url": "https://tienda.res.com.ar",
-  "status": 200,
-  "final": "https://www.res.com.ar/",
-  "bytes": 125755,
-  "title": "<title>Res Tradición en carnes - Tienda Online - La carnicería de tu barrio Res - Tradición en Carnes",
-  "muestra": "<!doctype html>\n<html lang=\"es\">\n    <head >\n        <script>\n    var LOCALE = 'es\\u002DAR';\n    var BASE_URL = 'https\\u003A\\u002F\\u002Fwww.res.com.ar\\u002F';\n    var require = {\n        'baseUrl': 'https\\u003A\\u002F\\u002Fwww.res.com.ar\\u002Fstatic\\u002Fversion1786367069\\u002Ffrontend\\u002FRes\\u002F"
- },
- {
-  "url": "https://www.carrefour.com.ar/api/io/_v/api/intelligent-search/product_search/?query=vacio&count=3",
-  "status": 200,
-  "final": "https://www.carrefour.com.ar/api/io/_v/api/intelligent-search/product_search/?query=vacio&count=3",
-  "bytes": 64706,
-  "title": "",
-  "muestra": "{\"products\":[{\"cacheId\":\"sp-676006-none\",\"productId\":\"676006\",\"description\":\"\",\"productName\":\"Vacio x kg\",\"productReference\":\"676006\",\"linkText\":\"vacio-x-kg-57565\",\"brand\":\"Genérico\",\"brandId\":2000001,\"link\":\"/vacio-x-kg-57565/p\",\"categories\":[\"/Carnes y pescados/Carne vacuna/\",\"/Carnes y pescados/\""
- },
- {
-  "url": "https://www.jumbo.com.ar/api/io/_v/api/intelligent-search/product_search/?query=vacio&count=3",
-  "status": 200,
-  "final": "https://www.jumbo.com.ar/api/io/_v/api/intelligent-search/product_search/?query=vacio&count=3",
-  "bytes": 42853,
-  "title": "",
-  "muestra": "{\"products\":[{\"cacheId\":\"sp-331174\",\"productId\":\"331174\",\"description\":\"\",\"productName\":\"Vacio Novillito\",\"productReference\":\"22140412001\",\"linkText\":\"vacio-novillito\",\"brand\":\"LA HACIENDA\",\"brandId\":2000235,\"link\":\"/vacio-novillito/p\",\"categories\":[\"/Carnes/Carne Vacuna/Novillito/\",\"/Carnes/Carne V"
+{
+ "https://www.carrefour.com.ar | banana x kg": [
+  {
+   "n": "Banana selección x kg.",
+   "sku": "185818",
+   "mu": "kg",
+   "um": 0.5,
+   "price": 1890,
+   "list": 3599,
+   "spot": 945,
+   "avail": 10000,
+   "link": "/banana-seleccion-x-kg-719074/p"
+  },
+  {
+   "n": "Plátano x kg.",
+   "sku": "8061",
+   "mu": "kg",
+   "um": 0.3,
+   "price": 5999,
+   "list": 5999,
+   "spot": 1799.7,
+   "avail": 10000,
+   "link": "/platano-x-kg/p"
+  },
+  {
+   "n": "Banana Nacional x kg.",
+   "sku": "15271",
+   "mu": "kg",
+   "um": 0.5,
+   "price": 1999,
+   "list": 1999,
+   "spot": 999.5,
+   "avail": 0,
+   "link": "/banana-nacional-x-kg/p"
+  }
+ ],
+ "https://www.carrefour.com.ar | vacio x kg": [
+  {
+   "n": "Vacio x kg",
+   "sku": "57565",
+   "mu": "kg",
+   "um": 1.3,
+   "price": 18990,
+   "list": 18990,
+   "spot": 18990,
+   "avail": 10000,
+   "link": "/vacio-x-kg-57565/p"
+  },
+  {
+   "n": "Vacio de Novillo x kg",
+   "sku": "13767",
+   "mu": "kg",
+   "um": 1.3,
+   "price": 19600,
+   "list": 19600,
+   "spot": 19600,
+   "avail": 10000,
+   "link": "/vacio-de-novillo-x-kg-13767/p"
+  },
+  {
+   "n": "Vacio de Novillito x kg",
+   "sku": "13437",
+   "mu": "kg",
+   "um": 1.3,
+   "price": 20900,
+   "list": 20900,
+   "spot": 20900,
+   "avail": 10000,
+   "link": "/vacio-de-novillito-x-kg-627286/p"
+  }
+ ],
+ "https://www.carrefour.com.ar | palta": [],
+ "https://www.carrefour.com.ar | tomate x kg": [
+  {
+   "n": "Tomate x kg.",
+   "sku": "8051",
+   "mu": "kg",
+   "um": 0.25,
+   "price": 4790,
+   "list": 4790,
+   "spot": 1197.5,
+   "avail": 10000,
+   "link": "/tomate-x-kg/p"
+  },
+  {
+   "n": "Tomate perita x kg.",
+   "sku": "8939",
+   "mu": "kg",
+   "um": 0.25,
+   "price": 5899,
+   "list": 5899,
+   "spot": 1474.75,
+   "avail": 10000,
+   "link": "/tomate-perita-x-kg/p"
+  },
+  {
+   "n": "Tomate cherry rojo Huella Natural x kg.",
+   "sku": "7840",
+   "mu": "kg",
+   "um": 0.1,
+   "price": 11999,
+   "list": 11999,
+   "spot": 1199.9,
+   "avail": 10000,
+   "link": "/tomate-cherry-rojo-huella-natural-x-kg/p"
+  }
+ ],
+ "https://www.jumbo.com.ar | banana x kg": [
+  {
+   "n": "Banana Ecuador X Kg",
+   "sku": "10198",
+   "mu": "kg",
+   "um": 0.5,
+   "price": 3599,
+   "list": 325701,
+   "spot": 1799.5,
+   "avail": 10000,
+   "link": "/banana-ecuador-x-kg-2/p"
+  },
+  {
+   "n": "Banana Ecuador Licuado  X Kg",
+   "sku": "10805",
+   "mu": "kg",
+   "um": 0.1,
+   "price": 299,
+   "list": 299,
+   "spot": 299,
+   "avail": 0,
+   "link": "/banana-ecuador-por-kg/p"
+  }
+ ],
+ "https://www.jumbo.com.ar | vacio x kg": [
+  {
+   "n": "Vacio Al Horno Rostizado X Kg",
+   "sku": "31851",
+   "mu": "kg",
+   "um": 0.1,
+   "price": 42290,
+   "list": 3495041,
+   "spot": 4229,
+   "avail": 10000,
+   "link": "/vacio-al-horno-rostizado-x-kg/p"
+  },
+  {
+   "n": "Chorizo Puro Cerdo Bombón Al Vacio X Kg - Campo Austral",
+   "sku": "11641",
+   "mu": "kg",
+   "um": 0.5,
+   "price": 14449,
+   "list": 1194132,
+   "spot": 7224.5,
+   "avail": 10000,
+   "link": "/chorizo-puro-cerdo-bombon-al-vacio-x-kg-campo-austral-2/p"
+  },
+  {
+   "n": "Chorizo Puro Cerdo Al Vacio - 4u -x Kg- Campo Austral",
+   "sku": "11689",
+   "mu": "kg",
+   "um": 0.5,
+   "price": 13749,
+   "list": 1136281,
+   "spot": 6874.5,
+   "avail": 10000,
+   "link": "/chorizo-puro-cerdo-al-vacio-4u-x-kg-campo-austral-2/p"
+  }
+ ],
+ "https://www.jumbo.com.ar | palta": [
+  {
+   "n": "Palta Hass Elegida X Un",
+   "sku": "16484",
+   "mu": "un",
+   "um": 1,
+   "price": 1199,
+   "list": 108507,
+   "spot": 1199,
+   "avail": 10000,
+   "link": "/palta-hass-elegida-x-un/p"
+  },
+  {
+   "n": "Palta Hass Congelada 250 Grs Alif Agro",
+   "sku": "3069781",
+   "mu": "un",
+   "um": 1,
+   "price": 7000,
+   "list": 633484,
+   "spot": 7000,
+   "avail": 10000,
+   "link": "/palta-hass-mitades-x-250-gr-alif-agro/p"
+  },
+  {
+   "n": "Salsa Dip Suave Sabor Palta 425 Grs Herdez",
+   "sku": "3071926",
+   "mu": "un",
+   "um": 1,
+   "price": 21350,
+   "list": 1764463,
+   "spot": 21350,
+   "avail": 10000,
+   "link": "/avocado-dip-suave-425gr-herdez/p"
+  }
+ ],
+ "https://www.jumbo.com.ar | tomate x kg": [
+  {
+   "n": "Tomate Glaceado X Kg.",
+   "sku": "247916",
+   "mu": "kg",
+   "um": 0.1,
+   "price": 21999,
+   "list": 1818099,
+   "spot": 2199.9,
+   "avail": 10000,
+   "link": "/tomate-glaceado-x-kg-2/p"
+  },
+  {
+   "n": "Tomate Orgánico x Kg",
+   "sku": "44034",
+   "mu": "kg",
+   "um": 0.1,
+   "price": 29919.79,
+   "list": 2707673,
+   "spot": 29919.79,
+   "avail": 0,
+   "link": "/tomate-organico-por-kg/p"
+  },
+  {
+   "n": "Tomates Especiales X Kg",
+   "sku": "3084447",
+   "mu": "kg",
+   "um": 0.1,
+   "price": 16999.99,
+   "list": 1538461,
+   "spot": 1699.99,
+   "avail": 0,
+   "link": "/tomates-especiales-x-kg/p"
+  }
+ ],
+ "res": {
+  "data": {
+   "products": {
+    "items": [
+     {
+      "name": "Vacio",
+      "sku": "3217",
+      "price_range": {
+       "minimum_price": {
+        "final_price": {
+         "value": 33220
+        }
+       }
+      }
+     },
+     {
+      "name": "Pechito De Cerdo",
+      "sku": "3241",
+      "price_range": {
+       "minimum_price": {
+        "final_price": {
+         "value": 9770
+        }
+       }
+      }
+     }
+    ]
+   }
+  }
  }
-]
+}
