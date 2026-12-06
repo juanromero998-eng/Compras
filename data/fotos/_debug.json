@@ -1,208 +1,54 @@
 [
  {
-  "url": "https://www.carrefour.com.ar/api/catalog_system/pub/products/search?fq=alternateIds_Ean:7792798011087",
+  "url": "https://www.res.com.ar",
   "status": 200,
-  "final": "https://www.carrefour.com.ar/api/catalog_system/pub/products/search?fq=alternateIds_Ean:7792798011087",
-  "bytes": 33224,
-  "tipo": "application/json; charset=utf-8",
-  "tiene_ean": true,
-  "muestra": "[\"N\"],\"Madre ó Relacionado\":[\"S\"],\"EC_Sector\":[\"P.G.C.\"],\"Huella Natural\":[\"false\"],\"Accesibilidad\":[\"ME\"],\"EC_Subfamilia\":[\"BLANCA PORRON\"],\"Fecha ultima novedad\":[\"2026 Nov 18 01:18:41\"],\"EC_Grupo\":[\"CERVEZAS\"],\"Unidad de Necesidad\":[\"CERVEZA CONSUMO PERSONAL RUBIA\"],\"Saludable\":[\"false\"],\"EAN\":[\"7792798011087\"],\"Envase Código\":[\"27\"],\"Etiqueta por Balanza\":[\"N\"],\"Marca Gnx\":[\"QUILMES\"],\"País código\":[\"1\"],\"Proveedor Razón Social\":[\"CERV.Y MALTERIA QUILMES S.A.I.C.A.Y\"],\"Proveedor Código última compra\":[\"1397\"],\"Cantidad Inicial de Compra\":[\"1\"],\"Fecha alta\":[\"18032015\"],\"País de origen\":[\"A",
-  "imagenes": [
-   "https://carrefourar.vteximg.com.br/arquivos/ids/860524/7792798011087_01.jpg"
-  ]
+  "final": "https://www.res.com.ar",
+  "bytes": 125755,
+  "title": "<title>Res Tradición en carnes - Tienda Online - La carnicería de tu barrio Res - Tradición en Carnes",
+  "muestra": "<!doctype html>\n<html lang=\"es\">\n    <head >\n        <script>\n    var LOCALE = 'es\\u002DAR';\n    var BASE_URL = 'https\\u003A\\u002F\\u002Fwww.res.com.ar\\u002F';\n    var require = {\n        'baseUrl': 'https\\u003A\\u002F\\u002Fwww.res.com.ar\\u002Fstatic\\u002Fversion1786367069\\u002Ffrontend\\u002FRes\\u002F"
  },
  {
-  "url": "https://www.carrefour.com.ar/api/catalog_system/pub/products/search?ft=7792798011087",
+  "url": "https://res.com.ar",
   "status": 200,
-  "final": "https://www.carrefour.com.ar/api/catalog_system/pub/products/search?ft=7792798011087",
-  "bytes": 2,
-  "tipo": "application/json; charset=utf-8",
-  "tiene_ean": false,
-  "muestra": "[]",
-  "imagenes": []
+  "final": "https://www.res.com.ar/",
+  "bytes": 125755,
+  "title": "<title>Res Tradición en carnes - Tienda Online - La carnicería de tu barrio Res - Tradición en Carnes",
+  "muestra": "<!doctype html>\n<html lang=\"es\">\n    <head >\n        <script>\n    var LOCALE = 'es\\u002DAR';\n    var BASE_URL = 'https\\u003A\\u002F\\u002Fwww.res.com.ar\\u002F';\n    var require = {\n        'baseUrl': 'https\\u003A\\u002F\\u002Fwww.res.com.ar\\u002Fstatic\\u002Fversion1786367069\\u002Ffrontend\\u002FRes\\u002F"
  },
  {
-  "url": "https://www.carrefour.com.ar/api/io/_v/api/intelligent-search/product_search/?query=7792798011087&count=1",
-  "status": 200,
-  "final": "https://www.carrefour.com.ar/api/io/_v/api/intelligent-search/product_search/?query=7792798011087&count=1",
-  "bytes": 30892,
-  "tipo": "application/json; charset=utf-8",
-  "tiene_ean": true,
-  "muestra": ":41\"]},{\"originalName\":\"EC_Grupo\",\"name\":\"EC_Grupo\",\"values\":[\"CERVEZAS\"]},{\"originalName\":\"Unidad de Necesidad\",\"name\":\"Unidad de Necesidad\",\"values\":[\"CERVEZA CONSUMO PERSONAL RUBIA\"]},{\"originalName\":\"Saludable\",\"name\":\"Saludable\",\"values\":[\"false\"]},{\"originalName\":\"EAN\",\"name\":\"EAN\",\"values\":[\"7792798011087\"]},{\"originalName\":\"Envase Código\",\"name\":\"Envase Código\",\"values\":[\"27\"]},{\"originalName\":\"Etiqueta por Balanza\",\"name\":\"Etiqueta por Balanza\",\"values\":[\"N\"]},{\"originalName\":\"Marca Gnx\",\"name\":\"Marca Gnx\",\"values\":[\"QUILMES\"]},{\"originalName\":\"País código\",\"name\":\"País código\",\"value",
-  "imagenes": [
-   "https://carrefourar.vtexassets.com/arquivos/ids/860524/7792798011087_01.jpg"
-  ]
+  "url": "https://www.carniceriares.com.ar",
+  "error": "URLError(gaierror(-2, 'Name or service not known'))"
  },
  {
-  "url": "https://www.vea.com.ar/api/catalog_system/pub/products/search?fq=alternateIds_Ean:7792798011087",
-  "status": 200,
-  "final": "https://www.vea.com.ar/api/catalog_system/pub/products/search?fq=alternateIds_Ean:7792798011087",
-  "bytes": 25143,
-  "tipo": "application/json; charset=utf-8",
-  "tiene_ean": true,
-  "muestra": "/span></p> <p>Hacé ahora tu compra con retiro en el punto de entrega más próximo o envío a domicilio.</p>\",\"items\":[{\"itemId\":\"44627\",\"name\":\"Cerveza Clasica 340 Cc Retornable Quilmes\",\"nameComplete\":\"Cerveza Rubia 340 Cc Quilmes Cerveza Clasica 340 Cc Retornable Quilmes\",\"complementName\":\"\",\"ean\":\"7792798011087\",\"referenceId\":[{\"Key\":\"RefId\",\"Value\":\"12440106076\"}],\"measurementUnit\":\"un\",\"unitMultiplier\":1.0000,\"modalType\":null,\"isKit\":false,\"images\":[{\"imageId\":\"890509\",\"imageLabel\":\"12440106076-01\",\"imageTag\":\"<img src=\\\"~/arquivos/ids/890509-#width#-#height#/Cerveza-Quilmes-Clasica-340cc-R",
-  "imagenes": [
-   "https://jumboargentina.vteximg.com.br/arquivos/ids/890509/Cerveza-Quilmes-Clasica-340cc-Ret-1-45448.jpg",
-   "https://jumboargentina.vteximg.com.br/arquivos/ids/433505/Quilmes-Clasica-340-Ml-Retornable-3-45448.jpg"
-  ]
+  "url": "https://carniceriares.com",
+  "error": "URLError(gaierror(-2, 'Name or service not known'))"
  },
  {
-  "url": "https://www.vea.com.ar/api/catalog_system/pub/products/search?ft=7792798011087",
-  "status": 200,
-  "final": "https://www.vea.com.ar/api/catalog_system/pub/products/search?ft=7792798011087",
-  "bytes": 2,
-  "tipo": "application/json; charset=utf-8",
-  "tiene_ean": false,
-  "muestra": "[]",
-  "imagenes": []
- },
- {
-  "url": "https://www.vea.com.ar/api/io/_v/api/intelligent-search/product_search/?query=7792798011087&count=1",
-  "status": 200,
-  "final": "https://www.vea.com.ar/api/io/_v/api/intelligent-search/product_search/?query=7792798011087&count=1",
-  "bytes": 15921,
-  "tipo": "application/json; charset=utf-8",
-  "tiene_ean": true,
-  "muestra": "0\"}],\"itemId\":\"44627\",\"name\":\"Cerveza Clasica 340 Cc Retornable Quilmes\",\"nameComplete\":\"Cerveza Rubia 340 Cc Quilmes Cerveza Clasica 340 Cc Retornable Quilmes\",\"complementName\":\"\",\"referenceId\":[{\"Key\":\"RefId\",\"Value\":\"12440106076\"}],\"measurementUnit\":\"un\",\"unitMultiplier\":1,\"variations\":[],\"ean\":\"7792798011087\",\"modalType\":\"\",\"videos\":[\"\"],\"attachments\":[],\"isKit\":false,\"attributes\":[]}],\"categoriesIds\":[\"/2/38/\",\"/2/\"],\"releaseDate\":1784678400000,\"metaTagDescription\":\"\",\"origin\":\"intelligent-search\",\"productTitle\":\"\"}],\"recordsFiltered\":1,\"correction\":{\"misspelled\":true},\"fuzzy\":\"0\",\"operat",
-  "imagenes": [
-   "https://veaargentina.vtexassets.com/arquivos/ids/890509/Cerveza-Quilmes-Clasica-340cc-Ret-1-45448.jpg",
-   "https://veaargentina.vtexassets.com/arquivos/ids/433505/Quilmes-Clasica-340-Ml-Retornable-3-45448.jpg"
-  ]
- },
- {
-  "url": "https://www.jumbo.com.ar/api/catalog_system/pub/products/search?fq=alternateIds_Ean:7792798011087",
-  "status": 200,
-  "final": "https://www.jumbo.com.ar/api/catalog_system/pub/products/search?fq=alternateIds_Ean:7792798011087",
-  "bytes": 26320,
-  "tipo": "application/json; charset=utf-8",
-  "tiene_ean": true,
-  "muestra": "/span></p> <p>Hacé ahora tu compra con retiro en el punto de entrega más próximo o envío a domicilio.</p>\",\"items\":[{\"itemId\":\"44627\",\"name\":\"Cerveza Clasica 340 Cc Retornable Quilmes\",\"nameComplete\":\"Cerveza Rubia 340 Cc Quilmes Cerveza Clasica 340 Cc Retornable Quilmes\",\"complementName\":\"\",\"ean\":\"7792798011087\",\"referenceId\":[{\"Key\":\"RefId\",\"Value\":\"12440106076\"}],\"measurementUnit\":\"un\",\"unitMultiplier\":1.0000,\"modalType\":null,\"isKit\":false,\"images\":[{\"imageId\":\"890509\",\"imageLabel\":\"12440106076-01\",\"imageTag\":\"<img src=\\\"~/arquivos/ids/890509-#width#-#height#/Cerveza-Quilmes-Clasica-340cc-R",
-  "imagenes": [
-   "https://jumboargentina.vteximg.com.br/arquivos/ids/890509/Cerveza-Quilmes-Clasica-340cc-Ret-1-45448.jpg",
-   "https://jumboargentina.vteximg.com.br/arquivos/ids/433505/Quilmes-Clasica-340-Ml-Retornable-3-45448.jpg"
-  ]
- },
- {
-  "url": "https://www.jumbo.com.ar/api/catalog_system/pub/products/search?ft=7792798011087",
-  "status": 200,
-  "final": "https://www.jumbo.com.ar/api/catalog_system/pub/products/search?ft=7792798011087",
-  "bytes": 2,
-  "tipo": "application/json; charset=utf-8",
-  "tiene_ean": false,
-  "muestra": "[]",
-  "imagenes": []
- },
- {
-  "url": "https://www.jumbo.com.ar/api/io/_v/api/intelligent-search/product_search/?query=7792798011087&count=1",
-  "status": 200,
-  "final": "https://www.jumbo.com.ar/api/io/_v/api/intelligent-search/product_search/?query=7792798011087&count=1",
-  "bytes": 16740,
-  "tipo": "application/json; charset=utf-8",
-  "tiene_ean": true,
-  "muestra": "0\"}],\"itemId\":\"44627\",\"name\":\"Cerveza Clasica 340 Cc Retornable Quilmes\",\"nameComplete\":\"Cerveza Rubia 340 Cc Quilmes Cerveza Clasica 340 Cc Retornable Quilmes\",\"complementName\":\"\",\"referenceId\":[{\"Key\":\"RefId\",\"Value\":\"12440106076\"}],\"measurementUnit\":\"un\",\"unitMultiplier\":1,\"variations\":[],\"ean\":\"7792798011087\",\"modalType\":\"\",\"videos\":[\"\"],\"attachments\":[],\"isKit\":false,\"attributes\":[]}],\"categoriesIds\":[\"/2/38/\",\"/2/\"],\"releaseDate\":1784678400000,\"metaTagDescription\":\"\",\"origin\":\"intelligent-search\",\"productTitle\":\"\"}],\"recordsFiltered\":1,\"correction\":{\"misspelled\":true},\"fuzzy\":\"0\",\"operat",
-  "imagenes": [
-   "https://jumboargentinaio.vtexassets.com/arquivos/ids/890509/Cerveza-Quilmes-Clasica-340cc-Ret-1-45448.jpg",
-   "https://jumboargentinaio.vtexassets.com/arquivos/ids/433505/Quilmes-Clasica-340-Ml-Retornable-3-45448.jpg"
-  ]
- },
- {
-  "url": "https://diaonline.supermercadosdia.com.ar/api/catalog_system/pub/products/search?fq=alternateIds_Ean:7792798011087",
-  "status": 200,
-  "final": "https://diaonline.supermercadosdia.com.ar/api/catalog_system/pub/products/search?fq=alternateIds_Ean:7792798011087",
-  "bytes": 2,
-  "tipo": "application/json; charset=utf-8",
-  "tiene_ean": false,
-  "muestra": "[]",
-  "imagenes": []
- },
- {
-  "url": "https://diaonline.supermercadosdia.com.ar/api/catalog_system/pub/products/search?ft=7792798011087",
-  "status": 200,
-  "final": "https://diaonline.supermercadosdia.com.ar/api/catalog_system/pub/products/search?ft=7792798011087",
-  "bytes": 2,
-  "tipo": "application/json; charset=utf-8",
-  "tiene_ean": false,
-  "muestra": "[]",
-  "imagenes": []
- },
- {
-  "url": "https://diaonline.supermercadosdia.com.ar/api/io/_v/api/intelligent-search/product_search/?query=7792798011087&count=1",
-  "status": 200,
-  "final": "https://diaonline.supermercadosdia.com.ar/api/io/_v/api/intelligent-search/product_search/?query=7792798011087&count=1",
-  "bytes": 523,
-  "tipo": "application/json; charset=utf-8",
-  "tiene_ean": true,
-  "muestra": "{\"products\":[],\"recordsFiltered\":0,\"correction\":{\"misspelled\":true},\"fuzzy\":\"auto\",\"operator\":\"or\",\"translated\":false,\"pagination\":{\"count\":0,\"current\":{\"index\":1,\"proxyUrl\":\"search/trade-policy/1?an=diaio&query=7792798011087&count=1&operator=or&fuzzy=auto&page=1\"},\"before\":[],\"after\":[],\"perPage\":1,\"next\":{\"index\":0},\"previous\":{\"index\":0},\"first\":{\"index\":0},\"last\":{\"index\":0}},\"options\":{\"sorts\":[],\"counts\":[],\"deliveryPromisesEnabled\":false,\"dpStatus\":\"not_requested\"},\"searchId\":\"5b2ce71a8ab44c20bec5975",
-  "imagenes": []
- },
- {
-  "url": "https://www.disco.com.ar/api/catalog_system/pub/products/search?fq=alternateIds_Ean:7792798011087",
-  "status": 200,
-  "final": "https://www.disco.com.ar/api/catalog_system/pub/products/search?fq=alternateIds_Ean:7792798011087",
-  "bytes": 25312,
-  "tipo": "application/json; charset=utf-8",
-  "tiene_ean": true,
-  "muestra": "/span></p> <p>Hacé ahora tu compra con retiro en el punto de entrega más próximo o envío a domicilio.</p>\",\"items\":[{\"itemId\":\"44627\",\"name\":\"Cerveza Clasica 340 Cc Retornable Quilmes\",\"nameComplete\":\"Cerveza Rubia 340 Cc Quilmes Cerveza Clasica 340 Cc Retornable Quilmes\",\"complementName\":\"\",\"ean\":\"7792798011087\",\"referenceId\":[{\"Key\":\"RefId\",\"Value\":\"12440106076\"}],\"measurementUnit\":\"un\",\"unitMultiplier\":1.0000,\"modalType\":null,\"isKit\":false,\"images\":[{\"imageId\":\"890509\",\"imageLabel\":\"12440106076-01\",\"imageTag\":\"<img src=\\\"~/arquivos/ids/890509-#width#-#height#/Cerveza-Quilmes-Clasica-340cc-R",
-  "imagenes": [
-   "https://jumboargentina.vteximg.com.br/arquivos/ids/890509/Cerveza-Quilmes-Clasica-340cc-Ret-1-45448.jpg",
-   "https://jumboargentina.vteximg.com.br/arquivos/ids/433505/Quilmes-Clasica-340-Ml-Retornable-3-45448.jpg"
-  ]
- },
- {
-  "url": "https://www.disco.com.ar/api/catalog_system/pub/products/search?ft=7792798011087",
-  "status": 200,
-  "final": "https://www.disco.com.ar/api/catalog_system/pub/products/search?ft=7792798011087",
-  "bytes": 2,
-  "tipo": "application/json; charset=utf-8",
-  "tiene_ean": false,
-  "muestra": "[]",
-  "imagenes": []
- },
- {
-  "url": "https://www.disco.com.ar/api/io/_v/api/intelligent-search/product_search/?query=7792798011087&count=1",
-  "status": 200,
-  "final": "https://www.disco.com.ar/api/io/_v/api/intelligent-search/product_search/?query=7792798011087&count=1",
-  "bytes": 15971,
-  "tipo": "application/json; charset=utf-8",
-  "tiene_ean": true,
-  "muestra": "0\"}],\"itemId\":\"44627\",\"name\":\"Cerveza Clasica 340 Cc Retornable Quilmes\",\"nameComplete\":\"Cerveza Rubia 340 Cc Quilmes Cerveza Clasica 340 Cc Retornable Quilmes\",\"complementName\":\"\",\"referenceId\":[{\"Key\":\"RefId\",\"Value\":\"12440106076\"}],\"measurementUnit\":\"un\",\"unitMultiplier\":1,\"variations\":[],\"ean\":\"7792798011087\",\"modalType\":\"\",\"videos\":[\"\"],\"attachments\":[],\"isKit\":false,\"attributes\":[]}],\"categoriesIds\":[\"/2/38/\",\"/2/\"],\"releaseDate\":1784678400000,\"metaTagDescription\":\"\",\"origin\":\"intelligent-search\",\"productTitle\":\"\"}],\"recordsFiltered\":1,\"correction\":{\"misspelled\":true},\"fuzzy\":\"0\",\"operat",
-  "imagenes": [
-   "https://discoargentina.vtexassets.com/arquivos/ids/890509/Cerveza-Quilmes-Clasica-340cc-Ret-1-45448.jpg",
-   "https://discoargentina.vtexassets.com/arquivos/ids/433505/Quilmes-Clasica-340-Ml-Retornable-3-45448.jpg"
-  ]
- },
- {
-  "url": "https://www.coto.com.ar/buscar?q=7792798011087",
-  "status": 200,
-  "final": "https://www.coto.com.ar/buscar?q=7792798011087",
-  "bytes": 4559,
-  "tipo": "text/html",
-  "tiene_ean": false,
-  "muestra": "<!DOCTYPE html><html lang=\"es-AR\"><head>\n    <meta charset=\"utf-8\">\n    <title>Coto: Tu super a un click</title>\n    <base href=\"/\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1, maximum-scale=1\">\n    <meta name=\"description\" content=\"En Coto Digital tenemos la más amplia variedad de productos y descuentos exclusivos para vos. Hacé tu pedido ahora y te lo llevamos a tu ca",
-  "imagenes": []
- },
- {
-  "url": "https://www.cotodigital.com.ar/sitios/cdigi/browse?Ntt=7792798011087&format=json",
-  "status": 200,
-  "final": "https://www.coto.com.ar/sitios/cdigi/browse?Ntt=7792798011087&format=json",
-  "bytes": 12417,
-  "tipo": "application/json; charset=UTF-8",
-  "tiene_ean": true,
-  "muestra": "mbs\":[],\"geoFilterCrumb\":null,\"@type\":\"Breadcrumbs\",\"endeca:auditInfo\":{\"ecr:resourcePath\":\"content/Web/Web Browse Pages/No tocar/Default Browse Page\",\"ecr:innerPath\":\"SecondaryContent[0]\"},\"name\":\"Breadcrumbs\",\"searchCrumbs\":[{\"@class\":\"com.endeca.infront.cartridge.model.SearchBreadcrumb\",\"terms\":\"7792798011087\",\"matchMode\":\"allany\",\"removeAction\":{\"contentPath\":\"/browse\",\"@class\":\"com.endeca.infront.cartridge.model.NavigationAction\",\"label\":null,\"navigationState\":\"?Nf=product.startDate%7CLTEQ+1.7965152E12%7C%7Cproduct.endDate%7CGTEQ+1.7965152E12&Nr=AND%28product.sDisp_200%3A1004%2Cproduct.la",
-  "imagenes": []
- },
- {
-  "url": "https://www.cotodigital3.com.ar/sitios/cdigi/browse?Ntt=7792798011087&format=json",
-  "status": 200,
-  "final": "https://www.coto.com.ar/sitios/cdigi/browse?Ntt=7792798011087&format=json",
-  "bytes": 12417,
-  "tipo": "application/json; charset=UTF-8",
-  "tiene_ean": true,
-  "muestra": "mbs\":[],\"geoFilterCrumb\":null,\"@type\":\"Breadcrumbs\",\"endeca:auditInfo\":{\"ecr:resourcePath\":\"content/Web/Web Browse Pages/No tocar/Default Browse Page\",\"ecr:innerPath\":\"SecondaryContent[0]\"},\"name\":\"Breadcrumbs\",\"searchCrumbs\":[{\"@class\":\"com.endeca.infront.cartridge.model.SearchBreadcrumb\",\"terms\":\"7792798011087\",\"matchMode\":\"allany\",\"removeAction\":{\"contentPath\":\"/browse\",\"@class\":\"com.endeca.infront.cartridge.model.NavigationAction\",\"label\":null,\"navigationState\":\"?Nf=product.endDate%7CGTEQ+1.7965152E12%7C%7Cproduct.startDate%7CLTEQ+1.7965152E12&Nr=AND%28product.sDisp_200%3A1004%2Cproduct.la",
-  "imagenes": []
- },
- {
-  "url": "https://api.cotodigital.com.ar/sitios/cdigi/categoria?Ntt=7792798011087&format=json",
+  "url": "https://www.res.com.ar/products.json",
   "error": "<HTTPError 404: 'Not Found'>"
+ },
+ {
+  "url": "https://tienda.res.com.ar",
+  "status": 200,
+  "final": "https://www.res.com.ar/",
+  "bytes": 125755,
+  "title": "<title>Res Tradición en carnes - Tienda Online - La carnicería de tu barrio Res - Tradición en Carnes",
+  "muestra": "<!doctype html>\n<html lang=\"es\">\n    <head >\n        <script>\n    var LOCALE = 'es\\u002DAR';\n    var BASE_URL = 'https\\u003A\\u002F\\u002Fwww.res.com.ar\\u002F';\n    var require = {\n        'baseUrl': 'https\\u003A\\u002F\\u002Fwww.res.com.ar\\u002Fstatic\\u002Fversion1786367069\\u002Ffrontend\\u002FRes\\u002F"
+ },
+ {
+  "url": "https://www.carrefour.com.ar/api/io/_v/api/intelligent-search/product_search/?query=vacio&count=3",
+  "status": 200,
+  "final": "https://www.carrefour.com.ar/api/io/_v/api/intelligent-search/product_search/?query=vacio&count=3",
+  "bytes": 64706,
+  "title": "",
+  "muestra": "{\"products\":[{\"cacheId\":\"sp-676006-none\",\"productId\":\"676006\",\"description\":\"\",\"productName\":\"Vacio x kg\",\"productReference\":\"676006\",\"linkText\":\"vacio-x-kg-57565\",\"brand\":\"Genérico\",\"brandId\":2000001,\"link\":\"/vacio-x-kg-57565/p\",\"categories\":[\"/Carnes y pescados/Carne vacuna/\",\"/Carnes y pescados/\""
+ },
+ {
+  "url": "https://www.jumbo.com.ar/api/io/_v/api/intelligent-search/product_search/?query=vacio&count=3",
+  "status": 200,
+  "final": "https://www.jumbo.com.ar/api/io/_v/api/intelligent-search/product_search/?query=vacio&count=3",
+  "bytes": 42853,
+  "title": "",
+  "muestra": "{\"products\":[{\"cacheId\":\"sp-331174\",\"productId\":\"331174\",\"description\":\"\",\"productName\":\"Vacio Novillito\",\"productReference\":\"22140412001\",\"linkText\":\"vacio-novillito\",\"brand\":\"LA HACIENDA\",\"brandId\":2000235,\"link\":\"/vacio-novillito/p\",\"categories\":[\"/Carnes/Carne Vacuna/Novillito/\",\"/Carnes/Carne V"
  }
 ]
