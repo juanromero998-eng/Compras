@@ -12,7 +12,7 @@ TIENDAS = [("Carrefour", "https://www.carrefour.com.ar"), ("Jumbo", "https://www
 EXCLUIR = re.compile(r"rostiz|al horno|congelad|licuad|cocid|rebozad|salsa|jugo|deshidrat|glasead|glaceado|lata|enlatad|en almibar|pure|"
                      r"mermelada|dulce|snack|helado|bebida|sabor|chips|pickles|escabeche|relleno|raviol|medallon|vegano|ahumad|"
                      r"en fetas|feteado|para mascota|al vacio|bombon|deshuesad|en polvo|en bolsa|bolsa|tipo casero|candelario|en rodajas|"
-                     r"oferta|organic|orgánic", re.I)
+                     r"oferta|organic|orgánic|a la pizza|espa[nñ]ol|riojan|curad|seco|ahumad|relleno|arrollad|a la provenzal|marinad|saborizad", re.I)
 OTRO_ANIMAL = {"Carne vacuna": r"cerdo|pollo|pavita|cordero", "Cerdo": r"novill|vacun|pollo", "Pollo": r"cerdo|novill"}
 ENVASADO = re.compile(r"\b\d+([.,]\d+)?\s*(g|gr|grs|cc|ml|cm3|uni|un)\b\.?", re.I)
 
