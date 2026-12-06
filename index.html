@@ -137,6 +137,8 @@ label{display:block;font-size:13px;color:var(--mute);margin-bottom:4px}
 .foot .main{background:var(--ink);color:var(--paper);font-weight:600}
 .hist{margin-top:26px;color:var(--on)}
 .hist h2{font-size:20px;margin:0 0 2px}
+.hhead{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.xls{color:#fff;border:1.5px solid rgba(255,255,255,.7);border-radius:12px;min-height:40px;padding:0 12px;font-size:14px;font-weight:600}
 .hist .mt{font-size:14px;opacity:.9;margin-bottom:10px}
 .hc{background:var(--paper);color:var(--ink);border-radius:16px;margin-bottom:10px;box-shadow:0 6px 18px rgba(0,0,0,.15)}
 .hc summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:12px 16px;min-height:44px}
@@ -154,7 +156,7 @@ label{display:block;font-size:13px;color:var(--mute);margin-bottom:4px}
 .dlg .big{font-size:30px;font-weight:700;margin:0 0 4px}
 </style>
 <section class="hist">
-  <h2>Compras cerradas</h2>
+  <div class="hhead"><h2>Compras cerradas</h2><button type="button" class="xls" id="xlsb">Descargar Excel</button></div>
   <div class="mt num" id="hmes" style="font-family:Inter,sans-serif"></div>
   <div id="hlist"></div>
 </section>
@@ -333,6 +335,27 @@ $('shareb').addEventListener('click',async()=>{
   if(navigator.share){try{await navigator.share(data);return}catch(e){if(e&&e.name==='AbortError')return}}
   try{await navigator.clipboard.writeText(url);toast('Link copiado: '+url,null)}
   catch(e){toast('Copiá este link: '+url,null)}
+});
+// ---- Descargar en Excel ----
+$('xlsb').addEventListener('click',async()=>{
+  if(!H.length){toast('Todavía no tenés compras cerradas',null);return}
+  try{if(!window.XLSX)await loadScript('lib/xlsx.mini.min.js')}catch(e){toast('No se pudo preparar el Excel',null);return}
+  const fecha=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+  const ord=H.slice().sort((a,b)=>a.d.localeCompare(b.d)||(a.ts||0)-(b.ts||0));
+  const res=[['Fecha','Lugar','Productos','Unidades','Total']],det=[['Fecha','Lugar','Producto','EAN','Precio unitario','Unidades','Subtotal']];
+  for(const c of ord){
+    res.push([fecha(c.d),c.l||'',c.items.length,c.items.reduce((a,i)=>a+(+i.q||0),0),Math.round(htot(c)*100)/100]);
+    for(const i of c.items.slice().reverse())det.push([fecha(c.d),c.l||'',i.n||'Producto',i.e||'',+i.p,+i.q,Math.round(i.p*i.q*100)/100]);
+  }
+  const hoja=(rows,cols,fmt)=>{const ws=XLSX.utils.aoa_to_sheet(rows,{cellDates:true});ws['!cols']=cols.map(w=>({wch:w}));
+    const r=XLSX.utils.decode_range(ws['!ref']);
+    for(let R=1;R<=r.e.r;R++)for(const [C,z] of fmt){const a=XLSX.utils.encode_cell({r:R,c:C});if(ws[a])ws[a].z=z}
+    ws['!autofilter']={ref:ws['!ref']};return ws};
+  const wb=XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb,hoja(res,[12,22,10,10,14],[[0,'dd/mm/yyyy'],[4,'"$" #,##0.00']]),'Compras');
+  XLSX.utils.book_append_sheet(wb,hoja(det,[12,22,40,16,15,10,14],[[0,'dd/mm/yyyy'],[4,'"$" #,##0.00'],[6,'"$" #,##0.00']]),'Detalle');
+  XLSX.writeFile(wb,'Mis compras '+today()+'.xlsx');
+  toast('Excel descargado',null);
 });
 $('closeb').addEventListener('click',()=>{
   if(!S.items.length){toast('El ticket está vacío',null);return}
