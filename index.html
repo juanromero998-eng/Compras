@@ -47,8 +47,8 @@ button{cursor:pointer;border:0;border-radius:12px;min-height:44px;padding:0 14px
 .bud{margin-top:10px;height:8px;border-radius:8px;background:rgba(255,255,255,.25);overflow:hidden;display:none}
 .bud i{display:block;height:100%;background:#fff;width:0;transition:width .3s}
 .bud.over i{background:#ffd23f}
-.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin-top:12px;background:rgba(0,0,0,.18);border-radius:14px;padding:4px}
-.tabs button{min-height:40px;border-radius:10px;color:#fff;font-weight:600;font-size:15px;padding:0 6px;white-space:nowrap}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin-top:12px;background:rgba(0,0,0,.18);border-radius:14px;padding:4px}
+.tabs button{min-height:40px;border-radius:10px;color:#fff;font-weight:600;font-size:14px;padding:0 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tabs button.on{background:#fff;color:var(--acc)}
 .view[hidden]{display:none}
 body:not([data-v=comprar]) .top{position:relative}
@@ -58,7 +58,7 @@ body:not([data-v=comprar]) .top{position:relative}
   <div class="tot num" id="tot">$ 0</div>
   <div class="meta"><span id="cnt">0 productos</span><span id="budtxt"></span><span id="sync"></span></div>
   <div class="bud" id="bud"><i id="budbar"></i></div>
-  <nav class="tabs" role="tablist"><button type="button" role="tab" id="t-comprar" class="on">Comprar</button><button type="button" role="tab" id="t-lista">Mi lista</button><button type="button" role="tab" id="t-hist">Historial</button></nav>
+  <nav class="tabs" role="tablist"><button type="button" role="tab" id="t-comprar" class="on">Comprar</button><button type="button" role="tab" id="t-lista">Mi lista</button><button type="button" role="tab" id="t-prod">Productos</button><button type="button" role="tab" id="t-hist">Historial</button></nav>
 </div></header>
 
 <style>
@@ -214,6 +214,14 @@ label{display:block;font-size:13px;color:var(--mute);margin-bottom:4px}
   <form id="acctf"><input class="in sm" type="email" id="accte" placeholder="tu@email.com" autocomplete="email" required><button id="acctb">Guardar con mi email</button></form>
 </section>
 </div>
+<div class="view" id="v-prod" hidden>
+<div class="lsearch" style="margin-top:4px">
+  <div class="lqrow"><input class="in" type="search" id="pq" placeholder="Buscar producto o marca: dulce de leche, Arcor…" autocomplete="off" enterkeyhint="search"><button type="button" id="px" hidden>Borrar</button></div>
+  <div class="chips" id="pchips"></div>
+</div>
+<div class="pzbar"><span>Precios de</span><button type="button" class="zbtn"></button></div>
+<div class="res" id="pres"></div>
+</div>
 <div class="view" id="v-lista" hidden>
 <style>
 .lcard{background:var(--paper);color:var(--ink);border-radius:18px;padding:14px 16px;margin-top:4px;box-shadow:0 10px 30px rgba(0,0,0,.18)}
@@ -253,6 +261,25 @@ label{display:block;font-size:13px;color:var(--mute);margin-bottom:4px}
 .st::before{content:'';position:absolute;inset:-8px}.st svg{width:16px;height:16px}
 .del{min-width:28px;min-height:28px;padding:0;color:var(--mute);font-size:18px;line-height:1;position:relative}.del::before{content:'';position:absolute;inset:-8px}
 .gdlg>div{max-width:560px}
+.gdlg,#dlg,#zdlg{z-index:12}
+.zbtn{min-height:34px;padding:0 10px;border-radius:10px;border:1px solid var(--line);font-size:13px;font-weight:600;color:var(--acc);background:var(--paper)}
+.pzbar{display:flex;align-items:center;gap:8px;color:var(--on);font-size:14px;margin:0 0 8px}
+.zlist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;max-height:55vh;overflow:auto}
+.zlist button{min-height:44px;border:1px solid var(--line);border-radius:10px;text-align:left;padding:4px 10px;font-size:14px;line-height:1.2}
+.zlist button small{display:block;color:var(--mute);font-size:11px}.zlist button.on{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+.sheet>div{max-width:560px;max-height:92vh;overflow:auto;padding:0 16px 0}
+.fbar{position:sticky;top:0;background:var(--paper);display:flex;justify-content:flex-end;padding:8px 0;z-index:1}.fbar button{color:var(--acc);font-weight:600;min-height:40px}
+.fhd{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;align-items:center}.fhd .th{width:96px;height:96px;font-size:34px;border-radius:14px}
+.fhd h3{margin:0;font-size:18px;line-height:1.25}.fhd small{color:var(--mute)}
+.frow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center;padding:9px 0;border-top:1px dashed var(--line)}
+.frow .c{font-weight:600}.frow .c small{font-weight:400;color:var(--mute)}.frow b{font-size:18px}.frow.best b{color:light-dark(#1f7a4a,#6fd39b)}
+.frow .x{grid-column:1/3;display:flex;flex-wrap:wrap;gap:4px 10px;font-size:13px}.frow .x:empty{display:none}
+.frow .x a{color:var(--acc)}
+.promo{display:inline-block;font-size:12px;font-weight:600;color:light-dark(#8a5a00,#ffd27a);background:light-dark(#fff1c2,#4a3a10);border-radius:6px;padding:1px 6px}
+.fsec{margin:14px 0 4px;font-size:14px;color:var(--mute);font-weight:600}
+.fadd{display:flex;gap:8px;align-items:center;margin-top:14px;position:sticky;bottom:0;background:var(--paper);padding:10px 0 16px}
+.fadd .qs{flex:none}.fadd .go{flex:1;min-height:48px;background:var(--acc);color:#fff;font-weight:600;border-radius:12px}
+[data-ficha]{cursor:pointer}
 .gfig{position:relative;height:240px;margin:8px 0}.gfig svg{position:absolute;inset:0;width:100%;height:100%}
 .gtog{display:flex;gap:6px;margin:6px 0}.gtog button{min-height:34px;border:1px solid var(--line);border-radius:10px;padding:0 12px;font-size:13px}.gtog button.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 .gleg{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:12px;color:var(--mute)}.gleg i{display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin-right:4px}
@@ -288,7 +315,7 @@ label{display:block;font-size:13px;color:var(--mute);margin-bottom:4px}
 .lempty{color:var(--on);opacity:.9;padding:16px 2px;font-size:15px}
 </style>
 <div class="lcard">
-  <div class="ltot"><div><span>Total estimado · precios promedio</span><button type="button" class="info" data-info="lnote" aria-expanded="false" aria-label="Qué son estos precios">i</button><br><b class="num" id="ltot">$ 0</b></div><span id="lcount"></span></div>
+  <div class="pzbar" style="color:var(--mute);margin:0 0 6px"><span>Precios de</span><button type="button" class="zbtn"></button></div><div class="ltot"><div><span id="ltl">Total estimado · precios promedio</span><button type="button" class="info" data-info="lnote" aria-expanded="false" aria-label="Qué son estos precios">i</button><br><b class="num" id="ltot">$ 0</b></div><span id="lcount"></span></div>
   <div class="lsel" id="lsel"></div>
   <div class="lnote" id="lnote" hidden></div>
 </div>
@@ -316,6 +343,13 @@ label{display:block;font-size:13px;color:var(--mute);margin-bottom:4px}
   <p id="itxt" style="margin:0 0 8px;color:var(--mute);font-size:14px"></p>
   <div class="b" style="flex-wrap:wrap"><button type="button" id="ino">Cancelar</button><button type="button" id="irep">Reemplazar mi lista</button><button type="button" class="ok" id="iadd">Sumar a mi lista</button></div>
 </div></div>
+<div class="dlg" id="zdlg"><div>
+  <p style="margin:0 0 4px;font-weight:600">¿Dónde comprás?</p>
+  <p style="margin:0 0 8px;color:var(--mute);font-size:14px">Elegí tu provincia y vas a ver el precio más frecuente de cada súper ahí.</p>
+  <div class="zlist" id="zlist"></div>
+  <div class="b"><button type="button" id="zno">Cancelar</button></div>
+</div></div>
+<div class="dlg sheet" id="fdlg"><div><div class="fbar"><button type="button" id="fcl">Cerrar</button></div><div id="fbody"></div></div></div>
 <div class="dlg gdlg" id="gdlg"><div>
   <p id="gtit" style="margin:0;font-weight:600"></p>
   <p class="gsum" id="gsum"></p>
@@ -590,9 +624,29 @@ fetch('data/catalogo.json').then(r=>r.ok?r.json():{}).then(j=>{CAT=j||{};CATN=Ob
 const catOf=c=>CAT[c]||CAT['0'+c]||CAT[c.replace(/^0+/,'')]||null;
 // precios por cadena (SEPA vía sepita-comida_bebidas-dataset)
 let PR={cadenas:[],p:{}};
-fetch('data/precios.json').then(r=>r.ok?r.json():null).then(j=>{if(j&&j.p){PR=j;if(!$('v-lista').hidden)renderL()}}).catch(()=>{});
+// precios: promedio del país (precios.json) o, si elegiste zona, el más frecuente en tu provincia (zonas/AR-X.json)
+let PRN=null,ZONA='',ZIDX=[];try{ZONA=localStorage.getItem('compras-zona')||''}catch(e){}
+const zonaNombre=()=>{const z=ZIDX.find(x=>x.id===ZONA);return ZONA?(z?z.n:ZONA):'Todo el país'};
+function aplicarPrecios(){if(!PRN)return;
+  const go=j=>{const antes=LC!=='min'&&PR.cadenas?PR.cadenas[LC]:null;
+    PR=j&&j.p?{...j,secciones:PRN.secciones,zona:true}:PRN;lidx=null;
+    if(antes!=null){const k=PR.cadenas.indexOf(antes);LC=k>=0?k:'min';try{localStorage.setItem(LCK,String(LC))}catch(e){}}
+    if(!$('v-lista').hidden){renderL();renderRes()}if(!$('v-prod').hidden)renderP();renderZona()};
+  if(!ZONA){go(null);return}
+  fetch('data/zonas/'+ZONA+'.json').then(r=>r.ok?r.json():null).then(go).catch(()=>go(null))}
+function renderZona(){for(const b of document.querySelectorAll('.zbtn'))b.textContent=zonaNombre()+' ▾'}
+fetch('data/precios.json').then(r=>r.ok?r.json():null).then(j=>{if(j&&j.p){PRN=j;PR=j;aplicarPrecios()}}).catch(()=>{});
+fetch('data/zonas/index.json').then(r=>r.ok?r.json():[]).then(j=>{ZIDX=j||[];renderZona()}).catch(()=>{});
+document.addEventListener('click',e=>{if(!e.target.closest('.zbtn'))return;
+  $('zlist').innerHTML=[{id:'',n:'Todo el país',suc:0}].concat(ZIDX).map(z=>`<button type="button" data-z="${esc(z.id)}" class="${z.id===ZONA?'on':''}">${esc(z.n)}<small>${z.id?z.suc+' sucursales · '+z.cadenas.length+' cadenas':'promedio nacional'}</small></button>`).join('');
+  $('zdlg').classList.add('on')});
+$('zlist').addEventListener('click',e=>{const b=e.target.closest('[data-z]');if(!b)return;ZONA=b.dataset.z;try{localStorage.setItem('compras-zona',ZONA)}catch(x){}
+  $('zdlg').classList.remove('on');$('fdlg').classList.remove('on');aplicarPrecios();toast('Precios de '+zonaNombre(),null)});
+$('zno').addEventListener('click',()=>$('zdlg').classList.remove('on'));
+const promoOf=(e,i)=>{if(!e||!PR.pr)return null;const d=PR.pr[e]||PR.pr['0'+e]||PR.pr[String(e).replace(/^0+/,'')];return d&&d[i]||null};
+const promoTxt=p=>p?`<span class="promo">${esc(p[1])}: ${money(p[0])} c/u</span>`:'';
 const preciosOf=c=>{const a=PR.p[c]||PR.p['0'+c]||PR.p[c.replace(/^0+/,'')];if(!a)return[];
-  return a.map((v,i)=>({n:PR.cadenas[i],v})).filter(x=>x.v>0).sort((x,y)=>x.v-y.v)};
+  return a.map((v,i)=>({n:PR.cadenas[i],v,i,pr:promoOf(c,i)})).filter(x=>x.v>0).sort((x,y)=>x.v-y.v)};
 const lookup=c=>(M[c]&&M[c].n)||(catOf(c)||[])[0]||'';
 
 let zx=null;
@@ -720,7 +774,7 @@ function showScan(code,others){
   const ct=catOf(code),ref=ct&&ct[1];
   $('fean').textContent='Código '+code+(M[code]&&M[code].p?' · la última vez pagaste '+money(M[code].p):'');
   const pl=preciosOf(code);
-  if(pl.length){$('fref').innerHTML='Precio promedio por cadena <button type="button" class="info" data-info="pnote" aria-expanded="false" aria-label="Qué son estos precios">i</button><div class="pl">'+pl.map((x,i)=>`<button type="button" class="${i===0?'best':''}" data-v="${x.v}"><span>${esc(x.n)}${i===0&&pl.length>1?' · más barato':''}</span><b class="num">${money(x.v)}</b></button>`).join('')+'</div><div class="pnote lnote" id="pnote" hidden>Tocá un precio para usarlo. Es el promedio de las sucursales informado a Precios Claros (SEPA) el '+esc(PR.fecha||'')+'. No es el precio exacto de tu súper: puede variar y no incluye ofertas.</div>'}
+  if(pl.length){$('fref').innerHTML=(PR.zona?'Precios en '+esc(zonaNombre()):'Precio promedio por cadena')+' <button type="button" class="info" data-info="pnote" aria-expanded="false" aria-label="Qué son estos precios">i</button><div class="pl">'+pl.map((x,i)=>`<button type="button" class="${i===0?'best':''}" data-v="${x.v}"><span>${esc(x.n)}${i===0&&pl.length>1?' · más barato':''}</span><b class="num">${money(x.v)}</b>${x.pr?promoTxt(x.pr):''}</button>`).join('')+'</div><div class="pnote lnote" id="pnote" hidden>Tocá un precio para usarlo. '+(PR.zona?'Es el precio más frecuente de cada cadena en '+esc(zonaNombre())+', informado a Precios Claros (SEPA) el '+esc(PR.fecha||'')+'. Puede variar según la sucursal.':'Es el promedio de todas las sucursales del país, informado a Precios Claros (SEPA) el '+esc(PR.fecha||'')+'. Elegí tu zona en Productos o Mi lista para ver los precios de tu provincia.')+'</div><button type="button" data-ficha="'+esc(code)+'" style="margin-top:6px;color:var(--acc);text-decoration:underline;min-height:32px;padding:0;font-size:13px">Ver ficha del producto</button>'}
   else $('fref').innerHTML=ref?'Precio de referencia en súper: <b class="num">'+money(ref)+'</b> <button type="button" id="useref">Usar</button>':'';
   $('found').classList.add('on');
   $('falt').innerHTML=alts.length?'¿Era otro? '+alts.map(c=>`<button type="button" class="alt" data-c="${esc(c)}">${esc(lookup(c)||c)}</button>`).join(''):'';
@@ -802,11 +856,11 @@ fetch('data/fotos/frescos.json').then(r=>r.ok?r.json():null).then(j=>{FF=j&&j.f|
 document.addEventListener('click',e=>{const b=e.target.closest('[data-info]');if(!b)return;e.preventDefault();e.stopPropagation();
   const t=$(b.dataset.info);if(!t)return;t.hidden=!t.hidden;b.setAttribute('aria-expanded',String(!t.hidden))});
 // ---- Pestañas ----
-const VIEWS=['comprar','lista','hist'];
+const VIEWS=['comprar','lista','prod','hist'];
 function showView(v){if(!VIEWS.includes(v))v='comprar';
   for(const x of VIEWS){$('v-'+x).hidden=x!==v;$('t-'+x).classList.toggle('on',x===v);$('t-'+x).setAttribute('aria-selected',x===v)}
   document.body.dataset.v=v;try{localStorage.setItem('compras-vista',v)}catch(e){}
-  if(v==='lista')renderL();window.scrollTo(0,0)}
+  if(v==='lista')renderL();if(v==='prod')renderP();window.scrollTo(0,0)}
 for(const x of VIEWS)$('t-'+x).addEventListener('click',()=>showView(x));
 
 // ---- Mi lista ----
@@ -828,8 +882,8 @@ function priceOf(it,cad){
   if(it.e&&it.e.startsWith('f:')){const w=webFresco(it.e,cad)||webFresco(it.e,'min');if(w)return w}
   const a=chainPrices(it.e);
   if(a){const C=PR.cadenas;
-    if(cad==='min'){let bi=-1;a.forEach((v,i)=>{if(v>0&&(bi<0||v<a[bi]))bi=i});if(bi>=0)return{v:a[bi],src:C[bi]}}
-    else if(a[cad]>0)return{v:a[cad],src:C[cad]}}
+    if(cad==='min'){let bi=-1;a.forEach((v,i)=>{if(v>0&&(bi<0||v<a[bi]))bi=i});if(bi>=0)return{v:a[bi],src:C[bi],i:bi}}
+    else if(a[cad]>0)return{v:a[cad],src:C[cad],i:cad}}
   if(it.e&&M[it.e]&&M[it.e].p)return{v:M[it.e].p,src:'última vez'};
   const c=it.e&&catOf(it.e);if(c&&c[1]>0)return{v:c[1],src:'referencia'};
   return{v:0,src:''}}
@@ -838,12 +892,12 @@ let lsec=-1,lidx=null;
 function buildIdx(){if(lidx||!Object.keys(CAT).length)return lidx;lidx=[];
   for(const x of FR)lidx.push([x.id,norm(x.n+' '+x.g),x.n,0,0,1]);
   for(const e in CAT){const c=CAT[e];lidx.push([e,norm(c[0]),c[0],c[2]??8,chainPrices(e)?1:0,0])}return lidx}
-function search(q){
+function search(q,sec){if(sec===undefined)sec=lsec;
   const toks=norm(q).split(' ').filter(Boolean),idx=buildIdx();if(!idx)return null;
   const out=[];
-  for(const r of idx){if(lsec>=0&&r[3]!==lsec)continue;
+  for(const r of idx){if(sec>=0&&r[3]!==sec)continue;
     if(toks.length&&!toks.every(t=>r[1].includes(t)))continue;
-    if(!toks.length&&!r[4]&&!r[5]&&(lsec<4||lsec===8))continue;
+    if(!toks.length&&!r[4]&&!r[5]&&(sec<4||sec===8))continue;
     out.push(r);if(out.length>5000)break}
   const t0=toks[0]||'';
   const sc=r=>(t0&&r[1].startsWith(t0)?4:0)+(toks.length&&toks.every(t=>(' '+r[1]+' ').includes(' '+t+' '))?2:0)+r[4]*1.5+r[5]*3;
@@ -860,7 +914,7 @@ function renderRes(){
       let pr='';if(F){const w=webFresco(e,'min');pr=(w?'web desde <b class="num">'+money(w.v)+'</b>'+(F.u==='kg'?'/kg':' c/u')+' ('+esc(w.src.slice(4))+')':(F.u==='kg'?'por kg':'por unidad'))+(M[e]&&M[e].p?' · última vez <span class="num">'+money(M[e].p)+'</span>'+(F.u==='kg'?'/kg':''):'')}
       else if(a){const v=a.filter(x=>x>0);pr='desde <b class="num">'+money(Math.min(...v))+'</b> · '+v.length+(v.length===1?' cadena':' cadenas')}
       else{const c=catOf(e);pr=c&&c[1]>0?'ref. <span class="num">'+money(c[1])+'</span>':'sin precio de referencia'}
-      return `<div class="rr"><span class="th" data-img="${esc(e)}" data-ini="${esc(n.charAt(0))}">${esc(n.charAt(0))}</span><div class="n">${esc(n)}</div><div class="d"><button type="button" class="st" data-st-e="${esc(e)}" data-st-n="${esc(n)}" aria-label="Ver evolución del precio"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 15 L7 9 L11 12 L18 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M2 18 H18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button> <span class="tag">${esc(F?F.g:(S2[s]||''))}</span>${pr} <span data-tr="${esc(e)}"></span></div>
+      return `<div class="rr"><span class="th" data-img="${esc(e)}" data-ficha="${esc(e)}" data-ini="${esc(n.charAt(0))}">${esc(n.charAt(0))}</span><div class="n" data-ficha="${esc(e)}">${esc(n)}</div><div class="d"><button type="button" class="st" data-st-e="${esc(e)}" data-st-n="${esc(n)}" aria-label="Ver evolución del precio"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 15 L7 9 L11 12 L18 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M2 18 H18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button> <span class="tag">${esc(F?F.g:(S2[s]||''))}</span>${pr} <span data-tr="${esc(e)}"></span></div>
         <button type="button" class="add${it?' in':''}" data-add="${esc(e)}" aria-label="Agregar ${esc(n)}">${it?'✓ '+qtyTxt(it.q,it.u):'+'}</button></div>`}).join('')
     :'<div class="hint">No encontré productos'+(q?' con "'+esc(q)+'"':'')+'.</div>')
     +(q?`<button type="button" class="own" id="lown">+ Agregar "${esc(q)}" como producto propio</button>`:'')+'</div>';
@@ -891,15 +945,15 @@ function renderL(){
   $('lcount').textContent=n?(L.filter(x=>x.done).length+' de '+n+' en el changuito'):'';
   const maxK=Math.max(0,...T.per.map(x=>x.k)),full=T.per.filter(x=>x.k===maxK).sort((a,b)=>a.t-b.t);
   const cheapest=full.length?full[0].i:-1;
-  $('lsel').innerHTML=n?[`<button type="button" data-c="min" class="${LC==='min'?'on':''}"><small>Promedio</small><b>Más barato</b></button>`,
+  $('lsel').innerHTML=n?[`<button type="button" data-c="min" class="${LC==='min'?'on':''}"><small>${PR.zona?'Combinando':'Promedio'}</small><b>Más barato</b></button>`,
     ...T.per.sort((a,b)=>b.k-a.k||a.t-b.t).map(x=>`<button type="button" data-c="${x.i}" class="${String(LC)===String(x.i)?'on':''} ${x.i===cheapest&&full.length>1?'cheap':''}"><small>${esc(x.n)} · ${x.k}/${n}</small><b class="num">${money(x.t)}</b></button>`)].join(''):'';
-  $('lnote').textContent=n?'Ojo: son precios PROMEDIO de todas las sucursales de cada cadena, informados a Precios Claros (SEPA) el '+(PR.fecha||'')+'. No son el precio exacto de tu súper y no incluyen ofertas. Frutas, verduras y carnes: precio publicado en la web de Carrefour o Jumbo. "Más barato" toma, producto por producto, la cadena más barata. En cada cadena, x/'+n+' indica cuántos productos tienen precio ahí.':'Buscá productos o marcas y armá tu changuito antes de ir al súper.';
+  $('ltl').textContent=PR.zona?'Total estimado · precios en '+zonaNombre():'Total estimado · precios promedio';$('lnote').textContent=n?(PR.zona?'Precio más frecuente de cada cadena en '+zonaNombre()+', informado a Precios Claros (SEPA) el '+(PR.fecha||'')+'. Puede variar según la sucursal; las promos son las que informa la mayoría de las sucursales.':'Ojo: son precios PROMEDIO de todas las sucursales del país, informados a Precios Claros (SEPA) el '+(PR.fecha||'')+'. Elegí tu zona para ver los de tu provincia.')+' Frutas, verduras y carnes: precio publicado en la web de Carrefour o Jumbo. "Más barato" toma, producto por producto, la cadena más barata. En cada cadena, x/'+n+' indica cuántos productos tienen precio ahí.':'Buscá productos o marcas y armá tu changuito antes de ir al súper.';
   if(!n){$('lmain').innerHTML='<div class="lempty">Tu lista está vacía. Buscá arriba o elegí una sección.</div>';return}
   const groups=S2.map((s,i)=>({s,i,items:L.filter(x=>(x.s??8)===i)})).filter(g=>g.items.length);
   $('lmain').innerHTML=groups.map(g=>{const sub=g.items.reduce((a,it)=>a+priceOf(it,LC).v*it.q,0);
     return `<div class="lsec"><h3>${esc(g.s)} <span class="num">${money(sub)}</span></h3>${g.items.map(it=>{const P=priceOf(it,LC);
       return `<div class="li${it.done?' done':''}"><button type="button" class="ck" data-ck="${it.id}" aria-label="${it.done?'Sacar del changuito':'Al changuito'}"><i></i></button>
-        <span class="th" data-img="${esc(it.e||'')}" data-ini="${esc(it.n.charAt(0))}">${esc(it.n.charAt(0))}</span><div><div class="n">${esc(it.n)}</div>${it.e?`<div data-tr="${esc(it.e)}"></div>`:''}<div class="d"><button type="button" class="st" data-st-e="${esc(it.e||'')}" data-st-n="${esc(it.n)}" aria-label="Ver evolución del precio"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 15 L7 9 L11 12 L18 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M2 18 H18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button> ${P.v?'<span class="num">'+money(P.v)+'</span>'+(it.u==='kg'?'/kg':' c/u')+' · '+(['tu precio','última vez','referencia'].includes(P.src)||P.src.startsWith('web ')?esc(P.src):'prom. '+esc(P.src))+' · ':''}<button type="button" data-pp="${it.id}">${it.p>0?'cambiar precio':'poner precio'}</button></div></div>
+        <span class="th" data-img="${esc(it.e||'')}" data-ini="${esc(it.n.charAt(0))}">${esc(it.n.charAt(0))}</span><div><div class="n"${it.e?` data-ficha="${esc(it.e)}"`:''}>${esc(it.n)}</div>${it.e?`<div data-tr="${esc(it.e)}"></div>`:''}<div class="d"><button type="button" class="st" data-st-e="${esc(it.e||'')}" data-st-n="${esc(it.n)}" aria-label="Ver evolución del precio"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 15 L7 9 L11 12 L18 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M2 18 H18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button> ${P.v?'<span class="num">'+money(P.v)+'</span>'+(it.u==='kg'?'/kg':' c/u')+' · '+(['tu precio','última vez','referencia'].includes(P.src)||P.src.startsWith('web ')?esc(P.src):(PR.zona?'':'prom. ')+esc(P.src))+' · '+(P.i!=null&&!it.p?promoTxt(promoOf(it.e,P.i))+' ':''):''}<button type="button" data-pp="${it.id}">${it.p>0?'cambiar precio':'poner precio'}</button></div></div>
         <div class="r"><div style="display:flex;gap:6px;align-items:center"><b class="num">${P.v?money(P.v*it.q):'—'}</b><button type="button" class="del" data-del="${it.id}" aria-label="Eliminar de la lista">✕</button></div><div class="qs"><button type="button" data-qm="${it.id}" aria-label="Menos">−</button><button type="button" class="qv num" data-qe="${it.id}" aria-label="Cambiar cantidad">${qtyTxt(it.q,it.u)}</button><button type="button" data-qp="${it.id}" aria-label="Más">+</button></div></div></div>`}).join('')}</div>`}).join('');
   fillTrends($('lmain'));fillImgs($('lmain'));
 }
@@ -939,7 +993,7 @@ async function openChart(e,n){
   $('gtit').textContent=n||'Producto';$('gsum').textContent='Cargando…';$('gdlg').classList.add('on');
   const series=[];let unidad='';
   if(e){const h=await histOf(e);const S=h&&(h.p[e]||h.p['0'+e]||h.p[String(e).replace(/^0+/,'')]);
-    if(S){const C=h.c||PR.cadenas||[];for(let c=0;c<C.length;c++){const pts=h.d.map((d,i)=>({d,v:S[i]&&S[i][c]||0})).filter(x=>x.v>0);if(pts.length)series.push({n:(h.c?'web ':'prom. ')+C[c],pts})}}
+    if(S){const C=h.c||PR.cadenas||[];for(let c=0;c<C.length;c++){const pts=h.d.map((d,i)=>({d,v:S[i]&&S[i][c]||0})).filter(x=>x.v>0);if(pts.length)series.push({n:(String(e).startsWith('f:')?'web ':'prom. país ')+C[c],pts})}}
     if(String(e).startsWith('f:')&&FRM[e])unidad=FRM[e].u==='kg'?'/kg':''}
   const mine=pagos(e,n);if(mine.length)series.push({n:'lo que pagaste',pts:mine,mine:true});
   G={series,unidad};drawChart()}
@@ -991,6 +1045,64 @@ function renderHS(){
   fillImgs(box)}
 let hqT;$('hq').addEventListener('input',()=>{clearTimeout(hqT);hqT=setTimeout(renderHS,150)});
 $('hx').addEventListener('click',()=>{$('hq').value='';renderHS();$('hq').blur()});
+
+// ---- Productos: buscador con ficha ----
+let psec=-1;
+function renderPChips(){const S2=SECS();$('pchips').innerHTML=['Todas',...S2].map((n,i)=>`<button type="button" data-s="${i-1}" class="${psec===i-1?'on':''}">${esc(n)}</button>`).join('')}
+$('pchips').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;psec=+b.dataset.s;renderP()});
+function renderP(){renderPChips();renderZona();
+  const q=$('pq').value.trim(),box=$('pres');$('px').hidden=!q&&psec<0;
+  if(!q&&psec<0){box.innerHTML='<div class="rbody"><div class="hint">Buscá un producto o una marca para ver cuánto sale en cada súper. Tocá uno para ver su ficha y sumarlo a tu lista.</div></div>';return}
+  const r=search(q,psec);if(!r){box.innerHTML='<div class="rbody"><div class="hint">Cargando productos…</div></div>';return}
+  const S2=SECS();
+  box.innerHTML=`<div class="rhead"><span>${r.length?(r.length>=40?'Primeros 40 resultados':r.length+(r.length===1?' resultado':' resultados')):''}</span></div><div class="rbody">`+(r.length?r.map(([e,,n,s,,fr])=>{const F=fr&&FRM[e];
+      const pl=F?null:preciosOf(e),w=F?webFresco(e,'min'):null;
+      const pr=F?(w?'web desde <b class="num">'+money(w.v)+'</b>'+(F.u==='kg'?'/kg':''):(F.u==='kg'?'por kg':'por unidad'))
+        :pl.length?'desde <b class="num">'+money(pl[0].v)+'</b> en '+esc(pl[0].n)+' · '+pl.length+' súper'+(pl.some(x=>x.pr)?' <span class="promo">promo</span>':''):'sin precios informados';
+      return `<div class="rr"><span class="th" data-img="${esc(e)}" data-ficha="${esc(e)}" data-ini="${esc(n.charAt(0))}">${esc(n.charAt(0))}</span><div class="n" data-ficha="${esc(e)}">${esc(n)}</div>
+        <div class="d"><span class="tag">${esc(F?F.g:(S2[s]||''))}</span>${pr} <span data-tr="${esc(e)}"></span></div>
+        <button type="button" class="add" data-ficha="${esc(e)}" aria-label="Ver ficha de ${esc(n)}" style="font-size:14px">Ver</button></div>`}).join('')
+    :'<div class="hint">No encontré productos'+(q?' con "'+esc(q)+'"':'')+'.</div>')+'</div>';
+  fillTrends(box);fillImgs(box)}
+let pqT;$('pq').addEventListener('input',()=>{clearTimeout(pqT);pqT=setTimeout(renderP,150)});
+$('px').addEventListener('click',()=>{$('pq').value='';psec=-1;renderP();$('pq').blur()});
+// link a la web de cada súper (búsqueda por código de barras)
+const WEB={'Carrefour':'www.carrefour.com.ar','Carrefour Maxi':'www.carrefour.com.ar','Jumbo':'www.jumbo.com.ar','Vea':'www.vea.com.ar','Disco':'www.disco.com.ar',
+  'ChangoMâs':'www.masonline.com.ar','Día':'diaonline.supermercadosdia.com.ar','Toledo':'www.toledodigital.com.ar','Josimar':'www.josimar.com.ar'};
+const webUrl=(c,e)=>c==='Coto'?'https://www.cotodigital.com.ar/sitios/cdigi/browse?Ntt='+encodeURIComponent(e):WEB[c]?`https://${WEB[c]}/${encodeURIComponent(e)}?_q=${encodeURIComponent(e)}&map=ft`:'';
+let fq=1;
+function openFicha(e){if(!e)return;e=String(e);
+  const F=FRM[e],c=F?null:catOf(e),n=F?F.n:(lookup(e)||(c&&c[0])||'Producto'),it=L.find(x=>x.e===e),u=F?F.u:(it&&it.u)||'u';
+  fq=1;
+  const S2=SECS(),sec=F?F.g:(c?S2[c[2]??8]:'');
+  let filas='';
+  if(F){const a=(FP.p||{})[e]||[];filas=(FP.cadenas||[]).map((cn,i)=>a[i]?{n:cn,v:a[i][0],x:a[i][1]}:null).filter(Boolean).sort((x,y)=>x.v-y.v)
+      .map((x,k,A)=>`<div class="frow${k===0&&A.length>1?' best':''}"><div class="c">${esc(x.n)} <small>web</small></div><b class="num">${money(x.v)}${u==='kg'?'/kg':''}</b><div class="x"><span style="color:var(--mute)">${esc(x.x||'')}</span></div></div>`).join('')}
+  else{const pl=preciosOf(e);filas=pl.map((x,k)=>{const url=webUrl(x.n,e);
+      return `<div class="frow${k===0&&pl.length>1?' best':''}"><div class="c">${esc(x.n)}${k===0&&pl.length>1?' <small>· más barato</small>':''}</div><b class="num">${money(x.v)}</b><div class="x">${x.pr?promoTxt(x.pr):''}${url?`<a href="${esc(url)}" target="_blank" rel="noopener">Ver en la tienda ↗</a>`:''}</div></div>`}).join('')}
+  const mine=pagos(e,n).slice(-3).reverse();
+  const fd=d=>{const [y,m,dd]=d.split('-');return dd+'/'+m+'/'+y.slice(2)};
+  $('fbody').innerHTML=`<div class="fhd"><span class="th" data-img="${esc(e)}" data-ini="${esc(n.charAt(0))}">${esc(n.charAt(0))}</span><div><h3>${esc(n)}</h3><small>${esc(sec||'')}${F?'':' · código '+esc(e)}</small>
+      <div data-tr="${esc(e)}" style="margin-top:4px"></div>
+      <button type="button" class="st" data-st-e="${esc(e)}" data-st-n="${esc(n)}" aria-label="Ver evolución del precio" style="margin-top:4px"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 15 L7 9 L11 12 L18 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M2 18 H18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button></div></div>
+    <div class="fsec" style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span>${F?'Precio en la web':'Precios por súper'}</span>${F?'':'<button type="button" class="zbtn"></button>'}</div>
+    ${filas||'<div style="color:var(--mute);padding:8px 0">Todavía no hay precios informados para este producto'+(PR.zona?' en '+esc(zonaNombre()):'')+'.</div>'}
+    <div class="lnote" style="margin-top:8px">${F?'Precio publicado en la web de cada súper (puede tener ofertas online).':PR.zona?'Precio más frecuente en '+esc(zonaNombre())+' según Precios Claros (SEPA), '+esc(PR.fecha||'')+'. Puede variar según la sucursal.':'Promedio de todas las sucursales del país (SEPA), '+esc(PR.fecha||'')+'. Elegí tu zona para ver los de tu provincia.'}</div>
+    ${mine.length?'<div class="fsec">Lo que pagaste</div>'+mine.map(x=>`<div style="display:flex;justify-content:space-between;padding:4px 0;font-size:14px"><span>${esc(fd(x.d))}${x.l?' · '+esc(x.l):''}</span><span class="num">${money(x.v)}</span></div>`).join(''):''}
+    <div class="fadd"><div class="qs"><button type="button" id="fqm" aria-label="Menos">−</button><button type="button" class="qv num" id="fqv"></button><button type="button" id="fqp" aria-label="Más">+</button></div>
+      <button type="button" class="go" id="fgo"></button></div>`;
+  const uu=u==='kg'?'kg':'u',st=uu==='kg'?.25:1;
+  const upd=()=>{$('fqv').textContent=qtyTxt(fq,uu);const ya=L.find(x=>x.e===e);$('fgo').textContent=ya?'Sumar (ya tenés '+qtyTxt(ya.q,ya.u)+')':'Agregar a mi lista'};
+  $('fqm').onclick=()=>{fq=Math.max(st,+(fq-st).toFixed(3));upd()};$('fqp').onclick=()=>{fq=+(fq+st).toFixed(3);upd()};
+  $('fqv').onclick=()=>ask('Cantidad (ej: 3, 750 g, 1,5 kg)',qtyTxt(fq,uu),v=>{const r=parseQty(v,uu);if(r&&r.q>0){fq=r.q;upd()}},'text');
+  $('fgo').onclick=()=>{let x=L.find(y=>y.e===e);
+    if(x){x.q=+(x.q+fq).toFixed(3)}else{x={id:'l'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),e,n,q:fq,s:F?0:(c?c[2]??8:8),done:false};if(uu==='kg')x.u='kg';L.push(x)}
+    saveL();if(!$('v-lista').hidden)renderL();$('fdlg').classList.remove('on');toast('En tu lista: '+qtyTxt(x.q,x.u)+' · '+n.slice(0,30),null)};
+  upd();renderZona();fillTrends($('fbody'));fillImgs($('fbody'));
+  $('fdlg').classList.add('on');$('fdlg').firstElementChild.scrollTop=0}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-ficha]');if(!b)return;e.preventDefault();openFicha(b.dataset.ficha)});
+$('fcl').addEventListener('click',()=>$('fdlg').classList.remove('on'));
+$('fdlg').addEventListener('click',e=>{if(e.target===$('fdlg'))$('fdlg').classList.remove('on')});
 
 // ---- Compartir lista por link ----
 // El link lleva la lista adentro (#lista=...): [ean, cantidad, nombre, sección, precio propio]

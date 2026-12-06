@@ -32,7 +32,7 @@ CADENA = [(r"^hipermercado carrefour|^carrefour$|^market$|^express$|^carrefour (
           (r"la anonima", "La Anónima"), (r"toledo", "Toledo"), (r"cooperativa obrera", "Cooperativa Obrera"),
           (r"libertad", "Libertad"), (r"comodin", "Comodín"), (r"unicoop", "Unicoop"), (r"california", "California"),
           (r"josimar", "Josimar"), (r"mariano max", "Mariano Max"), (r"atomo", "Átomo")]
-EXCLUIR = re.compile(r"axion|estacion|ypf|shell|puma|simplicity|full\b", re.I)
+EXCLUIR = re.compile(r"axion|estacion|ypf|shell|puma|simplicity|full\b|deheza", re.I)
 
 
 def sin_tilde(t):
