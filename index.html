@@ -103,7 +103,7 @@ label{display:block;font-size:13px;color:var(--mute);margin-bottom:4px}
   <button type="button" class="scan" id="scanb"><svg viewBox="0 0 26 20" fill="currentColor" aria-hidden="true"><rect x="0" y="0" width="2" height="20"/><rect x="4" y="0" width="1" height="20"/><rect x="7" y="0" width="3" height="20"/><rect x="12" y="0" width="1" height="20"/><rect x="15" y="0" width="2" height="20"/><rect x="19" y="0" width="1" height="20"/><rect x="22" y="0" width="1" height="20"/><rect x="24" y="0" width="2" height="20"/></svg><span id="scant">Escanear con la cámara</span></button>
   <button type="button" class="photo" id="photob">o sacar una foto del código</button>
   <div class="rstat" id="rstat">Preparando lector…</div>
-  <div class="found" id="found"><button type="button" id="unscan">Quitar</button><div class="fhead"><span class="th" id="fimg" hidden></span><div style="min-width:0;flex:1"><b id="fname"></b><div id="ftrend" class="ftrend" hidden></div><small id="fean"></small></div></div><div id="fref" class="fref"></div><div id="falt" class="falt"></div></div>
+  <div class="found" id="found"><button type="button" id="unscan">Quitar</button><div class="fhead"><span class="th" id="fimg" hidden></span><div style="min-width:0;flex:1"><b id="fname"></b><div id="ftrend" class="ftrend" hidden></div><button type="button" class="st" id="fst" aria-label="Ver evolución del precio" style="margin:2px 0 4px"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 15 L7 9 L11 12 L18 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M2 18 H18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button><small id="fean"></small></div></div><div id="fref" class="fref"></div><div id="falt" class="falt"></div></div>
   <div class="row">
     <div><label for="pr" id="prl">Precio por unidad</label><input class="in num" id="pr" inputmode="decimal" placeholder="0" required></div>
     <div><label for="qt">Cantidad</label><div class="qty"><button type="button" id="qm" aria-label="Menos">−</button><input class="num" id="qt" inputmode="decimal" value="1"><button type="button" id="qp" aria-label="Más">+</button><select id="qu" aria-label="Unidad"><option value="u">u</option><option value="kg">kg</option><option value="g">g</option></select></div></div>
@@ -170,6 +170,8 @@ label{display:block;font-size:13px;color:var(--mute);margin-bottom:4px}
 </style>
 </div>
 <div class="view" id="v-hist" hidden>
+<div class="hsearch"><input class="in" type="search" id="hq" placeholder="Buscar en tus compras: dulce de leche, yerba…" autocomplete="off" enterkeyhint="search"><button type="button" id="hx" hidden>Cerrar</button></div>
+<div class="res" id="hres" hidden></div>
 <section class="hist">
   <div class="hhead"><h2>Compras cerradas</h2><button type="button" class="xls" id="xlsb">Descargar Excel</button></div>
   <div class="mt num" id="hmes" style="font-family:Inter,sans-serif"></div>
@@ -237,6 +239,20 @@ label{display:block;font-size:13px;color:var(--mute);margin-bottom:4px}
 .th{width:48px;height:48px;border-radius:10px;background:light-dark(#f1ebe3,#342c29) center/contain no-repeat;display:flex;align-items:center;justify-content:center;font-weight:600;color:var(--mute);font-size:18px;overflow:hidden;flex:none}
 .th.ok{background-color:#fff;color:transparent}
 .th[hidden]{display:none}
+.st{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;min-height:28px;padding:0;border-radius:8px;border:1px solid var(--line);color:var(--acc);vertical-align:middle;position:relative;flex:none}
+.st::before{content:'';position:absolute;inset:-8px}.st svg{width:16px;height:16px}
+.del{min-width:28px;min-height:28px;padding:0;color:var(--mute);font-size:18px;line-height:1;position:relative}.del::before{content:'';position:absolute;inset:-8px}
+.gdlg>div{max-width:560px}
+.gfig{position:relative;height:240px;margin:8px 0}.gfig svg{position:absolute;inset:0;width:100%;height:100%}
+.gtog{display:flex;gap:6px;margin:6px 0}.gtog button{min-height:34px;border:1px solid var(--line);border-radius:10px;padding:0 12px;font-size:13px}.gtog button.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.gleg{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:12px;color:var(--mute)}.gleg i{display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin-right:4px}
+.gsum{font-size:13px;color:var(--mute);margin:2px 0}
+.hsearch{display:flex;gap:8px;margin:4px 0 10px}.hsearch .in{flex:1;background:var(--paper);border-color:transparent}
+.hsearch #hx{background:var(--ink);color:var(--paper);font-weight:600;font-size:14px;min-height:52px;border-radius:12px}
+.hp{padding:10px 0;border-top:1px dashed var(--line)}.hp:first-child{border-top:0}
+.hph{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:2px 10px;align-items:center}
+.hph .n{font-weight:600;line-height:1.3}.hph .d{font-size:13px;color:var(--mute);grid-column:2}.hph .th{grid-row:1/3}.hph .st{grid-row:1/3;grid-column:3}
+.hl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;font-size:14px;padding:5px 0 0 58px}.hl span:first-child{color:var(--mute)}
 .li .th{width:44px;height:44px}
 .rr .add{grid-row:1/3;grid-column:3;min-width:48px;min-height:44px;border-radius:12px;background:var(--acc);color:#fff;font-size:22px;font-weight:600;padding:0 10px}
 .rr .add.in{background:transparent;color:var(--acc);border:1.5px solid var(--acc);font-size:15px}
@@ -289,6 +305,14 @@ label{display:block;font-size:13px;color:var(--mute);margin-bottom:4px}
   <p style="margin:0 0 4px;font-weight:600">Te compartieron una lista</p>
   <p id="itxt" style="margin:0 0 8px;color:var(--mute);font-size:14px"></p>
   <div class="b" style="flex-wrap:wrap"><button type="button" id="ino">Cancelar</button><button type="button" id="irep">Reemplazar mi lista</button><button type="button" class="ok" id="iadd">Sumar a mi lista</button></div>
+</div></div>
+<div class="dlg gdlg" id="gdlg"><div>
+  <p id="gtit" style="margin:0;font-weight:600"></p>
+  <p class="gsum" id="gsum"></p>
+  <div class="gtog"><button type="button" data-gv="w" class="on">Por semana</button><button type="button" data-gv="d">Por día</button></div>
+  <div class="gfig"><svg id="gsvg" role="img" aria-label="Evolución del precio"></svg></div>
+  <div class="gleg" id="gleg"></div>
+  <div class="b"><button type="button" class="ok" id="gok">Cerrar</button></div>
 </div></div>
 <div class="dlg" id="qdlg"><div>
   <p id="qtxt" style="margin:0 0 4px;font-weight:600"></p>
@@ -826,7 +850,7 @@ function renderRes(){
       let pr='';if(F){const w=webFresco(e,'min');pr=(w?'web desde <b class="num">'+money(w.v)+'</b>'+(F.u==='kg'?'/kg':' c/u')+' ('+esc(w.src.slice(4))+')':(F.u==='kg'?'por kg':'por unidad'))+(M[e]&&M[e].p?' · última vez <span class="num">'+money(M[e].p)+'</span>'+(F.u==='kg'?'/kg':''):'')}
       else if(a){const v=a.filter(x=>x>0);pr='desde <b class="num">'+money(Math.min(...v))+'</b> · '+v.length+(v.length===1?' cadena':' cadenas')}
       else{const c=catOf(e);pr=c&&c[1]>0?'ref. <span class="num">'+money(c[1])+'</span>':'sin precio de referencia'}
-      return `<div class="rr"><span class="th" data-img="${esc(e)}" data-ini="${esc(n.charAt(0))}">${esc(n.charAt(0))}</span><div class="n">${esc(n)}</div><div class="d"><span class="tag">${esc(F?F.g:(S2[s]||''))}</span>${pr} <span data-tr="${esc(e)}"></span></div>
+      return `<div class="rr"><span class="th" data-img="${esc(e)}" data-ini="${esc(n.charAt(0))}">${esc(n.charAt(0))}</span><div class="n">${esc(n)}</div><div class="d"><button type="button" class="st" data-st-e="${esc(e)}" data-st-n="${esc(n)}" aria-label="Ver evolución del precio"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 15 L7 9 L11 12 L18 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M2 18 H18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button> <span class="tag">${esc(F?F.g:(S2[s]||''))}</span>${pr} <span data-tr="${esc(e)}"></span></div>
         <button type="button" class="add${it?' in':''}" data-add="${esc(e)}" aria-label="Agregar ${esc(n)}">${it?'✓ '+qtyTxt(it.q,it.u):'+'}</button></div>`}).join('')
     :'<div class="hint">No encontré productos'+(q?' con "'+esc(q)+'"':'')+'.</div>')
     +(q?`<button type="button" class="own" id="lown">+ Agregar "${esc(q)}" como producto propio</button>`:'')+'</div>';
@@ -865,8 +889,8 @@ function renderL(){
   $('lmain').innerHTML=groups.map(g=>{const sub=g.items.reduce((a,it)=>a+priceOf(it,LC).v*it.q,0);
     return `<div class="lsec"><h3>${esc(g.s)} <span class="num">${money(sub)}</span></h3>${g.items.map(it=>{const P=priceOf(it,LC);
       return `<div class="li${it.done?' done':''}"><button type="button" class="ck" data-ck="${it.id}" aria-label="${it.done?'Sacar del changuito':'Al changuito'}"><i></i></button>
-        <span class="th" data-img="${esc(it.e||'')}" data-ini="${esc(it.n.charAt(0))}">${esc(it.n.charAt(0))}</span><div><div class="n">${esc(it.n)}</div>${it.e?`<div data-tr="${esc(it.e)}"></div>`:''}<div class="d">${P.v?'<span class="num">'+money(P.v)+'</span>'+(it.u==='kg'?'/kg':' c/u')+' · '+(['tu precio','última vez','referencia'].includes(P.src)||P.src.startsWith('web ')?esc(P.src):'prom. '+esc(P.src))+' · ':''}<button type="button" data-pp="${it.id}">${it.p>0?'cambiar precio':'poner precio'}</button></div></div>
-        <div class="r"><b class="num">${P.v?money(P.v*it.q):'—'}</b><div class="qs"><button type="button" data-qm="${it.id}" aria-label="Menos">−</button><button type="button" class="qv num" data-qe="${it.id}" aria-label="Cambiar cantidad">${qtyTxt(it.q,it.u)}</button><button type="button" data-qp="${it.id}" aria-label="Más">+</button></div></div></div>`}).join('')}</div>`}).join('');
+        <span class="th" data-img="${esc(it.e||'')}" data-ini="${esc(it.n.charAt(0))}">${esc(it.n.charAt(0))}</span><div><div class="n">${esc(it.n)}</div>${it.e?`<div data-tr="${esc(it.e)}"></div>`:''}<div class="d"><button type="button" class="st" data-st-e="${esc(it.e||'')}" data-st-n="${esc(it.n)}" aria-label="Ver evolución del precio"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 15 L7 9 L11 12 L18 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M2 18 H18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button> ${P.v?'<span class="num">'+money(P.v)+'</span>'+(it.u==='kg'?'/kg':' c/u')+' · '+(['tu precio','última vez','referencia'].includes(P.src)||P.src.startsWith('web ')?esc(P.src):'prom. '+esc(P.src))+' · ':''}<button type="button" data-pp="${it.id}">${it.p>0?'cambiar precio':'poner precio'}</button></div></div>
+        <div class="r"><div style="display:flex;gap:6px;align-items:center"><b class="num">${P.v?money(P.v*it.q):'—'}</b><button type="button" class="del" data-del="${it.id}" aria-label="Eliminar de la lista">✕</button></div><div class="qs"><button type="button" data-qm="${it.id}" aria-label="Menos">−</button><button type="button" class="qv num" data-qe="${it.id}" aria-label="Cambiar cantidad">${qtyTxt(it.q,it.u)}</button><button type="button" data-qp="${it.id}" aria-label="Más">+</button></div></div></div>`}).join('')}</div>`}).join('');
   fillTrends($('lmain'));fillImgs($('lmain'));
 }
 $('lsel').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;LC=b.dataset.c==='min'?'min':+b.dataset.c;try{localStorage.setItem(LCK,String(LC))}catch(e){}renderL()});
@@ -876,8 +900,9 @@ function toCart(it,on){
     toast(P.v?'Al changuito: '+it.n.slice(0,30):'Al changuito. Poné el precio en el ticket',null)}
   else{S.items=S.items.filter(r=>r.lid!==it.id);it.done=false}
   saveL();render();renderL()}
-$('lmain').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const id=b.dataset.ck||b.dataset.qm||b.dataset.qp||b.dataset.pp||b.dataset.qe,it=L.find(x=>x.id===id);if(!it)return;
+$('lmain').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const id=b.dataset.ck||b.dataset.qm||b.dataset.qp||b.dataset.pp||b.dataset.qe||b.dataset.del,it=L.find(x=>x.id===id);if(!it)return;
   if(b.dataset.ck){toCart(it,!it.done);return}
+  if(b.dataset.del){const prev=L.slice();L=L.filter(x=>x!==it);const row=S.items.find(r=>r.lid===it.id);if(row)delete row.lid;saveL();renderL();toast('Eliminado: '+it.n.slice(0,30),()=>{L=prev;saveL();renderL()});return}
   if(b.dataset.qe){ask('Cantidad de '+it.n.slice(0,40)+' (ej: 3, 750 g, 1,5 kg)',qtyTxt(it.q,it.u),v=>{const r=parseQty(v,it.u||'u');if(!(r.q>0))return;
       it.q=r.q;if(r.u==='kg')it.u='kg';else delete it.u;const row=S.items.find(x=>x.lid===it.id);if(row){row.q=it.q;if(it.u)row.u=it.u;else delete row.u;render()}saveL();renderL()},'text');return}
   if(b.dataset.qp||b.dataset.qm){const d=(b.dataset.qp?1:-1)*(it.u==='kg'?.25:1);
@@ -894,6 +919,69 @@ $('lclear').addEventListener('click',()=>{if(!L.length)return;const prev=L.slice
 function markFromTicket(row){const nn=norm(row.n);const it=L.find(x=>!x.done&&((row.e&&x.e===row.e)||(nn&&norm(x.n)===nn)));if(it){it.done=true;row.lid=it.id;saveL();toast('Tachado de tu lista: '+it.n.slice(0,30),null)}}
 renderTabs();
 try{showView(localStorage.getItem('compras-vista')||'comprar')}catch(e){showView('comprar')}
+
+// ---- Gráfico de evolución del precio ----
+const GCOL=['#2563eb','#db2777','#16a34a','#9333ea','#ea580c','#0891b2','#ca8a04'];
+let G=null,GV='w',gRO=null;
+const isoW=d=>{const t=new Date(d+'T12:00:00'),day=(t.getDay()+6)%7;t.setDate(t.getDate()-day);return t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0')};
+function pagos(e,n){const k=keyOf({e,n}),out=[];for(const c of H)for(const i of c.items)if(i.p>0&&keyOf(i)===k)out.push({d:c.d,v:+i.p,l:c.l||''});return out.sort((a,b)=>a.d.localeCompare(b.d))}
+async function openChart(e,n){
+  $('gtit').textContent=n||'Producto';$('gsum').textContent='Cargando…';$('gdlg').classList.add('on');
+  const series=[];let unidad='';
+  if(e){const h=await histOf(e);const S=h&&(h.p[e]||h.p['0'+e]||h.p[String(e).replace(/^0+/,'')]);
+    if(S){const C=h.c||PR.cadenas||[];for(let c=0;c<C.length;c++){const pts=h.d.map((d,i)=>({d,v:S[i]&&S[i][c]||0})).filter(x=>x.v>0);if(pts.length)series.push({n:(h.c?'web ':'prom. ')+C[c],pts})}}
+    if(String(e).startsWith('f:')&&FRM[e])unidad=FRM[e].u==='kg'?'/kg':''}
+  const mine=pagos(e,n);if(mine.length)series.push({n:'lo que pagaste',pts:mine,mine:true});
+  G={series,unidad};drawChart()}
+function aggr(pts){if(GV==='d')return pts;const m=new Map();for(const p of pts){const k=isoW(p.d),a=m.get(k)||{d:k,s:0,n:0};a.s+=p.v;a.n++;m.set(k,a)}return [...m.values()].map(a=>({d:a.d,v:a.s/a.n}))}
+function drawChart(){
+  const sv=$('gsvg');if(!G)return;
+  const S=G.series.map(s=>({...s,pts:aggr(s.pts)})).filter(s=>s.pts.length);
+  if(!S.length){$('gsum').textContent='Todavía no hay historial de precios para este producto.';sv.innerHTML='';$('gleg').innerHTML='';return}
+  const all=S.flatMap(s=>s.pts),dates=[...new Set(all.map(p=>p.d))].sort();
+  const first=S.filter(s=>!s.mine&&s.pts.length>1&&s.pts[0].d!==s.pts[s.pts.length-1].d).map(s=>[s.pts[0].v,s.pts[s.pts.length-1].v]);
+  const ch=first.length?Math.exp(first.reduce((a,[x,y])=>a+Math.log(y/x),0)/first.length)-1:null;
+  const fd=d=>{const [y,m,dd]=d.split('-');return dd+'/'+m};
+  $('gsum').textContent=(ch!=null&&dates.length>1?(ch>=0?'Subió ':'Bajó ')+Math.abs(ch*100).toLocaleString('es-AR',{maximumFractionDigits:1})+'% entre el '+fd(dates[0])+' y el '+fd(dates[dates.length-1])+' (promedio de cadenas). ':'')+(GV==='w'?'Promedio por semana.':'Por día.');
+  $('gleg').innerHTML=S.map((s,i)=>`<span><i style="background:${s.mine?'var(--ink)':GCOL[i%GCOL.length]}"></i>${esc(s.n)}</span>`).join('');
+  const draw=()=>{const W=sv.clientWidth,Hh=sv.clientHeight;if(!W)return;
+    const L=54,R=10,T=10,B=24,vs=all.map(p=>p.v),mn=Math.min(...vs),mx=Math.max(...vs),pad=(mx-mn)*.12||mx*.05||1,lo=mn-pad,hi=mx+pad;
+    const t0=new Date(dates[0]).getTime(),t1=new Date(dates[dates.length-1]).getTime();
+    const X=d=>dates.length<2?L+(W-L-R)/2:L+(W-L-R)*(new Date(d).getTime()-t0)/(t1-t0),Y=v=>T+(Hh-T-B)*(1-(v-lo)/(hi-lo));
+    const mon=v=>'$'+Math.round(v).toLocaleString('es-AR');
+    let g=[lo+pad,(lo+hi)/2,hi-pad].map(t=>`<line x1="${L}" x2="${W-R}" y1="${Y(t)}" y2="${Y(t)}" stroke="var(--line)"/><text x="${L-6}" y="${Y(t)+4}" text-anchor="end" font-size="11" fill="var(--mute)">${mon(t)}</text>`).join('');
+    const xt=dates.length>1?[dates[0],dates[dates.length-1]]:dates;
+    g+=xt.map((d,i)=>`<text x="${X(d)}" y="${Hh-6}" font-size="11" fill="var(--mute)" text-anchor="${dates.length<2?'middle':i?'end':'start'}">${fd(d)}</text>`).join('');
+    S.forEach((s,i)=>{const col=s.mine?'var(--ink)':GCOL[i%GCOL.length];
+      if(s.pts.length>1)g+=`<polyline fill="none" stroke="${col}" stroke-width="1.5" ${s.mine?'stroke-dasharray="4 3"':''} stroke-linejoin="round" points="${s.pts.map(p=>X(p.d)+','+Y(p.v)).join(' ')}"/>`;
+      g+=s.pts.map(p=>`<circle cx="${X(p.d)}" cy="${Y(p.v)}" r="${s.mine?3.5:2.5}" fill="${s.mine?'var(--paper)':col}" stroke="${col}" stroke-width="1.5"><title>${esc(s.n)} · ${fd(p.d)}: ${mon(p.v)}${G.unidad}${p.l?' · '+esc(p.l):''}</title></circle>`).join('')});
+    sv.innerHTML=g};
+  if(gRO)gRO.disconnect();gRO=new ResizeObserver(draw);gRO.observe(sv);draw()}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-st-n]');if(!b)return;e.stopPropagation();openChart(b.dataset.stE||'',b.dataset.stN)},true);
+$('fst').addEventListener('click',()=>openChart(ean,$('fname').textContent));
+$('gok').addEventListener('click',()=>{$('gdlg').classList.remove('on');if(gRO)gRO.disconnect()});
+document.querySelectorAll('[data-gv]').forEach(b=>b.addEventListener('click',()=>{GV=b.dataset.gv;document.querySelectorAll('[data-gv]').forEach(x=>x.classList.toggle('on',x===b));drawChart()}));
+
+// ---- Buscador de compras pasadas (mismo buscador que Mi lista) ----
+function renderHS(){
+  const q=$('hq').value.trim(),box=$('hres');
+  if(!q){box.hidden=true;$('hx').hidden=true;return}
+  box.hidden=false;$('hx').hidden=false;
+  const toks=norm(q).split(' ').filter(Boolean),G2=new Map();
+  for(const c of H)for(const i of c.items){const nn=norm(i.n||'');if(!toks.every(t=>nn.includes(t)))continue;
+    const k=keyOf(i);const g=G2.get(k)||{n:i.n||'Producto',e:i.e||'',rows:[]};g.rows.push({c,i});G2.set(k,g)}
+  const gs=[...G2.values()].map(g=>(g.rows.sort((a,b)=>b.c.d.localeCompare(a.c.d)||(b.c.ts||0)-(a.c.ts||0)),g)).sort((a,b)=>b.rows[0].c.d.localeCompare(a.rows[0].c.d));
+  const fd=s=>{const [y,m,d]=s.split('-');return d+'/'+m+'/'+y.slice(2)};
+  box.innerHTML=`<div class="rhead"><span>${gs.length?gs.length+(gs.length===1?' producto':' productos')+' en tus compras':''}</span></div><div class="rbody">`+(gs.length?gs.map(g=>{const u=g.rows[0].i;
+    return `<div class="hp"><div class="hph"><span class="th" data-img="${esc(g.e)}">${esc(g.n.charAt(0))}</span><div class="n">${esc(g.n)}</div>
+      <div class="d">${g.rows.length===1?'1 compra':g.rows.length+' compras'} · última <span class="num">${money(u.p)}</span>${u.u==='kg'?'/kg':''}</div>
+      <button type="button" class="st" data-st-e="${esc(g.e)}" data-st-n="${esc(g.n)}" aria-label="Ver evolución del precio"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 15 L7 9 L11 12 L18 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M2 18 H18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button></div>
+      ${g.rows.slice(0,12).map(({c,i})=>`<div class="hl"><span>${esc(fd(c.d))}${c.l?' · '+esc(c.l):''} · ${qtyTxt(i.q,i.u)}</span><span class="num">${money(i.p)}${i.u==='kg'?'/kg':''}</span></div>`).join('')}</div>`}).join('')
+    :'<div class="hint">No encontré "'+esc(q)+'" en tus compras cerradas.</div>')+'</div>';
+  fillImgs(box)}
+let hqT;$('hq').addEventListener('input',()=>{clearTimeout(hqT);hqT=setTimeout(renderHS,150)});
+$('hx').addEventListener('click',()=>{$('hq').value='';renderHS();$('hq').blur()});
+
 // ---- Compartir lista por link ----
 // El link lleva la lista adentro (#lista=...): [ean, cantidad, nombre, sección, precio propio]
 const b64u={enc:t=>btoa(String.fromCharCode(...new TextEncoder().encode(t))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''),
