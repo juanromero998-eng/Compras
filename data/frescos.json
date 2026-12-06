@@ -101,7 +101,7 @@
 "g": "Frutas",
 "u": "u",
 "src": "carrefour",
-"q": "Ananá"
+"q": "Ananá x unidad"
 },
 {
 "id": "f:melon",
@@ -245,7 +245,7 @@
 "g": "Verduras",
 "u": "kg",
 "src": "carrefour",
-"q": "Calabaza x kg"
+"q": "Calabaza cabutia x kg"
 },
 {
 "id": "f:berenjena",
@@ -269,7 +269,7 @@
 "g": "Verduras",
 "u": "kg",
 "src": "carrefour",
-"q": "Morrón verde x kg"
+"q": "Pimiento verde x kg"
 },
 {
 "id": "f:pepino",
@@ -285,7 +285,7 @@
 "g": "Verduras",
 "u": "u",
 "src": "carrefour",
-"q": "Choclo"
+"q": "Choclo x unidad"
 },
 {
 "id": "f:ajo",
@@ -301,7 +301,7 @@
 "g": "Verduras",
 "u": "u",
 "src": "carrefour",
-"q": "Brócoli"
+"q": "Brócoli x unidad"
 },
 {
 "id": "f:coliflor",
@@ -581,7 +581,7 @@
 "g": "Carne vacuna",
 "u": "kg",
 "src": "res",
-"q": "Hamburguesas caseras"
+"q": "Hamburguesa"
 },
 {
 "id": "f:pollo-entero",
@@ -597,7 +597,7 @@
 "g": "Pollo",
 "u": "kg",
 "src": "res",
-"q": "Pechuga de pollo"
+"q": "Pechuga"
 },
 {
 "id": "f:suprema-de-pollo",
@@ -620,8 +620,8 @@
 "n": "Alitas de pollo",
 "g": "Pollo",
 "u": "kg",
-"src": "res",
-"q": "Alitas de pollo"
+"src": "carrefour",
+"q": "Alitas de pollo x kg"
 },
 {
 "id": "f:milanesas-de-pollo",
@@ -636,7 +636,7 @@
 "n": "Hamburguesas de pollo",
 "g": "Pollo",
 "u": "kg",
-"src": "res",
+"src": "carrefour",
 "q": "Hamburguesas de pollo"
 },
 {
