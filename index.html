@@ -58,7 +58,7 @@ body:not([data-v=comprar]) .top{position:relative}
   <div class="tot num" id="tot">$ 0</div>
   <div class="meta"><span id="cnt">0 productos</span><span id="budtxt"></span><span id="sync"></span></div>
   <div class="bud" id="bud"><i id="budbar"></i></div>
-  <nav class="tabs" role="tablist"><button type="button" role="tab" id="t-comprar" class="on">Comprar</button><button type="button" role="tab" id="t-lista">Mi lista</button><button type="button" role="tab" id="t-prod">Productos</button><button type="button" role="tab" id="t-hist">Historial</button></nav>
+  <nav class="tabs" role="tablist"><button type="button" role="tab" id="t-comprar" class="on">Compra</button><button type="button" role="tab" id="t-lista">Mi lista</button><button type="button" role="tab" id="t-prod">Productos</button><button type="button" role="tab" id="t-hist">Historial</button></nav>
 </div></header>
 
 <style>
@@ -215,6 +215,10 @@ label{display:block;font-size:13px;color:var(--mute);margin-bottom:4px}
 </section>
 </div>
 <div class="view" id="v-prod" hidden>
+<div class="lscan" style="margin:4px 0 10px">
+  <button type="button" id="pscanb"><svg viewBox="0 0 26 20" fill="currentColor" aria-hidden="true"><rect x="0" y="0" width="2" height="20"/><rect x="4" y="0" width="1" height="20"/><rect x="7" y="0" width="3" height="20"/><rect x="12" y="0" width="1" height="20"/><rect x="15" y="0" width="2" height="20"/><rect x="19" y="0" width="1" height="20"/><rect x="22" y="0" width="1" height="20"/><rect x="24" y="0" width="2" height="20"/></svg>Escanear un producto</button>
+  <button type="button" id="pphotob">o con foto</button>
+</div>
 <div class="lsearch" style="margin-top:4px">
   <div class="lqrow"><input class="in" type="search" id="pq" placeholder="Buscar producto o marca: dulce de leche, Arcor…" autocomplete="off" enterkeyhint="search"><button type="button" id="px" hidden>Borrar</button></div>
   <div class="chips" id="pchips"></div>
@@ -236,9 +240,9 @@ label{display:block;font-size:13px;color:var(--mute);margin-bottom:4px}
 .info[aria-expanded=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 .info::before{content:'';position:absolute;inset:-11px}.info{position:relative}
 .lscan{display:flex;gap:8px;align-items:center;margin-top:12px}
-.lscan #lscanb{flex:1;min-height:52px;background:var(--paper);color:var(--acc);font-weight:600;font-size:16px;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 6px 18px rgba(0,0,0,.15)}
-.lscan #lscanb svg{width:24px;height:18px}
-.lscan #lphotob{color:var(--on);text-decoration:underline;font-size:14px;padding:0 6px}
+.lscan #lscanb,.lscan #pscanb{flex:1;min-height:52px;background:var(--paper);color:var(--acc);font-weight:600;font-size:16px;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 6px 18px rgba(0,0,0,.15)}
+.lscan #lscanb svg,.lscan #pscanb svg{width:24px;height:18px}
+.lscan #lphotob,.lscan #pphotob{color:var(--on);text-decoration:underline;font-size:14px;padding:0 6px}
 .lsearch{position:sticky;top:0;z-index:4;background:var(--bg);padding:12px 0 8px;margin-top:6px}
 .lsearch .in{background:var(--paper);border-color:transparent}
 .lqrow{display:flex;gap:8px}.lqrow .in{flex:1}
@@ -788,7 +792,10 @@ function clearScan(){ean='';alts=[];$('found').classList.remove('on')}
 $('unscan').addEventListener('click',()=>{clearScan();$('nm').value=''});
 // ¿a dónde va el código leído? al ticket (Comprar) o a la lista (Mi lista)
 let scanTo='ticket';
-function onCode(code,others){if(scanTo==='lista'){scanTo='ticket';addFromScan(code)}else showScan(code,others)}
+function onCode(code,others){if(scanTo==='lista'){scanTo='ticket';addFromScan(code)}
+  else if(scanTo==='prod'){scanTo='ticket';const c=[code,...(others||[])].find(x=>catOf(x)||lookup(x))||code;
+    if(!catOf(c)&&!lookup(c))toast('No tengo ese código ('+c+') en el catálogo todavía',null);openFicha(c)}
+  else showScan(code,others)}
 function addFromScan(code){
   const n=lookup(code),c=catOf(code);
   if(n){addL(code,n,c&&c[2]!=null?c[2]:8);return}
@@ -796,6 +803,8 @@ function addFromScan(code){
     M[code]={n:nm,p:(M[code]&&M[code].p)||0};saveM();addL(code,nm,8)},'text')}
 $('lscanb').addEventListener('click',()=>{scanTo='lista';$('scanb').click()});
 $('lphotob').addEventListener('click',()=>{scanTo='lista';$('cam').value='';$('cam').click()});
+$('pscanb').addEventListener('click',()=>{scanTo='prod';$('scanb').click()});
+$('pphotob').addEventListener('click',()=>{scanTo='prod';$('cam').value='';$('cam').click()});
 $('photob').addEventListener('click',()=>{scanTo='ticket';$('cam').value='';$('cam').click()});
 // Cámara en vivo: lee el código sin sacar foto. Confirma cuando lee lo mismo dos veces seguidas.
 let stream=null,liveOn=false;
@@ -807,7 +816,7 @@ $('scanb').addEventListener('click',async ev=>{
   try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1080}},audio:false})}
   catch(e){toast('No pude abrir la cámara. Probá con una foto',null);$('cam').value='';$('cam').click();return}
   const v=$('vid');v.srcObject=stream;await v.play().catch(()=>{});
-  $('live').classList.add('on');$('livet').textContent=scanTo==='lista'?'Escaneá para sumarlo a tu lista':'Apuntá al código de barras';liveOn=true;
+  $('live').classList.add('on');$('livet').textContent=scanTo==='lista'?'Escaneá para sumarlo a tu lista':scanTo==='prod'?'Escaneá para ver la ficha del producto':'Apuntá al código de barras';liveOn=true;
   let Z=null;try{Z=await loadZW()}catch(e){}
   const bd=('BarcodeDetector' in window)?(()=>{try{return new BarcodeDetector({formats:['ean_13','ean_8','upc_a','upc_e']})}catch(e){return null}})():null;
   const c=document.createElement('canvas'),x=c.getContext('2d',{willReadFrequently:true});
