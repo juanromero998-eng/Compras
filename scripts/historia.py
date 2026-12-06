@@ -1,11 +1,14 @@
 """Historial de precios por cadena, partido en 100 archivos según los 2 últimos dígitos del EAN.
 
-data/hist/NN.json = {"d": [fechas ISO], "p": {ean: [[precio por cadena] o 0 si ese día no hubo dato, ...]}}
+data/hist/NN.json = {"c": [cadenas], "d": [fechas ISO], "p": {ean: [[precio por cadena, en el orden de "c"] o 0 si ese día no hubo dato, ...]}}
 Se guarda un punto por día los últimos 60 días y, más atrás, uno por semana (el último de cada semana).
+Si cambia la lista de cadenas, los datos viejos se reacomodan por nombre.
 """
-import json, os, datetime
+import datetime, json, os
 
 DIR = "data/hist"
+VIEJAS = ["Carrefour", "Coto", "Día", "Vea", "La Anónima", "ChangoMâs"]   # orden de los archivos sin "c"
+ALIAS = {"Changomas": "ChangoMâs"}
 
 
 def _carga(n):
@@ -30,14 +33,17 @@ def _poda(fechas):
     return sorted(keep | set(semanas.values()))
 
 
-def agregar(fecha, precios):
-    """precios: {ean: [precio por cadena]}. Reemplaza el día si ya estaba."""
+def agregar(fecha, precios, cadenas=None):
+    """precios: {ean: [precio por cadena]} en el orden de `cadenas`. Reemplaza el día si ya estaba."""
+    cadenas = cadenas or VIEJAS
     os.makedirs(DIR, exist_ok=True)
     grupos = {}
     for e, a in precios.items():
         grupos.setdefault(int(e[-2:]), {})[e] = a
     for n in range(100):
         h = _carga(n)
+        viejas = [ALIAS.get(c, c) for c in h.get("c", VIEJAS)]
+        remap = [viejas.index(c) if c in viejas else -1 for c in cadenas]
         nuevos = grupos.get(n, {})
         fechas = sorted(set(h["d"]) | {fecha})
         viejo = {d: i for i, d in enumerate(h["d"])}
@@ -50,9 +56,10 @@ def agregar(fecha, precios):
                     v = nuevos.get(e, 0)
                 else:
                     i = viejo.get(d)
-                    v = h["p"].get(e, [])[i] if i is not None and e in h["p"] else 0
-                serie.append(v or 0)
+                    a = h["p"][e][i] if i is not None and e in h["p"] else 0
+                    v = [a[j] if j >= 0 and j < len(a) else 0 for j in remap] if a else 0
+                serie.append(v if v and any(v) else 0)
             if any(serie):
                 p[e] = serie
         with open(f"{DIR}/{n:02d}.json", "w", encoding="utf-8") as f:
-            json.dump({"d": keep, "p": p}, f, separators=(",", ":"))
+            json.dump({"c": cadenas, "d": keep, "p": p}, f, separators=(",", ":"))

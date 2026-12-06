@@ -1,0 +1,72 @@
+name: Actualizar datos
+
+on:
+  schedule:
+    - cron: "17 11 * * *"   # todos los días, 08:17 de Argentina
+  workflow_dispatch:
+    inputs:
+      fotos_max:
+        description: "Cuántos productos procesar para fotos"
+        default: "5000"
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: datos
+  cancel-in-progress: false
+
+jobs:
+  datos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Datos guardados (rama datos)
+        uses: actions/checkout@v4
+        with:
+          ref: datos
+          path: data
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install duckdb==1.4.2
+      - name: SEPA (todas las sucursales)
+        run: python scripts/sepa.py
+        continue-on-error: true
+      - name: Precios web de frescos
+        run: python scripts/precios_frescos.py
+        continue-on-error: true
+      - name: Fotos de frescos
+        run: python scripts/fotos_frescos.py
+        continue-on-error: true
+      - name: Fotos de productos
+        run: python scripts/fotos.py
+        continue-on-error: true
+        env:
+          FOTOS_MAX: ${{ github.event.inputs.fotos_max || '5000' }}
+      - name: Guardar datos (sin acumular historia)
+        working-directory: data
+        run: |
+          git config user.name "actualizador"
+          git config user.email "actions@users.noreply.github.com"
+          git checkout -q --orphan nuevo
+          git add -A
+          git commit -q -m "Datos $(date -u +%F)"
+          git push -q -f origin nuevo:datos
+      - name: Armar sitio
+        run: |
+          mkdir -p _site
+          cp -r index.html config.js manifest.webmanifest icons lib _site/
+          rsync -a --exclude .git data/ _site/data/
+          touch _site/.nojekyll
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deploy
+        uses: actions/deploy-pages@v4
