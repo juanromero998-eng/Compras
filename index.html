@@ -206,6 +206,10 @@ label{display:block;font-size:13px;color:var(--mute);margin-bottom:4px}
 .lsel button b{font-size:15px}.lsel button.on{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}.lsel button small{color:var(--mute);font-size:11px}
 .lsel button.cheap b{color:light-dark(#1f7a4a,#6fd39b)}
 .lnote{font-size:12px;color:var(--mute);margin-top:4px}
+.lscan{display:flex;gap:8px;align-items:center;margin-top:12px}
+.lscan #lscanb{flex:1;min-height:52px;background:var(--paper);color:var(--acc);font-weight:600;font-size:16px;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 6px 18px rgba(0,0,0,.15)}
+.lscan #lscanb svg{width:24px;height:18px}
+.lscan #lphotob{color:var(--on);text-decoration:underline;font-size:14px;padding:0 6px}
 .lsearch{position:sticky;top:0;z-index:4;background:var(--bg);padding:12px 0 8px;margin-top:6px}
 .lsearch .in{background:var(--paper);border-color:transparent}
 .chips{display:flex;gap:6px;overflow-x:auto;padding-top:8px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
@@ -240,6 +244,10 @@ label{display:block;font-size:13px;color:var(--mute);margin-bottom:4px}
   <div class="ltot"><div><span>Total estimado de la lista</span><br><b class="num" id="ltot">$ 0</b></div><span id="lcount"></span></div>
   <div class="lsel" id="lsel"></div>
   <div class="lnote" id="lnote"></div>
+</div>
+<div class="lscan">
+  <button type="button" id="lscanb"><svg viewBox="0 0 26 20" fill="currentColor" aria-hidden="true"><rect x="0" y="0" width="2" height="20"/><rect x="4" y="0" width="1" height="20"/><rect x="7" y="0" width="3" height="20"/><rect x="12" y="0" width="1" height="20"/><rect x="15" y="0" width="2" height="20"/><rect x="19" y="0" width="1" height="20"/><rect x="22" y="0" width="1" height="20"/><rect x="24" y="0" width="2" height="20"/></svg>Escanear para la lista</button>
+  <button type="button" id="lphotob">o con foto</button>
 </div>
 <div class="lsearch">
   <input class="in" type="search" id="lq" placeholder="Buscar producto o marca: leche, Serenísima, yerba…" autocomplete="off" enterkeyhint="search">
@@ -585,17 +593,28 @@ $('fref').addEventListener('click',e=>{const pb=e.target.closest('[data-v]');if(
 $('falt').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b){const prev=ean;alts=alts.concat(prev);showScan(b.dataset.c)}});
 function clearScan(){ean='';alts=[];$('found').classList.remove('on')}
 $('unscan').addEventListener('click',()=>{clearScan();$('nm').value=''});
-$('photob').addEventListener('click',()=>{$('cam').value='';$('cam').click()});
+// ¿a dónde va el código leído? al ticket (Comprar) o a la lista (Mi lista)
+let scanTo='ticket';
+function onCode(code,others){if(scanTo==='lista'){scanTo='ticket';addFromScan(code)}else showScan(code,others)}
+function addFromScan(code){
+  const n=lookup(code),c=catOf(code);
+  if(n){addL(code,n,c&&c[2]!=null?c[2]:8);return}
+  ask('Producto nuevo (código '+code+'). ¿Cómo se llama?','',v=>{const nm=String(v||'').trim();if(!nm)return;
+    M[code]={n:nm,p:(M[code]&&M[code].p)||0};saveM();addL(code,nm,8)},'text')}
+$('lscanb').addEventListener('click',()=>{scanTo='lista';$('scanb').click()});
+$('lphotob').addEventListener('click',()=>{scanTo='lista';$('cam').value='';$('cam').click()});
+$('photob').addEventListener('click',()=>{scanTo='ticket';$('cam').value='';$('cam').click()});
 // Cámara en vivo: lee el código sin sacar foto. Confirma cuando lee lo mismo dos veces seguidas.
 let stream=null,liveOn=false;
 async function stopLive(){liveOn=false;$('live').classList.remove('on');if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}}
 $('livex').addEventListener('click',stopLive);
-$('scanb').addEventListener('click',async()=>{
+$('scanb').addEventListener('click',async ev=>{
+  if(ev.isTrusted)scanTo='ticket';
   if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){$('cam').value='';$('cam').click();return}
   try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1080}},audio:false})}
   catch(e){toast('No pude abrir la cámara. Probá con una foto',null);$('cam').value='';$('cam').click();return}
   const v=$('vid');v.srcObject=stream;await v.play().catch(()=>{});
-  $('live').classList.add('on');$('livet').textContent='Apuntá al código de barras';liveOn=true;
+  $('live').classList.add('on');$('livet').textContent=scanTo==='lista'?'Escaneá para sumarlo a tu lista':'Apuntá al código de barras';liveOn=true;
   let Z=null;try{Z=await loadZW()}catch(e){}
   const bd=('BarcodeDetector' in window)?(()=>{try{return new BarcodeDetector({formats:['ean_13','ean_8','upc_a','upc_e']})}catch(e){return null}})():null;
   const c=document.createElement('canvas'),x=c.getContext('2d',{willReadFrequently:true});
@@ -612,7 +631,7 @@ $('scanb').addEventListener('click',async()=>{
         if(!code&&Z){const r=await Z.readBarcodes(x.getImageData(0,0,c.width,c.height),{tryHarder:true,formats:FM,maxNumberOfSymbols:1});const b=r.find(b=>b.isValid);if(b)code=b.text}
       }catch(e){}
       if(code){if(code===last)hits++;else{last=code;hits=1}
-        if(hits>=2||lookup(code)){if(navigator.vibrate)navigator.vibrate(60);await stopLive();showScan(code,[]);return}}
+        if(hits>=2||lookup(code)){if(navigator.vibrate)navigator.vibrate(60);await stopLive();onCode(code,[]);return}}
     }
     setTimeout(tick,120)};
   tick();
@@ -620,7 +639,7 @@ $('scanb').addEventListener('click',async()=>{
 $('cam').addEventListener('change',async()=>{
   const f=$('cam').files[0];if(!f)return;
   $('scant').textContent='Leyendo código…';
-  try{const c=await decode(f);if(c.length)showScan(c[0],c.slice(1));else toast('No encontré un código en la foto ('+RS+'). Probá más cerca y con luz',null)}
+  try{const c=await decode(f);if(c.length)onCode(c[0],c.slice(1));else toast('No encontré un código en la foto ('+RS+'). Probá más cerca y con luz',null)}
   catch(e){toast('No se pudo leer la foto',null)}
   $('scant').textContent='Escanear código de barras';
 });
