@@ -212,10 +212,15 @@ label{display:block;font-size:13px;color:var(--mute);margin-bottom:4px}
 .lscan #lphotob{color:var(--on);text-decoration:underline;font-size:14px;padding:0 6px}
 .lsearch{position:sticky;top:0;z-index:4;background:var(--bg);padding:12px 0 8px;margin-top:6px}
 .lsearch .in{background:var(--paper);border-color:transparent}
+.lqrow{display:flex;gap:8px}.lqrow .in{flex:1}
+#lx{background:var(--ink);color:var(--paper);font-weight:600;font-size:14px;min-height:52px;border-radius:12px}
 .chips{display:flex;gap:6px;overflow-x:auto;padding-top:8px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
 .chips button{flex:none;min-height:36px;border-radius:18px;padding:0 12px;font-size:14px;background:rgba(255,255,255,.18);color:var(--on);border:1px solid rgba(255,255,255,.45)}
 .chips button.on{background:var(--paper);color:var(--ink);border-color:var(--paper);font-weight:600}
-.res{background:var(--paper);color:var(--ink);border-radius:18px;padding:4px 14px;box-shadow:0 10px 30px rgba(0,0,0,.18);margin-bottom:14px}
+.res{background:var(--paper);color:var(--ink);border-radius:18px;box-shadow:0 10px 30px rgba(0,0,0,.18);margin-bottom:14px;overflow:hidden}
+.rhead{display:flex;justify-content:space-between;align-items:center;padding:4px 6px 4px 14px;border-bottom:1px solid var(--line);font-size:13px;color:var(--mute)}
+.rhead button{min-height:40px;color:var(--acc);font-weight:600;font-size:14px}
+.rbody{max-height:min(52vh,460px);overflow-y:auto;overscroll-behavior:contain;padding:0 14px}
 .rr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center;padding:9px 0;border-top:1px dashed var(--line)}
 .rr:first-child{border-top:0}
 .rr .n{font-weight:500;line-height:1.3}.rr .d{font-size:13px;color:var(--mute)}
@@ -250,7 +255,7 @@ label{display:block;font-size:13px;color:var(--mute);margin-bottom:4px}
   <button type="button" id="lphotob">o con foto</button>
 </div>
 <div class="lsearch">
-  <input class="in" type="search" id="lq" placeholder="Buscar producto o marca: leche, Serenísima, yerba…" autocomplete="off" enterkeyhint="search">
+  <div class="lqrow"><input class="in" type="search" id="lq" placeholder="Buscar producto o marca: leche, Serenísima, yerba…" autocomplete="off" enterkeyhint="search"><button type="button" id="lx" hidden>Cerrar</button></div>
   <div class="chips" id="lchips"></div>
 </div>
 <div class="res" id="lres" hidden></div>
@@ -682,23 +687,25 @@ function search(q){
   for(const r of idx){if(lsec>=0&&r[3]!==lsec)continue;
     if(toks.length&&!toks.every(t=>r[1].includes(t)))continue;
     if(!toks.length&&!r[4]&&(lsec<4||lsec===8))continue;
-    out.push(r);if(out.length>600)break}
-  out.sort((a,b)=>b[4]-a[4]||a[2].length-b[2].length);
+    out.push(r);if(out.length>5000)break}
+  const t0=toks[0]||'';
+  const sc=r=>(t0&&r[1].startsWith(t0)?4:0)+(toks.length&&toks.every(t=>(' '+r[1]+' ').includes(' '+t+' '))?2:0)+r[4]*1.5;
+  out.sort((a,b)=>sc(b)-sc(a)||a[2].length-b[2].length);
   return out.slice(0,40)}
 function renderRes(){
   const q=$('lq').value.trim(),box=$('lres');
-  if(!q&&lsec<0){box.hidden=true;return}
-  box.hidden=false;
+  if(!q&&lsec<0){box.hidden=true;$('lx').hidden=true;return}
+  box.hidden=false;$('lx').hidden=false;
   const r=search(q);
-  if(!r){box.innerHTML='<div class="hint">Cargando productos…</div>';return}
+  if(!r){box.innerHTML='<div class="rbody"><div class="hint">Cargando productos…</div></div>';return}
   const S2=SECS();
-  box.innerHTML=(r.length?r.map(([e,,n,s])=>{const it=L.find(x=>x.e===e),a=chainPrices(e);
+  box.innerHTML=`<div class="rhead"><span>${r.length?(r.length>=40?'Primeros 40 resultados':r.length+(r.length===1?' resultado':' resultados'))+' · scrolleá acá adentro':''}</span></div><div class="rbody">`+(r.length?r.map(([e,,n,s])=>{const it=L.find(x=>x.e===e),a=chainPrices(e);
       let pr='';if(a){const v=a.filter(x=>x>0);pr='desde <b class="num">'+money(Math.min(...v))+'</b> · '+v.length+(v.length===1?' cadena':' cadenas')}
       else{const c=catOf(e);pr=c&&c[1]>0?'ref. <span class="num">'+money(c[1])+'</span>':'sin precio de referencia'}
       return `<div class="rr"><div class="n">${esc(n)}</div><div class="d"><span class="tag">${esc(S2[s]||'')}</span>${pr}</div>
         <button type="button" class="add${it?' in':''}" data-add="${esc(e)}" aria-label="Agregar ${esc(n)}">${it?'✓ '+fmt.format(it.q):'+'}</button></div>`}).join('')
     :'<div class="hint">No encontré productos'+(q?' con "'+esc(q)+'"':'')+'.</div>')
-    +(q?`<button type="button" class="own" id="lown">+ Agregar "${esc(q)}" como producto propio</button>`:'');
+    +(q?`<button type="button" class="own" id="lown">+ Agregar "${esc(q)}" como producto propio</button>`:'')+'</div>';
 }
 function addL(e,n,s){
   let it=e&&L.find(x=>x.e===e);
@@ -709,6 +716,7 @@ $('lres').addEventListener('click',e=>{
   if(b){const c=catOf(b.dataset.add)||['Producto',0,8];addL(b.dataset.add,c[0],c[2]);return}
   if(e.target.id==='lown'){const n=$('lq').value.trim();if(n){addL('',n.charAt(0).toUpperCase()+n.slice(1),8);$('lq').value='';renderRes()}}
 });
+$('lx').addEventListener('click',()=>{$('lq').value='';lsec=-1;renderChips();renderRes();$('lq').blur();$('lmain').scrollIntoView({behavior:'smooth',block:'start'})});
 let lqT;$('lq').addEventListener('input',()=>{clearTimeout(lqT);lqT=setTimeout(renderRes,150)});
 function renderChips(){const S2=SECS();
   $('lchips').innerHTML=['Todas',...S2].map((n,i)=>`<button type="button" data-s="${i-1}" class="${lsec===i-1?'on':''}">${esc(n)}</button>`).join('')}
