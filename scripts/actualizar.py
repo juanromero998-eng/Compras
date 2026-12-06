@@ -94,6 +94,10 @@ def main():
         if v > 0:
             precios.setdefault(e, [0] * len(CADENAS))[idx[c]] = v
 
+    if fecha:
+        from historia import agregar
+        agregar("-".join(reversed(fecha.split("/"))), precios)
+
     with open("data/catalogo.json", "w", encoding="utf-8") as f:
         json.dump(cat, f, ensure_ascii=False, separators=(",", ":"))
     with open("data/precios.json", "w", encoding="utf-8") as f:

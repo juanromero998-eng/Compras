@@ -80,6 +80,8 @@ label{display:block;font-size:13px;color:var(--mute);margin-bottom:4px}
 .found{display:none;margin:-4px 0 12px;padding:10px 12px;border-radius:12px;background:light-dark(#fdf0ec,#3a221d);font-size:14px}
 .found.on{display:block}.found b{display:block;font-size:16px}.found small{color:var(--mute)}
 .found button{min-height:32px;padding:0;color:var(--acc);font-size:13px;float:right}
+.ftrend{font-size:13px;margin:2px 0 4px;color:var(--mute);line-height:1.4}
+.ftrend b{font-weight:600}.ftrend .up{color:var(--acc)}.ftrend .dn{color:light-dark(#1f7a4a,#6fd39b)}
 .fref{font-size:13px;color:var(--mute);margin-top:2px}.fref:empty{display:none}.fref b{font-size:16px;color:var(--ink)}
 .found .fref button{float:none;min-height:32px;margin-left:6px;padding:0 10px;border:1px solid var(--acc);border-radius:10px}
 .pl{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
@@ -97,7 +99,7 @@ label{display:block;font-size:13px;color:var(--mute);margin-bottom:4px}
   <button type="button" class="scan" id="scanb"><svg viewBox="0 0 26 20" fill="currentColor" aria-hidden="true"><rect x="0" y="0" width="2" height="20"/><rect x="4" y="0" width="1" height="20"/><rect x="7" y="0" width="3" height="20"/><rect x="12" y="0" width="1" height="20"/><rect x="15" y="0" width="2" height="20"/><rect x="19" y="0" width="1" height="20"/><rect x="22" y="0" width="1" height="20"/><rect x="24" y="0" width="2" height="20"/></svg><span id="scant">Escanear con la cámara</span></button>
   <button type="button" class="photo" id="photob">o sacar una foto del código</button>
   <div class="rstat" id="rstat">Preparando lector…</div>
-  <div class="found" id="found"><button type="button" id="unscan">Quitar</button><b id="fname"></b><small id="fean"></small><div id="fref" class="fref"></div><div id="falt" class="falt"></div></div>
+  <div class="found" id="found"><button type="button" id="unscan">Quitar</button><b id="fname"></b><div id="ftrend" class="ftrend" hidden></div><small id="fean"></small><div id="fref" class="fref"></div><div id="falt" class="falt"></div></div>
   <div class="row">
     <div><label for="pr">Precio por unidad</label><input class="in num" id="pr" inputmode="decimal" placeholder="0" required></div>
     <div><label for="qt">Unidades</label><div class="qty"><button type="button" id="qm" aria-label="Menos">−</button><input class="num" id="qt" inputmode="decimal" value="1"><button type="button" id="qp" aria-label="Más">+</button></div></div>
@@ -247,7 +249,7 @@ label{display:block;font-size:13px;color:var(--mute);margin-bottom:4px}
 .lempty{color:var(--on);opacity:.9;padding:16px 2px;font-size:15px}
 </style>
 <div class="lcard">
-  <div class="ltot"><div><span>Total estimado de la lista</span><br><b class="num" id="ltot">$ 0</b></div><span id="lcount"></span></div>
+  <div class="ltot"><div><span>Total estimado · precios promedio</span><br><b class="num" id="ltot">$ 0</b></div><span id="lcount"></span></div>
   <div class="lsel" id="lsel"></div>
   <div class="lnote" id="lnote"></div>
 </div>
@@ -588,19 +590,47 @@ async function decode(file){
   return L.filter((e,i)=>i===0||e[1].v>=2||lookup(e[0])).map(e=>e[0])}
 
 let alts=[];
+// ---- Tendencia de precio (historial diario de SEPA, partido por los 2 últimos dígitos del EAN) ----
+const HIST={};
+function histOf(e){const k=String(e).slice(-2).padStart(2,'0');
+  return HIST[k]||(HIST[k]=fetch('data/hist/'+k+'.json').then(r=>r.ok?r.json():null).catch(()=>null))}
+const dIso=s=>new Date(s+'T12:00:00');
+function trendCalc(h,e){
+  if(!h)return null;const S=h.p[e]||h.p['0'+e]||h.p[String(e).replace(/^0+/,'')];if(!S)return null;
+  const D=h.d.map(dIso),last=D.length-1,C=(PR.cadenas||[]);
+  const near=(i,c)=>{for(let k=0;k<=3;k++){for(const j of [i-k,i+k])if(j>=0&&j<=last&&S[j]&&S[j][c]>0&&Math.abs(D[j]-D[i])<=8*864e5)return S[j][c]}return 0};
+  const period=(ref)=>{let sl=0,n=0;const used=[];
+    for(let c=0;c<6;c++){const a=near(ref,c),b=near(last,c);if(a>0&&b>0){const r=b/a;if(r>.33&&r<3){sl+=Math.log(r);n++;used.push(C[c]||'')}}}
+    return n?{v:Math.exp(sl/n)-1,used,desde:h.d[ref]}:null};
+  // referencia: la fecha más reciente con al menos 25 días de diferencia; si no hay, la más vieja (mínimo 5 días)
+  let ref=-1;for(let i=last;i>=0;i--)if((D[last]-D[i])/864e5>=25){ref=i;break}
+  if(ref<0&&(D[last]-D[0])/864e5>=5)ref=0;
+  if(ref<0)return null;
+  const r1=period(ref);if(!r1)return null;
+  const r2=(ref>0&&(D[last]-D[0])/864e5>=80)?period(0):null;
+  return{r1,r2}}
+async function showTrend(code){
+  const el=$('ftrend');el.hidden=true;
+  const h=await histOf(code);if(ean!==code)return;
+  const T=trendCalc(h,code);if(!T)return;
+  const f=x=>{const p=x.v*100,ab=Math.abs(p).toLocaleString('es-AR',{maximumFractionDigits:1});
+    return Math.abs(p)<.5?'estable':`<b class="${p>0?'up':'dn'}">${p>0?'▲ subió':'▼ bajó'} ${ab}%</b>`};
+  const fd=s=>{const [y,m,d]=s.split('-');return d+'/'+m};
+  el.innerHTML=`<span>${f(T.r1)} desde el ${fd(T.r1.desde)}${T.r2?' · '+f(T.r2).replace(/<[^>]+>/g,'')+' desde el '+fd(T.r2.desde):''} <small>(prom. ${esc(T.r1.used.join(', '))})</small></span>`;
+  el.hidden=false}
 function showScan(code,others){
   ean=code;alts=(others||alts).filter(c=>c!==code);const n=lookup(code);
   $('fname').textContent=n||'✓ Leí el código, pero no está en la lista. Escribí el nombre abajo: la próxima vez lo reconoce';
   const ct=catOf(code),ref=ct&&ct[1];
   $('fean').textContent='Código '+code+(M[code]&&M[code].p?' · la última vez pagaste '+money(M[code].p):'');
   const pl=preciosOf(code);
-  if(pl.length){$('fref').innerHTML='Precios en súper (tocá uno para usarlo):<div class="pl">'+pl.map((x,i)=>`<button type="button" class="${i===0?'best':''}" data-v="${x.v}"><span>${esc(x.n)}${i===0&&pl.length>1?' · más barato':''}</span><b class="num">${money(x.v)}</b></button>`).join('')+'</div><div class="pnote">Precio promedio informado a SEPA el '+esc(PR.fecha||'')+'</div>'}
+  if(pl.length){$('fref').innerHTML='Precio promedio por cadena (tocá uno para usarlo):<div class="pl">'+pl.map((x,i)=>`<button type="button" class="${i===0?'best':''}" data-v="${x.v}"><span>${esc(x.n)}${i===0&&pl.length>1?' · más barato':''}</span><b class="num">${money(x.v)}</b></button>`).join('')+'</div><div class="pnote">Promedio de las sucursales informado a Precios Claros (SEPA) el '+esc(PR.fecha||'')+'. No es el precio exacto de tu súper: puede variar y no incluye ofertas.</div>'}
   else $('fref').innerHTML=ref?'Precio de referencia en súper: <b class="num">'+money(ref)+'</b> <button type="button" id="useref">Usar</button>':'';
   $('found').classList.add('on');
   $('falt').innerHTML=alts.length?'¿Era otro? '+alts.map(c=>`<button type="button" class="alt" data-c="${esc(c)}">${esc(lookup(c)||c)}</button>`).join(''):'';
   $('nm').value=n;
   $('pr').value=(M[code]&&M[code].p)?fmt.format(M[code].p):'';
-  sub();(n?$('pr'):$('nm')).focus()}
+  sub();(n?$('pr'):$('nm')).focus();showTrend(code)}
 $('fref').addEventListener('click',e=>{const pb=e.target.closest('[data-v]');if(pb){$('pr').value=fmt.format(+pb.dataset.v);sub();$('pr').focus();return}if(e.target.id==='useref'){const ct=catOf(ean);if(ct){$('pr').value=fmt.format(ct[1]);sub();$('pr').focus()}}});
 $('falt').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b){const prev=ean;alts=alts.concat(prev);showScan(b.dataset.c)}});
 function clearScan(){ean='';alts=[];$('found').classList.remove('on')}
@@ -739,15 +769,15 @@ function renderL(){
   $('lcount').textContent=n?(L.filter(x=>x.done).length+' de '+n+' en el changuito'):'';
   const maxK=Math.max(0,...T.per.map(x=>x.k)),full=T.per.filter(x=>x.k===maxK).sort((a,b)=>a.t-b.t);
   const cheapest=full.length?full[0].i:-1;
-  $('lsel').innerHTML=n?[`<button type="button" data-c="min" class="${LC==='min'?'on':''}"><small>Precio</small><b>Más barato</b></button>`,
+  $('lsel').innerHTML=n?[`<button type="button" data-c="min" class="${LC==='min'?'on':''}"><small>Promedio</small><b>Más barato</b></button>`,
     ...T.per.sort((a,b)=>b.k-a.k||a.t-b.t).map(x=>`<button type="button" data-c="${x.i}" class="${String(LC)===String(x.i)?'on':''} ${x.i===cheapest&&full.length>1?'cheap':''}"><small>${esc(x.n)} · ${x.k}/${n}</small><b class="num">${money(x.t)}</b></button>`)].join(''):'';
-  $('lnote').textContent=n?'Precios promedio informados a SEPA el '+(PR.fecha||'')+'. "Más barato" toma, producto por producto, la cadena más barata. En cada cadena, x/'+n+' indica cuántos productos tienen precio ahí.':'Buscá productos o marcas y armá tu changuito antes de ir al súper.';
+  $('lnote').textContent=n?'Ojo: son precios PROMEDIO de todas las sucursales de cada cadena, informados a Precios Claros (SEPA) el '+(PR.fecha||'')+'. No son el precio exacto de tu súper y no incluyen ofertas. "Más barato" toma, producto por producto, la cadena más barata. En cada cadena, x/'+n+' indica cuántos productos tienen precio ahí.':'Buscá productos o marcas y armá tu changuito antes de ir al súper.';
   if(!n){$('lmain').innerHTML='<div class="lempty">Tu lista está vacía. Buscá arriba o elegí una sección.</div>';return}
   const groups=S2.map((s,i)=>({s,i,items:L.filter(x=>(x.s??8)===i)})).filter(g=>g.items.length);
   $('lmain').innerHTML=groups.map(g=>{const sub=g.items.reduce((a,it)=>a+priceOf(it,LC).v*it.q,0);
     return `<div class="lsec"><h3>${esc(g.s)} <span class="num">${money(sub)}</span></h3>${g.items.map(it=>{const P=priceOf(it,LC);
       return `<div class="li${it.done?' done':''}"><button type="button" class="ck" data-ck="${it.id}" aria-label="${it.done?'Sacar del changuito':'Al changuito'}"><i></i></button>
-        <div><div class="n">${esc(it.n)}</div><div class="d">${P.v?'<span class="num">'+money(P.v)+'</span> c/u · '+esc(P.src)+' · ':''}<button type="button" data-pp="${it.id}">${it.p>0?'cambiar precio':'poner precio'}</button></div></div>
+        <div><div class="n">${esc(it.n)}</div><div class="d">${P.v?'<span class="num">'+money(P.v)+'</span> c/u · '+(['tu precio','última vez','referencia'].includes(P.src)?esc(P.src):'prom. '+esc(P.src))+' · ':''}<button type="button" data-pp="${it.id}">${it.p>0?'cambiar precio':'poner precio'}</button></div></div>
         <div class="r"><b class="num">${P.v?money(P.v*it.q):'—'}</b><div class="qs"><button type="button" data-qm="${it.id}" aria-label="Menos">−</button><span class="num">${fmt.format(it.q)}</span><button type="button" data-qp="${it.id}" aria-label="Más">+</button></div></div></div>`}).join('')}</div>`}).join('');
 }
 $('lsel').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;LC=b.dataset.c==='min'?'min':+b.dataset.c;try{localStorage.setItem(LCK,String(LC))}catch(e){}renderL()});
