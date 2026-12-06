@@ -281,6 +281,11 @@ label{display:block;font-size:13px;color:var(--mute);margin-bottom:4px}
   <p id="itxt" style="margin:0 0 8px;color:var(--mute);font-size:14px"></p>
   <div class="b" style="flex-wrap:wrap"><button type="button" id="ino">Cancelar</button><button type="button" id="irep">Reemplazar mi lista</button><button type="button" class="ok" id="iadd">Sumar a mi lista</button></div>
 </div></div>
+<div class="dlg" id="qdlg"><div>
+  <p id="qtxt" style="margin:0 0 4px;font-weight:600"></p>
+  <p id="qsub" style="margin:0;color:var(--mute);font-size:14px"></p>
+  <div class="b" style="flex-wrap:wrap"><button type="button" id="qno"></button><button type="button" class="ok" id="qyes"></button></div>
+</div></div>
 <div class="dlg" id="cdlg"><div>
   <p style="margin:0">Cerrar esta compra</p>
   <div class="big num" id="ctot"></div>
@@ -461,7 +466,16 @@ $('cok').addEventListener('click',()=>{
   const c={d,l:$('clugar').value.trim(),items:S.items.slice(),ts:Date.now()};
   H.push(c);const prev=S.items;S.items=[];saveH();$('cdlg').classList.remove('on');render();
   toast('Compra guardada',()=>{H.splice(H.indexOf(c),1);S.items=prev;saveH()});
+  // ¿sacamos de la lista lo que ya compraste?
+  const comprados=L.filter(x=>x.done);
+  if(comprados.length)confirmar('¿Eliminamos de tu lista '+(comprados.length===1?'el producto que compraste?':'los '+comprados.length+' productos que compraste?'),
+    comprados.slice(0,5).map(x=>x.n).join(', ')+(comprados.length>5?'…':''),'Sí, eliminar','No, dejarlos',
+    ()=>{L=L.filter(x=>!x.done);saveL();renderL();toast('Lista actualizada',null)});
 });
+function confirmar(txt,sub,si,no,fn){$('qtxt').textContent=txt;$('qsub').textContent=sub||'';$('qyes').textContent=si;$('qno').textContent=no;
+  $('qdlg').classList.add('on');
+  $('qyes').onclick=()=>{$('qdlg').classList.remove('on');fn()};
+  $('qno').onclick=()=>$('qdlg').classList.remove('on')}
 $('hlist').addEventListener('click',async e=>{
   const b=e.target.closest('button');if(!b)return;
   const k=+(b.dataset.hf??b.dataset.hc??b.dataset.hr??b.dataset.hx),c=H[k];if(!c)return;
@@ -807,7 +821,7 @@ $('lcopy').addEventListener('click',async()=>{if(!L.length){toast('La lista est�
 $('ldone').addEventListener('click',()=>{const prev=L.slice();const n=L.filter(x=>x.done).length;if(!n){toast('No hay productos marcados',null);return}L=L.filter(x=>!x.done);saveL();renderL();toast('Quitados '+n,()=>{L=prev;saveL();renderL()})});
 $('lclear').addEventListener('click',()=>{if(!L.length)return;const prev=L.slice();L=[];saveL();renderL();toast('Lista vaciada',()=>{L=prev;saveL();renderL()})});
 // si escaneás o cargás un producto que está en la lista, se marca solo
-function markFromTicket(row){if(!row.e)return;const it=L.find(x=>x.e===row.e&&!x.done);if(it){it.done=true;row.lid=it.id;saveL();toast('Tachado de tu lista: '+it.n.slice(0,30),null)}}
+function markFromTicket(row){const nn=norm(row.n);const it=L.find(x=>!x.done&&((row.e&&x.e===row.e)||(nn&&norm(x.n)===nn)));if(it){it.done=true;row.lid=it.id;saveL();toast('Tachado de tu lista: '+it.n.slice(0,30),null)}}
 renderTabs();
 try{showView(localStorage.getItem('compras-vista')||'comprar')}catch(e){showView('comprar')}
 // ---- Compartir lista por link ----
