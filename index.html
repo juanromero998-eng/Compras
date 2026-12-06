@@ -274,13 +274,16 @@ label{display:block;font-size:13px;color:var(--mute);margin-bottom:4px}
 .sheet>div{max-width:560px;max-height:92vh;overflow:auto;padding:0 16px 0}
 .fbar{position:sticky;top:0;background:var(--paper);display:flex;justify-content:flex-end;padding:8px 0;z-index:1}.fbar button{color:var(--acc);font-weight:600;min-height:40px}
 .fhd{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;align-items:center}.fhd .th{width:96px;height:96px;font-size:34px;border-radius:14px}
-.fhd h3{margin:0;font-size:18px;line-height:1.25}.fhd small{color:var(--mute)}
-.frow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center;padding:9px 0;border-top:1px dashed var(--line)}
-.frow .c{font-weight:600}.frow .c small{font-weight:400;color:var(--mute)}.frow b{font-size:18px}.frow.best b{color:light-dark(#1f7a4a,#6fd39b)}
-.frow .x{grid-column:1/3;display:flex;flex-wrap:wrap;gap:4px 10px;font-size:13px}.frow .x:empty{display:none}
+.fhd h3{margin:0;font-size:16px;line-height:1.25}.fhd small{font-size:12px}.fhd small{color:var(--mute)}
+.frow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center;padding:7px 0;border-top:1px dashed var(--line)}
+.frow .c{display:flex;align-items:center;gap:8px;min-width:0}.frow .c small{font-size:11px;color:light-dark(#1f7a4a,#6fd39b);font-weight:600}.frow b{font-size:15px}
+.lg{display:inline-flex;align-items:center;gap:7px;min-width:0}.lgi{position:relative;width:26px;height:26px;flex:none;border-radius:7px;background:#fff;border:1px solid var(--line);overflow:hidden;display:grid;place-items:center}
+.lgi::before{content:attr(data-ini);font-size:10px;font-weight:700;color:var(--mute)}.lgi img{position:absolute;inset:3px;width:calc(100% - 6px);height:calc(100% - 6px);object-fit:contain;background:#fff}
+.lgn{font-size:13px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.frow.best b{color:light-dark(#1f7a4a,#6fd39b)}
+.frow .x{grid-column:1/3;display:flex;flex-wrap:wrap;align-items:center;gap:3px 10px;font-size:12px;padding-left:33px}.frow .x:empty{display:none}
 .frow .x a{color:var(--acc)}
-.promo{display:inline-block;font-size:12px;font-weight:600;color:light-dark(#8a5a00,#ffd27a);background:light-dark(#fff1c2,#4a3a10);border-radius:6px;padding:1px 6px}
-.fsec{margin:14px 0 4px;font-size:14px;color:var(--mute);font-weight:600}
+.promo{display:inline-block;font-size:11px;font-weight:600;color:light-dark(#8a5a00,#ffd27a);background:light-dark(#fff1c2,#4a3a10);border-radius:6px;padding:1px 6px}
+.fsec{margin:12px 0 2px;font-size:12px;text-transform:uppercase;letter-spacing:.03em;color:var(--mute);font-weight:600}
 .fadd{display:flex;gap:8px;align-items:center;margin-top:14px;position:sticky;bottom:0;background:var(--paper);padding:10px 0 16px}
 .fadd .qs{flex:none}.fadd .go{flex:1;min-height:48px;background:var(--acc);color:#fff;font-weight:600;border-radius:12px}
 [data-ficha]{cursor:pointer}
@@ -1078,10 +1081,16 @@ $('px').addEventListener('click',()=>{$('pq').value='';psec=-1;renderP();$('pq')
 // link a la web de cada súper (búsqueda por código de barras)
 const WEB={'Carrefour':'www.carrefour.com.ar','Carrefour Maxi':'www.carrefour.com.ar','Jumbo':'www.jumbo.com.ar','Vea':'www.vea.com.ar','Disco':'www.disco.com.ar',
   'ChangoMâs':'www.masonline.com.ar','Día':'diaonline.supermercadosdia.com.ar','Toledo':'www.toledodigital.com.ar','Josimar':'www.josimar.com.ar'};
+const DOM={'Carrefour':'carrefour.com.ar','Carrefour Maxi':'carrefour.com.ar','Coto':'cotodigital.com.ar','Día':'supermercadosdia.com.ar','Vea':'vea.com.ar',
+  'Jumbo':'jumbo.com.ar','Disco':'disco.com.ar','ChangoMâs':'masonline.com.ar','La Anónima':'laanonima.com.ar','Toledo':'toledodigital.com.ar',
+  'Cooperativa Obrera':'cooperativaobrera.coop','Farmacity':'farmacity.com','Josimar':'josimar.com.ar','Libertad':'hiperlibertad.com.ar'};
+// logo de cada súper (el ícono que publica su propia web); si no hay, una pastilla con la inicial
+const logo=n=>{const d=DOM[n],ini=esc(n.replace(/[^A-Za-zÁÉÍÓÚÑáéíóúñ]/g,'').slice(0,2));
+  return `<span class="lg"><span class="lgi" data-ini="${ini}">${d?`<img src="https://icons.duckduckgo.com/ip3/${d}.ico" alt="" loading="lazy" onerror="this.remove()">`:''}</span><span class="lgn">${esc(n)}</span></span>`};
 const ONL={};
 const onlineOf=e=>{const k=String(e).slice(-2);if(!ONL[k])ONL[k]=fetch('data/online/'+k+'.json').then(r=>r.ok?r.json():null).catch(()=>null);
   return ONL[k].then(j=>{if(!j)return[];const a=j.p[e]||j.p['0'+e]||j.p[String(e).replace(/^0+/,'')];if(!a)return[];
-    return a.map((x,i)=>x?{n:j.c[i],v:x[0],l:x[1],pr:x[2],u:x[3]?'https://'+(WEB[j.c[i]]||'')+'/'+x[3]+'/p':'',f:j.f}:null).filter(x=>x&&x.v>0).sort((a,b)=>a.v-b.v)})};
+    return a.map((x,i)=>x?{n:j.c[i],v:x[0],l:x[1]&&x[1]<x[0]*3?x[1]:0,pr:/^-?(9\d|8\d)%$/.test(x[2])?'':(/^\d+%$/.test(x[2])?'-'+x[2]:x[2]),u:x[3]?'https://'+(WEB[j.c[i]]||'')+'/'+x[3]+'/p':'',f:j.f}:null).filter(x=>x&&x.v>0).sort((a,b)=>a.v-b.v)})};
 const webUrl=(c,e)=>c==='Coto'?'https://www.cotodigital.com.ar/sitios/cdigi/browse?Ntt='+encodeURIComponent(e):WEB[c]?`https://${WEB[c]}/${encodeURIComponent(e)}?_q=${encodeURIComponent(e)}&map=ft`:'';
 let fq=1;
 function openFicha(e){if(!e)return;e=String(e);
@@ -1090,9 +1099,9 @@ function openFicha(e){if(!e)return;e=String(e);
   const S2=SECS(),sec=F?F.g:(c?S2[c[2]??8]:'');
   let filas='';
   if(F){const a=(FP.p||{})[e]||[];filas=(FP.cadenas||[]).map((cn,i)=>a[i]?{n:cn,v:a[i][0],x:a[i][1]}:null).filter(Boolean).sort((x,y)=>x.v-y.v)
-      .map((x,k,A)=>`<div class="frow${k===0&&A.length>1?' best':''}"><div class="c">${esc(x.n)} <small>web</small></div><b class="num">${money(x.v)}${u==='kg'?'/kg':''}</b><div class="x"><span style="color:var(--mute)">${esc(x.x||'')}</span></div></div>`).join('')}
+      .map((x,k,A)=>`<div class="frow${k===0&&A.length>1?' best':''}"><div class="c">${logo(x.n)}</div><b class="num">${money(x.v)}${u==='kg'?'/kg':''}</b><div class="x"><span style="color:var(--mute)">${esc(x.x||'')}</span></div></div>`).join('')}
   else{const pl=preciosOf(e);filas=pl.map((x,k)=>{const url=webUrl(x.n,e);
-      return `<div class="frow${k===0&&pl.length>1?' best':''}"><div class="c">${esc(x.n)}${k===0&&pl.length>1?' <small>· más barato</small>':''}</div><b class="num">${money(x.v)}</b><div class="x">${x.pr?promoTxt(x.pr):''}${url?`<a href="${esc(url)}" target="_blank" rel="noopener">Ver en la tienda ↗</a>`:''}</div></div>`}).join('')}
+      return `<div class="frow${k===0&&pl.length>1?' best':''}"><div class="c" data-cn="${esc(x.n)}">${logo(x.n)}${k===0&&pl.length>1?'<small>más barato</small>':''}</div><b class="num">${money(x.v)}</b><div class="x">${x.pr?promoTxt(x.pr):''}${url?`<a href="${esc(url)}" target="_blank" rel="noopener">Ver en la tienda ↗</a>`:''}</div></div>`}).join('')}
   const mine=pagos(e,n).slice(-3).reverse();
   const fd=d=>{const [y,m,dd]=d.split('-');return dd+'/'+m+'/'+y.slice(2)};
   $('fbody').innerHTML=`<div class="fhd"><span class="th" data-img="${esc(e)}" data-ini="${esc(n.charAt(0))}">${esc(n.charAt(0))}</span><div><h3>${esc(n)}</h3><small>${esc(sec||'')}${F?'':' · código '+esc(e)}</small>
@@ -1115,10 +1124,10 @@ function openFicha(e){if(!e)return;e=String(e);
   if(!F){const box=document.createElement('div');box.id='fonl';$('fbody').querySelector('.fsec').before(box);
     onlineOf(e).then(ol=>{if(!ol.length||!$('fonl'))return;
       const fo=ol[0].f?ol[0].f.split('-').reverse().join('/'):'';
-      $('fonl').innerHTML='<div class="fsec">Comprando online <span style="font-weight:400">· al '+esc(fo)+'</span></div>'+ol.map((x,k)=>`<div class="frow${k===0&&ol.length>1?' best':''}"><div class="c">${esc(x.n)} <small>web</small>${k===0&&ol.length>1?' <small>· más barato</small>':''}</div><b class="num">${money(x.v)}</b>
+      $('fonl').innerHTML='<div class="fsec">Comprando online <span style="font-weight:400">· al '+esc(fo)+'</span></div>'+ol.map((x,k)=>`<div class="frow${k===0&&ol.length>1?' best':''}"><div class="c" data-cn="${esc(x.n)}">${logo(x.n)}${k===0&&ol.length>1?'<small>más barato</small>':''}</div><b class="num">${money(x.v)}</b>
         <div class="x">${x.l?`<s style="color:var(--mute)">${money(x.l)}</s>`:''}${x.pr?`<span class="promo">${esc(x.pr)}</span>`:''}${x.u?`<a href="${esc(x.u)}" target="_blank" rel="noopener">Ver en la tienda ↗</a>`:''}</div></div>`).join('');
       // links directos también en las filas de sucursales
-      for(const a of $('fbody').querySelectorAll('.frow a')){const row=a.closest('.frow'),cn=row.querySelector('.c').firstChild.textContent.trim(),m=ol.find(x=>x.n===cn||(cn==='Carrefour Maxi'&&x.n==='Carrefour'));if(m&&m.u)a.href=m.u}})}
+      for(const a of $('fbody').querySelectorAll('.frow a')){const row=a.closest('.frow'),cn=row.querySelector('.c').dataset.cn||'',m=ol.find(x=>x.n===cn||(cn==='Carrefour Maxi'&&x.n==='Carrefour'));if(m&&m.u)a.href=m.u}})}
   $('fdlg').classList.add('on');$('fdlg').firstElementChild.scrollTop=0}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-ficha]');if(!b)return;e.preventDefault();openFicha(b.dataset.ficha)});
 $('fcl').addEventListener('click',()=>$('fdlg').classList.remove('on'));

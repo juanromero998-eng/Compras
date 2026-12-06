@@ -78,7 +78,8 @@ def promo_txt(of, precio, lista):
             m = re.search(r"(\d\s*x\s*\d|\d+\s*%|2(?:do|da)\b[^,;]{0,18}|segund[oa][^,;]{0,18}|llev[aá]\s*\d[^,;]{0,12})", n, re.I)
             if m:
                 t.append(re.sub(r"\s+", " ", m.group(1)).strip())
-    if not t and lista and lista > precio * 1.02:
+    t = [("-" + x if re.fullmatch(r"\d+\s*%", x) else x) for x in t]
+    if not t and lista and precio * 1.02 < lista < precio * 3:
         t.append(f"-{round((1 - precio / lista) * 100)}%")
     return (t[0] if t else "")[:24]
 
@@ -116,7 +117,7 @@ def bajar(nombre, base):
                     img = ((it.get("images") or [{}])[0]).get("imageUrl") or ""
                     with lock:
                         res[ean] = {
-                            "v": round(precio), "l": round(lista) if lista > precio * 1.02 else 0,
+                            "v": round(precio), "l": round(lista) if precio * 1.02 < lista < precio * 3 else 0,
                             "pr": promo_txt(of, precio, lista), "u": p.get("linkText") or "",
                             "n": (p.get("productName") or it.get("name") or "").strip(),
                             "m": (p.get("brand") or "").strip(), "img": miniatura(img),
