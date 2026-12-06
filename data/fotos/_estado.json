@@ -1,9 +1,12 @@
 {
- "consultas": 240,
+ "consultas": 399,
  "errores": 0,
- "por_tienda": {},
+ "por_tienda": {
+  "https://www.carrefour.com.ar": 235,
+  "https://www.jumbo.com.ar": 31
+ },
  "fecha": "2026-12-06",
- "procesados": 60,
- "encontradas": 0,
- "total_con_foto": 0
+ "procesados": 300,
+ "encontradas": 266,
+ "total_con_foto": 266
 }
