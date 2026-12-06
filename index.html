@@ -624,15 +624,16 @@ async function decode(file){
 let alts=[];
 // ---- Tendencia de precio (historial diario de SEPA, partido por los 2 últimos dígitos del EAN) ----
 const HIST={};
-function histOf(e){const k=String(e).slice(-2).padStart(2,'0');
+function histOf(e){if(String(e).startsWith('f:'))return HIST.fr||(HIST.fr=fetch('data/hist/frescos.json').then(r=>r.ok?r.json():null).catch(()=>null));
+  const k=String(e).slice(-2).padStart(2,'0');
   return HIST[k]||(HIST[k]=fetch('data/hist/'+k+'.json').then(r=>r.ok?r.json():null).catch(()=>null))}
 const dIso=s=>new Date(s+'T12:00:00');
 function trendCalc(h,e){
   if(!h)return null;const S=h.p[e]||h.p['0'+e]||h.p[String(e).replace(/^0+/,'')];if(!S)return null;
-  const D=h.d.map(dIso),last=D.length-1,C=(PR.cadenas||[]);
+  const D=h.d.map(dIso),last=D.length-1,C=h.c||(PR.cadenas||[]),NC=h.c?h.c.length:6;
   const near=(i,c)=>{for(let k=0;k<=3;k++){for(const j of [i-k,i+k])if(j>=0&&j<=last&&S[j]&&S[j][c]>0&&Math.abs(D[j]-D[i])<=8*864e5)return S[j][c]}return 0};
   const period=(ref)=>{let sl=0,n=0;const used=[];
-    for(let c=0;c<6;c++){const a=near(ref,c),b=near(last,c);if(a>0&&b>0){const r=b/a;if(r>.33&&r<3){sl+=Math.log(r);n++;used.push(C[c]||'')}}}
+    for(let c=0;c<NC;c++){const a=near(ref,c),b=near(last,c);if(a>0&&b>0){const r=b/a;if(r>.33&&r<3){sl+=Math.log(r);n++;used.push(C[c]||'')}}}
     return n?{v:Math.exp(sl/n)-1,used,desde:h.d[ref]}:null};
   // referencia: la fecha más reciente con al menos 25 días de diferencia; si no hay, la más vieja (mínimo 5 días)
   let ref=-1;for(let i=last;i>=0;i--)if((D[last]-D[i])/864e5>=25){ref=i;break}
@@ -760,6 +761,8 @@ function parseQty(t,defU){const m=String(t||'').toLowerCase().match(/([\d.,]+)\s
 // ---- Frescos sueltos (frutas, verduras, carnes...) ----
 let FR=[],FRM={},FF={};
 fetch('data/frescos.json').then(r=>r.ok?r.json():[]).then(j=>{FR=j||[];FRM={};for(const x of FR)FRM[x.id]=x;lidx=null;if(!$('v-lista').hidden){renderRes();renderL()}}).catch(()=>{});
+let FP={c:[],p:{}};
+fetch('data/frescos_precios.json').then(r=>r.ok?r.json():null).then(j=>{if(j&&j.p){FP=j;if(!$('v-lista').hidden){renderL();renderRes()}}}).catch(()=>{});
 fetch('data/fotos/frescos.json').then(r=>r.ok?r.json():null).then(j=>{FF=j&&j.f||{}}).catch(()=>{});
 // ---- Botón i: muestra / esconde la aclaración ----
 document.addEventListener('click',e=>{const b=e.target.closest('[data-info]');if(!b)return;e.preventDefault();e.stopPropagation();
@@ -783,8 +786,12 @@ const SECS=()=>PR.secciones||['Frescos','Almacén','Desayuno y snacks','Bebidas'
 const norm=t=>String(t||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
 const chainPrices=e=>{if(!e)return null;const a=PR.p[e]||PR.p['0'+e]||PR.p[String(e).replace(/^0+/,'')];return a||null};
 // precio de un ítem según la cadena elegida: {v, src}
+function webFresco(e,cad){const a=FP.p[e];if(!a)return null;
+  if(cad==='min'){let b=null;a.forEach((x,i)=>{if(x&&x[0]>0&&(!b||x[0]<b.v))b={v:x[0],src:'web '+FP.cadenas[i],n:x[1]}});return b}
+  const i=FP.cadenas.indexOf((PR.cadenas||[])[cad]);return i>=0&&a[i]?{v:a[i][0],src:'web '+FP.cadenas[i],n:a[i][1]}:null}
 function priceOf(it,cad){
   if(it.p>0)return{v:it.p,src:'tu precio'};
+  if(it.e&&it.e.startsWith('f:')){const w=webFresco(it.e,cad)||webFresco(it.e,'min');if(w)return w}
   const a=chainPrices(it.e);
   if(a){const C=PR.cadenas;
     if(cad==='min'){let bi=-1;a.forEach((v,i)=>{if(v>0&&(bi<0||v<a[bi]))bi=i});if(bi>=0)return{v:a[bi],src:C[bi]}}
@@ -816,10 +823,10 @@ function renderRes(){
   if(!r){box.innerHTML='<div class="rbody"><div class="hint">Cargando productos…</div></div>';return}
   const S2=SECS();
   box.innerHTML=`<div class="rhead"><span>${r.length?(r.length>=40?'Primeros 40 resultados':r.length+(r.length===1?' resultado':' resultados'))+' · scrolleá acá adentro':''}</span></div><div class="rbody">`+(r.length?r.map(([e,,n,s,,fr])=>{const it=L.find(x=>x.e===e),a=fr?null:chainPrices(e),F=fr&&FRM[e];
-      let pr='';if(F){pr=(F.u==='kg'?'por kg':'por unidad')+(M[e]&&M[e].p?' · última vez <span class="num">'+money(M[e].p)+'</span>'+(F.u==='kg'?'/kg':''):'')}
+      let pr='';if(F){const w=webFresco(e,'min');pr=(w?'web desde <b class="num">'+money(w.v)+'</b>'+(F.u==='kg'?'/kg':' c/u')+' ('+esc(w.src.slice(4))+')':(F.u==='kg'?'por kg':'por unidad'))+(M[e]&&M[e].p?' · última vez <span class="num">'+money(M[e].p)+'</span>'+(F.u==='kg'?'/kg':''):'')}
       else if(a){const v=a.filter(x=>x>0);pr='desde <b class="num">'+money(Math.min(...v))+'</b> · '+v.length+(v.length===1?' cadena':' cadenas')}
       else{const c=catOf(e);pr=c&&c[1]>0?'ref. <span class="num">'+money(c[1])+'</span>':'sin precio de referencia'}
-      return `<div class="rr"><span class="th" data-img="${esc(e)}" data-ini="${esc(n.charAt(0))}">${esc(n.charAt(0))}</span><div class="n">${esc(n)}</div><div class="d"><span class="tag">${esc(F?F.g:(S2[s]||''))}</span>${pr} ${F?'':`<span data-tr="${esc(e)}"></span>`}</div>
+      return `<div class="rr"><span class="th" data-img="${esc(e)}" data-ini="${esc(n.charAt(0))}">${esc(n.charAt(0))}</span><div class="n">${esc(n)}</div><div class="d"><span class="tag">${esc(F?F.g:(S2[s]||''))}</span>${pr} <span data-tr="${esc(e)}"></span></div>
         <button type="button" class="add${it?' in':''}" data-add="${esc(e)}" aria-label="Agregar ${esc(n)}">${it?'✓ '+qtyTxt(it.q,it.u):'+'}</button></div>`}).join('')
     :'<div class="hint">No encontré productos'+(q?' con "'+esc(q)+'"':'')+'.</div>')
     +(q?`<button type="button" class="own" id="lown">+ Agregar "${esc(q)}" como producto propio</button>`:'')+'</div>';
@@ -841,7 +848,7 @@ function renderChips(){const S2=SECS();
 $('lchips').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;lsec=+b.dataset.s;renderChips();renderRes()});
 function totals(){const C=PR.cadenas||[],pend=L;
   const sel=pend.reduce((a,it)=>a+priceOf(it,LC).v*it.q,0);
-  const per=C.map((n,i)=>{let t=0,k=0;for(const it of pend){if(it.p>0){t+=it.p*it.q;k++;continue}const a=chainPrices(it.e);if(a&&a[i]>0){t+=a[i]*it.q;k++}}return{n,i,t,k}}).filter(x=>x.k>0);
+  const per=C.map((n,i)=>{let t=0,k=0;for(const it of pend){if(it.p>0){t+=it.p*it.q;k++;continue}if(it.e&&it.e.startsWith('f:')){const w=webFresco(it.e,i);if(w){t+=w.v*it.q;k++}continue}const a=chainPrices(it.e);if(a&&a[i]>0){t+=a[i]*it.q;k++}}return{n,i,t,k}}).filter(x=>x.k>0);
   return{sel,per}}
 function renderL(){
   renderTabs();renderChips();
@@ -852,13 +859,13 @@ function renderL(){
   const cheapest=full.length?full[0].i:-1;
   $('lsel').innerHTML=n?[`<button type="button" data-c="min" class="${LC==='min'?'on':''}"><small>Promedio</small><b>Más barato</b></button>`,
     ...T.per.sort((a,b)=>b.k-a.k||a.t-b.t).map(x=>`<button type="button" data-c="${x.i}" class="${String(LC)===String(x.i)?'on':''} ${x.i===cheapest&&full.length>1?'cheap':''}"><small>${esc(x.n)} · ${x.k}/${n}</small><b class="num">${money(x.t)}</b></button>`)].join(''):'';
-  $('lnote').textContent=n?'Ojo: son precios PROMEDIO de todas las sucursales de cada cadena, informados a Precios Claros (SEPA) el '+(PR.fecha||'')+'. No son el precio exacto de tu súper y no incluyen ofertas. "Más barato" toma, producto por producto, la cadena más barata. En cada cadena, x/'+n+' indica cuántos productos tienen precio ahí.':'Buscá productos o marcas y armá tu changuito antes de ir al súper.';
+  $('lnote').textContent=n?'Ojo: son precios PROMEDIO de todas las sucursales de cada cadena, informados a Precios Claros (SEPA) el '+(PR.fecha||'')+'. No son el precio exacto de tu súper y no incluyen ofertas. Frutas, verduras y carnes: precio publicado en la web de Carrefour o Jumbo. "Más barato" toma, producto por producto, la cadena más barata. En cada cadena, x/'+n+' indica cuántos productos tienen precio ahí.':'Buscá productos o marcas y armá tu changuito antes de ir al súper.';
   if(!n){$('lmain').innerHTML='<div class="lempty">Tu lista está vacía. Buscá arriba o elegí una sección.</div>';return}
   const groups=S2.map((s,i)=>({s,i,items:L.filter(x=>(x.s??8)===i)})).filter(g=>g.items.length);
   $('lmain').innerHTML=groups.map(g=>{const sub=g.items.reduce((a,it)=>a+priceOf(it,LC).v*it.q,0);
     return `<div class="lsec"><h3>${esc(g.s)} <span class="num">${money(sub)}</span></h3>${g.items.map(it=>{const P=priceOf(it,LC);
       return `<div class="li${it.done?' done':''}"><button type="button" class="ck" data-ck="${it.id}" aria-label="${it.done?'Sacar del changuito':'Al changuito'}"><i></i></button>
-        <span class="th" data-img="${esc(it.e||'')}" data-ini="${esc(it.n.charAt(0))}">${esc(it.n.charAt(0))}</span><div><div class="n">${esc(it.n)}</div>${it.e&&!it.e.startsWith('f:')?`<div data-tr="${esc(it.e)}"></div>`:''}<div class="d">${P.v?'<span class="num">'+money(P.v)+'</span>'+(it.u==='kg'?'/kg':' c/u')+' · '+(['tu precio','última vez','referencia'].includes(P.src)?esc(P.src):'prom. '+esc(P.src))+' · ':''}<button type="button" data-pp="${it.id}">${it.p>0?'cambiar precio':'poner precio'}</button></div></div>
+        <span class="th" data-img="${esc(it.e||'')}" data-ini="${esc(it.n.charAt(0))}">${esc(it.n.charAt(0))}</span><div><div class="n">${esc(it.n)}</div>${it.e?`<div data-tr="${esc(it.e)}"></div>`:''}<div class="d">${P.v?'<span class="num">'+money(P.v)+'</span>'+(it.u==='kg'?'/kg':' c/u')+' · '+(['tu precio','última vez','referencia'].includes(P.src)||P.src.startsWith('web ')?esc(P.src):'prom. '+esc(P.src))+' · ':''}<button type="button" data-pp="${it.id}">${it.p>0?'cambiar precio':'poner precio'}</button></div></div>
         <div class="r"><b class="num">${P.v?money(P.v*it.q):'—'}</b><div class="qs"><button type="button" data-qm="${it.id}" aria-label="Menos">−</button><button type="button" class="qv num" data-qe="${it.id}" aria-label="Cambiar cantidad">${qtyTxt(it.q,it.u)}</button><button type="button" data-qp="${it.id}" aria-label="Más">+</button></div></div></div>`}).join('')}</div>`}).join('');
   fillTrends($('lmain'));fillImgs($('lmain'));
 }
