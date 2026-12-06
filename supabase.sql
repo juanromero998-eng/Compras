@@ -30,3 +30,7 @@ create policy "propio" on public.compras_estado
 drop policy if exists "propio" on public.compras_cerradas;
 create policy "propio" on public.compras_cerradas
   for all to authenticated using (auth.uid() = user_id) with check (auth.uid() = user_id);
+
+-- Permiso para que la app acceda a las tablas (necesario si el proyecto no expone tablas nuevas automáticamente).
+-- Solo usuarios con sesión (incluida la anónima); las políticas de arriba limitan a cada uno a lo suyo.
+grant select, insert, update, delete on public.compras_estado, public.compras_cerradas to authenticated;
