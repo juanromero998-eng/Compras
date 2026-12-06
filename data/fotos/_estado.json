@@ -1,12 +1,13 @@
 {
- "consultas": 399,
+ "consultas": 6716,
  "errores": 0,
  "por_tienda": {
-  "https://www.carrefour.com.ar": 235,
-  "https://www.jumbo.com.ar": 31
+  "https://www.carrefour.com.ar": 3794,
+  "https://www.jumbo.com.ar": 696,
+  "https://www.vea.com.ar": 14
  },
  "fecha": "2026-12-06",
- "procesados": 300,
- "encontradas": 266,
- "total_con_foto": 266
+ "procesados": 5000,
+ "encontradas": 4504,
+ "total_con_foto": 4770
 }
