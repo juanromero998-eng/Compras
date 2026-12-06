@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Total de compras</title>
+<title>Mis compras</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -329,7 +329,7 @@ function renderInf(){
 // ---- Compartir la app ----
 $('shareb').addEventListener('click',async()=>{
   const url=location.origin+location.pathname.replace(/index\.html$/,'');
-  const data={title:'Total de compras',text:'Mirá esta app para sumar lo que comprás en el súper, ver precios por cadena y medir tu inflación:',url};
+  const data={title:'Mis compras',text:'Mirá esta app para sumar lo que comprás en el súper, ver precios por cadena y medir tu inflación:',url};
   if(navigator.share){try{await navigator.share(data);return}catch(e){if(e&&e.name==='AbortError')return}}
   try{await navigator.clipboard.writeText(url);toast('Link copiado: '+url,null)}
   catch(e){toast('Copiá este link: '+url,null)}
