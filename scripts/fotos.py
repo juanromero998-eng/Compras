@@ -7,11 +7,10 @@ Procesa por tandas (MAX_POR_CORRIDA) para no sobrecargar las webs; primero los p
 import concurrent.futures as cf
 import datetime, json, os, re, sys, time, urllib.parse, urllib.request
 
-TIENDAS = [
+TIENDAS = [  # Vea, Jumbo y Disco comparten catálogo (Cencosud); con Jumbo alcanza, Vea como respaldo
     "https://www.carrefour.com.ar",
-    "https://www.vea.com.ar",
     "https://www.jumbo.com.ar",
-    "https://diaonline.supermercadosdia.com.ar",
+    "https://www.vea.com.ar",
 ]
 DIR = "data/fotos"
 MAX_POR_CORRIDA = int(os.environ.get("FOTOS_MAX", "5000"))
@@ -78,7 +77,7 @@ def main():
         return not d or (hoy - datetime.date.fromisoformat(d)).days >= REINTENTO_DIAS
 
     eans = [e for e in cat if re.fullmatch(r"\d{8,14}", e)]
-    eans.sort(key=lambda e: (e not in con_precio, e))
+    eans.sort(key=lambda e: (e not in con_precio, not e.startswith("779"), e))
     cola = [e for e in eans if pendiente(e)][:MAX_POR_CORRIDA]
     print(f"Pendientes en esta corrida: {len(cola)}")
 
