@@ -11,7 +11,10 @@ UA = "Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 (KHTML, like Gecko) Chr
 TIENDAS = [("Carrefour", "https://www.carrefour.com.ar"), ("Jumbo", "https://www.jumbo.com.ar")]
 EXCLUIR = re.compile(r"rostiz|al horno|congelad|licuad|cocid|rebozad|salsa|jugo|deshidrat|glasead|glaceado|lata|enlatad|en almibar|pure|"
                      r"mermelada|dulce|snack|helado|bebida|sabor|chips|pickles|escabeche|relleno|raviol|medallon|vegano|ahumad|"
-                     r"en fetas|feteado|para mascota|al vacio|bombon|deshuesad", re.I)
+                     r"en fetas|feteado|para mascota|al vacio|bombon|deshuesad|en polvo|en bolsa|bolsa|tipo casero|candelario|en rodajas|"
+                     r"oferta|organic|orgánic", re.I)
+OTRO_ANIMAL = {"Carne vacuna": r"cerdo|pollo|pavita|cordero", "Cerdo": r"novill|vacun|pollo", "Pollo": r"cerdo|novill"}
+ENVASADO = re.compile(r"\b\d+([.,]\d+)?\s*(g|gr|grs|cc|ml|cm3|uni|un)\b\.?", re.I)
 
 
 def norm(t):
@@ -32,6 +35,13 @@ def buscar(base, q, item):
         if not nn.startswith(primera) or EXCLUIR.search(nombre):
             continue
         if len(clave.split()) > 1 and not all(w in nn for w in clave.split() if len(w) > 2):
+            continue
+        oa = OTRO_ANIMAL.get(item.get("g"))
+        if oa and re.search(oa, nn):
+            continue
+        if item.get("req") and not re.search(item["req"], nombre, re.I):
+            continue
+        if item["u"] == "u" and not item.get("req") and ENVASADO.search(nombre):
             continue
         for it in p.get("items", []):
             mu = (it.get("measurementUnit") or "").lower()

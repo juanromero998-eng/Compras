@@ -400,7 +400,8 @@
 "g": "Verduras",
 "u": "u",
 "src": "carrefour",
-"q": "Huevos"
+"q": "Huevos",
+"req": "\\b12\\b|docena"
 },
 {
 "id": "f:asado",
