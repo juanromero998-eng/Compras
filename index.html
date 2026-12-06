@@ -643,13 +643,19 @@ function imgPump(){while(imgAct<4&&imgQ.length){const [e,ok]=imgQ.shift();imgAct
     .then(r=>r.ok?r.json():null).then(j=>{const p=j&&j.product||{};const u=p.image_front_small_url||p.image_small_url||p.image_front_thumb_url||'';
       IMG[e]={u:/^https:\/\//.test(u)?u:'',t:Date.now()};saveImg();ok(IMG[e].u)})
     .catch(()=>ok('')).finally(()=>{imgAct--;imgPump()})}}
+// primero: fotos de las webs de supermercados (data/fotos/NN.json, armado por la tarea diaria)
+const FOT={};
+function fotoSuper(e){const k=String(e).slice(-2).padStart(2,'0');
+  return (FOT[k]||(FOT[k]=fetch('data/fotos/'+k+'.json').then(r=>r.ok?r.json():null).catch(()=>null))).then(j=>{const u=j&&j.f&&(j.f[e]||j.f['0'+e]||j.f[String(e).replace(/^0+/,'')]);return u&&/^https:\/\//.test(u)?u:''})}
 function imgOf(e){if(!e||!/^\d{8,14}$/.test(e))return Promise.resolve('');
+  return IMGP['s'+e]||(IMGP['s'+e]=fotoSuper(e).then(u=>u||imgOff(e)))}
+function imgOff(e){
   const c=IMG[e];if(c&&(c.u||Date.now()-c.t<7*864e5))return Promise.resolve(c.u);   // sin foto: reintenta en una semana
   return IMGP[e]||(IMGP[e]=new Promise(ok=>{imgQ.push([e,ok]);imgPump()}))}
 function setImg(el,u){if(!u)return;const im=new Image();im.onload=()=>{el.style.backgroundImage='url("'+u.replace(/"/g,'')+'")';el.classList.add('ok');el.textContent=''};im.src=u}
 const imgIO='IntersectionObserver' in window?new IntersectionObserver(ents=>{for(const en of ents)if(en.isIntersecting){imgIO.unobserve(en.target);imgOf(en.target.dataset.ean).then(u=>setImg(en.target,u))}},{rootMargin:'200px'}):null;
 function fillImgs(root){for(const el of root.querySelectorAll('[data-img]')){const e=el.dataset.img;if(!e){el.removeAttribute('data-img');continue}
-  el.dataset.ean=e;const c=IMG[e];if(c&&c.u){setImg(el,c.u)}else if(imgIO)imgIO.observe(el);else imgOf(e).then(u=>setImg(el,u));el.removeAttribute('data-img')}}
+  el.dataset.ean=e;if(imgIO)imgIO.observe(el);else imgOf(e).then(u=>setImg(el,u));el.removeAttribute('data-img')}}
 const TRC={};
 function trendShort(e){if(!e)return Promise.resolve('');
   return TRC[e]||(TRC[e]=histOf(e).then(h=>{const T=trendCalc(h,e);if(!T)return'';const p=T.r1.v*100,[,m,d]=T.r1.desde.split('-');
