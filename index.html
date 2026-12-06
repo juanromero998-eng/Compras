@@ -78,7 +78,8 @@ label{display:block;font-size:13px;color:var(--mute);margin-bottom:4px}
 .acct form{display:flex;gap:8px}.acct .in{flex:1}.acct button{background:var(--acc);color:#fff;font-weight:600}
 .rstat{font-size:12px;color:var(--mute);margin:-6px 0 10px;text-align:center}
 .found{display:none;margin:-4px 0 12px;padding:10px 12px;border-radius:12px;background:light-dark(#fdf0ec,#3a221d);font-size:14px}
-.found.on{display:block}.found b{display:block;font-size:16px}.found small{color:var(--mute)}
+.found.on{display:block}.found b{display:block;font-size:16px}
+.fhead{display:flex;gap:10px;align-items:flex-start}.fhead .th{width:56px;height:56px}.fhead .th:empty.ok{}.found small{color:var(--mute)}
 .found button{min-height:32px;padding:0;color:var(--acc);font-size:13px;float:right}
 .ftrend{font-size:13px;margin:2px 0 4px;color:var(--mute);line-height:1.4}
 .ftrend b{font-weight:600}
@@ -101,7 +102,7 @@ label{display:block;font-size:13px;color:var(--mute);margin-bottom:4px}
   <button type="button" class="scan" id="scanb"><svg viewBox="0 0 26 20" fill="currentColor" aria-hidden="true"><rect x="0" y="0" width="2" height="20"/><rect x="4" y="0" width="1" height="20"/><rect x="7" y="0" width="3" height="20"/><rect x="12" y="0" width="1" height="20"/><rect x="15" y="0" width="2" height="20"/><rect x="19" y="0" width="1" height="20"/><rect x="22" y="0" width="1" height="20"/><rect x="24" y="0" width="2" height="20"/></svg><span id="scant">Escanear con la cámara</span></button>
   <button type="button" class="photo" id="photob">o sacar una foto del código</button>
   <div class="rstat" id="rstat">Preparando lector…</div>
-  <div class="found" id="found"><button type="button" id="unscan">Quitar</button><b id="fname"></b><div id="ftrend" class="ftrend" hidden></div><small id="fean"></small><div id="fref" class="fref"></div><div id="falt" class="falt"></div></div>
+  <div class="found" id="found"><button type="button" id="unscan">Quitar</button><div class="fhead"><span class="th" id="fimg" hidden></span><div style="min-width:0;flex:1"><b id="fname"></b><div id="ftrend" class="ftrend" hidden></div><small id="fean"></small></div></div><div id="fref" class="fref"></div><div id="falt" class="falt"></div></div>
   <div class="row">
     <div><label for="pr">Precio por unidad</label><input class="in num" id="pr" inputmode="decimal" placeholder="0" required></div>
     <div><label for="qt">Unidades</label><div class="qty"><button type="button" id="qm" aria-label="Menos">−</button><input class="num" id="qt" inputmode="decimal" value="1"><button type="button" id="qp" aria-label="Más">+</button></div></div>
@@ -228,18 +229,23 @@ label{display:block;font-size:13px;color:var(--mute);margin-bottom:4px}
 .rhead{display:flex;justify-content:space-between;align-items:center;padding:4px 6px 4px 14px;border-bottom:1px solid var(--line);font-size:13px;color:var(--mute)}
 .rhead button{min-height:40px;color:var(--acc);font-weight:600;font-size:14px}
 .rbody{max-height:min(52vh,460px);overflow-y:auto;overscroll-behavior:contain;padding:0 14px}
-.rr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center;padding:9px 0;border-top:1px dashed var(--line)}
+.rr{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:2px 10px;align-items:center;padding:9px 0;border-top:1px dashed var(--line)}
 .rr:first-child{border-top:0}
-.rr .n{font-weight:500;line-height:1.3}.rr .d{font-size:13px;color:var(--mute)}
-.rr .add{grid-row:1/3;grid-column:2;min-width:48px;min-height:44px;border-radius:12px;background:var(--acc);color:#fff;font-size:22px;font-weight:600;padding:0 10px}
+.rr .n{font-weight:500;line-height:1.3;grid-column:2}.rr .d{font-size:13px;color:var(--mute);grid-column:2}
+.rr .th{grid-row:1/3;grid-column:1}
+.th{width:48px;height:48px;border-radius:10px;background:light-dark(#f1ebe3,#342c29) center/contain no-repeat;display:flex;align-items:center;justify-content:center;font-weight:600;color:var(--mute);font-size:18px;overflow:hidden;flex:none}
+.th.ok{background-color:#fff;color:transparent}
+.th[hidden]{display:none}
+.li .th{width:44px;height:44px}
+.rr .add{grid-row:1/3;grid-column:3;min-width:48px;min-height:44px;border-radius:12px;background:var(--acc);color:#fff;font-size:22px;font-weight:600;padding:0 10px}
 .rr .add.in{background:transparent;color:var(--acc);border:1.5px solid var(--acc);font-size:15px}
 .rr .tag{display:inline-block;font-size:11px;border:1px solid var(--line);border-radius:8px;padding:0 6px;margin-right:4px;color:var(--mute)}
 .res .hint{color:var(--mute);font-size:14px;padding:12px 0}
 .res .own{width:100%;min-height:44px;color:var(--acc);font-weight:600;border-top:1px dashed var(--line);border-radius:0}
 .lsec{background:var(--paper);color:var(--ink);border-radius:18px;padding:6px 14px 8px;margin-top:12px;box-shadow:0 10px 30px rgba(0,0,0,.18)}
 .lsec h3{margin:6px 0 2px;font-size:15px;display:flex;justify-content:space-between}.lsec h3 span{font-weight:500;color:var(--mute)}
-.li{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:0 8px;align-items:center;padding:8px 0;border-top:1px dashed var(--line)}
-.li .ck{width:40px;height:40px;padding:0;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.li{display:grid;grid-template-columns:36px 44px minmax(0,1fr) auto;gap:0 8px;align-items:center;padding:8px 0;border-top:1px dashed var(--line)}
+.li .ck{width:36px;height:40px;padding:0;border-radius:50%;display:flex;align-items:center;justify-content:center}
 .li .ck i{width:24px;height:24px;border-radius:50%;border:2px solid var(--line);display:block}
 .li.done .ck i{background:var(--acc);border-color:var(--acc);box-shadow:inset 0 0 0 4px var(--paper)}
 .li .n{font-weight:500;line-height:1.3}.li.done .n{text-decoration:line-through;color:var(--mute)}
@@ -628,6 +634,22 @@ function trendCalc(h,e){
   const r1=period(ref);if(!r1)return null;
   const r2=(ref>0&&(D[last]-D[0])/864e5>=80)?period(0):null;
   return{r1,r2}}
+// ---- Fotos de producto (Open Food Facts, base abierta) ----
+const IK='compras-fotos-v1';let IMG={};try{IMG=JSON.parse(localStorage.getItem(IK)||'{}')||{}}catch(e){}
+const IMGP={};let imgQ=[],imgAct=0,imgSaveT;
+const saveImg=()=>{clearTimeout(imgSaveT);imgSaveT=setTimeout(()=>{try{localStorage.setItem(IK,JSON.stringify(IMG))}catch(e){}},1500)};
+function imgPump(){while(imgAct<4&&imgQ.length){const [e,ok]=imgQ.shift();imgAct++;
+  fetch('https://world.openfoodfacts.org/api/v2/product/'+encodeURIComponent(e)+'.json?fields=image_front_small_url,image_front_thumb_url,image_small_url')
+    .then(r=>r.ok?r.json():null).then(j=>{const p=j&&j.product||{};const u=p.image_front_small_url||p.image_small_url||p.image_front_thumb_url||'';
+      IMG[e]={u:/^https:\/\//.test(u)?u:'',t:Date.now()};saveImg();ok(IMG[e].u)})
+    .catch(()=>ok('')).finally(()=>{imgAct--;imgPump()})}}
+function imgOf(e){if(!e||!/^\d{8,14}$/.test(e))return Promise.resolve('');
+  const c=IMG[e];if(c&&(c.u||Date.now()-c.t<7*864e5))return Promise.resolve(c.u);   // sin foto: reintenta en una semana
+  return IMGP[e]||(IMGP[e]=new Promise(ok=>{imgQ.push([e,ok]);imgPump()}))}
+function setImg(el,u){if(!u)return;const im=new Image();im.onload=()=>{el.style.backgroundImage='url("'+u.replace(/"/g,'')+'")';el.classList.add('ok');el.textContent=''};im.src=u}
+const imgIO='IntersectionObserver' in window?new IntersectionObserver(ents=>{for(const en of ents)if(en.isIntersecting){imgIO.unobserve(en.target);imgOf(en.target.dataset.ean).then(u=>setImg(en.target,u))}},{rootMargin:'200px'}):null;
+function fillImgs(root){for(const el of root.querySelectorAll('[data-img]')){const e=el.dataset.img;if(!e){el.removeAttribute('data-img');continue}
+  el.dataset.ean=e;const c=IMG[e];if(c&&c.u){setImg(el,c.u)}else if(imgIO)imgIO.observe(el);else imgOf(e).then(u=>setImg(el,u));el.removeAttribute('data-img')}}
 const TRC={};
 function trendShort(e){if(!e)return Promise.resolve('');
   return TRC[e]||(TRC[e]=histOf(e).then(h=>{const T=trendCalc(h,e);if(!T)return'';const p=T.r1.v*100,[,m,d]=T.r1.desde.split('-');
@@ -655,7 +677,8 @@ function showScan(code,others){
   $('falt').innerHTML=alts.length?'¿Era otro? '+alts.map(c=>`<button type="button" class="alt" data-c="${esc(c)}">${esc(lookup(c)||c)}</button>`).join(''):'';
   $('nm').value=n;
   $('pr').value=(M[code]&&M[code].p)?fmt.format(M[code].p):'';
-  sub();(n?$('pr'):$('nm')).focus();showTrend(code)}
+  sub();(n?$('pr'):$('nm')).focus();showTrend(code);
+  const fi=$('fimg');fi.hidden=true;fi.className='th';fi.style.backgroundImage='';imgOf(code).then(u=>{if(u&&ean===code){fi.hidden=false;setImg(fi,u)}})}
 $('fref').addEventListener('click',e=>{const pb=e.target.closest('[data-v]');if(pb){$('pr').value=fmt.format(+pb.dataset.v);sub();$('pr').focus();return}if(e.target.id==='useref'){const ct=catOf(ean);if(ct){$('pr').value=fmt.format(ct[1]);sub();$('pr').focus()}}});
 $('falt').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b){const prev=ean;alts=alts.concat(prev);showScan(b.dataset.c)}});
 function clearScan(){ean='';alts=[];$('found').classList.remove('on')}
@@ -767,11 +790,11 @@ function renderRes(){
   box.innerHTML=`<div class="rhead"><span>${r.length?(r.length>=40?'Primeros 40 resultados':r.length+(r.length===1?' resultado':' resultados'))+' · scrolleá acá adentro':''}</span></div><div class="rbody">`+(r.length?r.map(([e,,n,s])=>{const it=L.find(x=>x.e===e),a=chainPrices(e);
       let pr='';if(a){const v=a.filter(x=>x>0);pr='desde <b class="num">'+money(Math.min(...v))+'</b> · '+v.length+(v.length===1?' cadena':' cadenas')}
       else{const c=catOf(e);pr=c&&c[1]>0?'ref. <span class="num">'+money(c[1])+'</span>':'sin precio de referencia'}
-      return `<div class="rr"><div class="n">${esc(n)}</div><div class="d"><span class="tag">${esc(S2[s]||'')}</span>${pr} <span data-tr="${esc(e)}"></span></div>
+      return `<div class="rr"><span class="th" data-img="${esc(e)}" data-ini="${esc(n.charAt(0))}">${esc(n.charAt(0))}</span><div class="n">${esc(n)}</div><div class="d"><span class="tag">${esc(S2[s]||'')}</span>${pr} <span data-tr="${esc(e)}"></span></div>
         <button type="button" class="add${it?' in':''}" data-add="${esc(e)}" aria-label="Agregar ${esc(n)}">${it?'✓ '+fmt.format(it.q):'+'}</button></div>`}).join('')
     :'<div class="hint">No encontré productos'+(q?' con "'+esc(q)+'"':'')+'.</div>')
     +(q?`<button type="button" class="own" id="lown">+ Agregar "${esc(q)}" como producto propio</button>`:'')+'</div>';
-  fillTrends(box);
+  fillTrends(box);fillImgs(box);
 }
 function addL(e,n,s){
   let it=e&&L.find(x=>x.e===e);
@@ -806,9 +829,9 @@ function renderL(){
   $('lmain').innerHTML=groups.map(g=>{const sub=g.items.reduce((a,it)=>a+priceOf(it,LC).v*it.q,0);
     return `<div class="lsec"><h3>${esc(g.s)} <span class="num">${money(sub)}</span></h3>${g.items.map(it=>{const P=priceOf(it,LC);
       return `<div class="li${it.done?' done':''}"><button type="button" class="ck" data-ck="${it.id}" aria-label="${it.done?'Sacar del changuito':'Al changuito'}"><i></i></button>
-        <div><div class="n">${esc(it.n)}</div>${it.e?`<div data-tr="${esc(it.e)}"></div>`:''}<div class="d">${P.v?'<span class="num">'+money(P.v)+'</span> c/u · '+(['tu precio','última vez','referencia'].includes(P.src)?esc(P.src):'prom. '+esc(P.src))+' · ':''}<button type="button" data-pp="${it.id}">${it.p>0?'cambiar precio':'poner precio'}</button></div></div>
+        <span class="th" data-img="${esc(it.e||'')}" data-ini="${esc(it.n.charAt(0))}">${esc(it.n.charAt(0))}</span><div><div class="n">${esc(it.n)}</div>${it.e?`<div data-tr="${esc(it.e)}"></div>`:''}<div class="d">${P.v?'<span class="num">'+money(P.v)+'</span> c/u · '+(['tu precio','última vez','referencia'].includes(P.src)?esc(P.src):'prom. '+esc(P.src))+' · ':''}<button type="button" data-pp="${it.id}">${it.p>0?'cambiar precio':'poner precio'}</button></div></div>
         <div class="r"><b class="num">${P.v?money(P.v*it.q):'—'}</b><div class="qs"><button type="button" data-qm="${it.id}" aria-label="Menos">−</button><span class="num">${fmt.format(it.q)}</span><button type="button" data-qp="${it.id}" aria-label="Más">+</button></div></div></div>`}).join('')}</div>`}).join('');
-  fillTrends($('lmain'));
+  fillTrends($('lmain'));fillImgs($('lmain'));
 }
 $('lsel').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;LC=b.dataset.c==='min'?'min':+b.dataset.c;try{localStorage.setItem(LCK,String(LC))}catch(e){}renderL()});
 // marcar = pasa al ticket con su precio; desmarcar = lo saca del ticket
