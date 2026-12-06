@@ -1,59 +1,283 @@
 {
- "datos.js": "(function(g){const a=[\"p\",\"po\",\"pon\",\"pmax\",\"bulto\",\"promo\",\"chg\",\"anom\",\"low\"];g.decodificar=function(s,r){let i;if(s.products)i=s.products;else{const o=s.P,n=o.id.length;i=new Array(n);for(let t=0;t<n;t++){const f=s.O[t].map(p=>{const u={s:s.sids[p[0]]};for(let c=1;c<p.length;c++){const e=p[c];if(e==null)continue;const l=a[c-1];u[l]=l===\"promo\"?{txt:e[0],pu:e[1],n:e[2]}:l===\"chg\"?{prev:e[0],pct:e[1]}:e}return u}),m={id:o.id[t],name:o.name[t],brand:o.brand[t],cat:o.cat[t]>=0?s.cats_i[o.cat[t]]:\"\",bq:o.bq[t],bu:o.bu[t]>=0?s.bus[o.bu[t]]:null,offers:f};o.img[t]&&(m.img=o.img[t]),i[t]=m}}if(r&&r.length){const o=new Set(r);i=i.filter(n=>(n.offers=n.offers.filter(t=>!o.has(t.s))).length)}for(const o of i){if(o.img&&!/^https?:/.test(o.img)&&s.imghosts){const[n,t,f]=o.img.split(\"/\");o.img=`https://${s.imghosts[+n]}/arquivos/ids/${t}-300-300/${f}`}for(const n of o.offers)n.pon&&n.po&&(n.promoo={txt:`${Math.round((1-n.pon/n.po)*100)}% menos comprando online`,pu:n.pon,n:1})}return i}})(self);\n",
- "config.json": "{\n  \"apps_script_url\": \"https://script.google.com/macros/s/AKfycbxUPd78gzL30tECRCw3626pTzNPqfdtRiAKrs9T37z_oj9xbUrXNDSeHnzeJzD9Afb9/exec\",\n  \"_comentario\": \"Configuración que se edita a mano. 'novedades': formulario de Google para guardar los correos de quienes se registran (gratis; las respuestas quedan en una planilla de Google). Ver README, sección 'Registro de novedades'. Mientras 'form_action' esté vacío, el formulario avisa que todavía no está conectado.\",\n  \"novedades\": {\n    \"form_action\": \"\",\n    \"campo_email\": \"\",\n    \"campo_temas\": \"\",\n    \"campo_zona\": \"\"\n  },\n  \"sitio_url\": \"https://superbarato.com.ar/\",\n  \"_comentario_logos\": \"Logos: para mostrar el logo oficial de un comercio o de un medio de pago, guardá la imagen en site/img/logos/ (por ejemplo coto.svg o mercadopago.png) y agregala acá con su id, por ejemplo \\\"coto\\\": \\\"img/logos/coto.svg\\\". Usá solo logos que la marca permita usar (kit de prensa o con autorización). Si un id no está, se muestra una insignia con sus iniciales.\",\n  \"logos\": {\n    \"carrefour\": \"img/logos/carrefour.webp\",\n    \"carrefourmaxi\": \"img/logos/carrefourmaxi.webp\",\n    \"changomas\": \"img/logos/changomas.webp\",\n    \"coto\": \"img/logos/coto.webp\",\n    \"dia\": \"img/logos/dia.webp\",\n    \"diarco\": \"img/logos/diarco.webp\",\n    \"disco\": \"img/logos/disco.webp\",\n    \"jumbo\": \"img/logos/jumbo.webp\",\n    \"makro\": \"img/logos/makro.webp\",\n    \"maxiconsumo\": \"img/logos/maxiconsumo.webp\",\n    \"nini\": \"img/logos/nini.webp\",\n    \"vea\": \"img/logos/vea.webp",
- "app_snippets": {
-  "DIR()": [
-   "D.products=e.products,BY=Object.fromEntries(e.products.map(a=>[a.id,a])),TOPR=!0,/^#(buscar|c-)/.test(location.hash)&&$(\"#view .loading\")&&route(),document.activeElement===$(\"#q\")&&qsugDraw())}function loadTop(){return BUSC.w?Promise.resolve():fetch(DIR()+\"products-top.json\").then(e=>e.ok?e.json():null).then(usarTop).catch(()=>{})}const BUSC={w:null,ok:!1,cache:new Map,esp:new Map,n:0};function iniciarFondo(){if(BUSC.w!==null||!window.Worker)return!1;try{BUSC.w=new Worker(\"js/buscador.js\")}catch{return BUSC.w=!1,!1}const e=a=>new URL(DIR()+a,location.href).href;return PROD_P=new Promise((a,t)=",
-   "e.json():null).then(usarTop).catch(()=>{})}const BUSC={w:null,ok:!1,cache:new Map,esp:new Map,n:0};function iniciarFondo(){if(BUSC.w!==null||!window.Worker)return!1;try{BUSC.w=new Worker(\"js/buscador.js\")}catch{return BUSC.w=!1,!1}const e=a=>new URL(DIR()+a,location.href).href;return PROD_P=new Promise((a,t)=>{BUSC.w.onmessage=n=>{const s=n.data;if(s.t===\"top\")usarTop({products:s.products,listo:!0});else if(s.t===\"origen\")BUSC.cache_=s.cache;else if(s.t===\"parte\")(BUSC.partes=BUSC.partes||[]).push(s.products);else if(s.t===\"full\"){const o=[].concat(...BUSC.partes);BUSC.partes=null,prepProducts",
-   "(s,t):(BUSC.esp.set(s,t),BUSC.w.postMessage({t:\"buscar\",id:++BUSC.n,q:n,esc:!!a})),BUSC.cache.size>60&&BUSC.cache.delete(BUSC.cache.keys().next().value),null)}function loadProducts(){return!PROD_P&&BUSC.w===null&&iniciarFondo(),PROD_P||(PROD_P=fetch(DIR()+\"products.json\").then(e=>{if(!e.ok)throw new Error(\"products \"+e.status);return e.json()}).then(prepProducts).catch(e=>{throw PROD_P=null,fallaCarga(),e})),PROD_P}function fallaCarga(){const e=$(\"#view\");e&&e.querySelector(\".loading\")?(e.innerHTML=`<div class=\"wrap\"><section class=\"box empty\" role=\"alert\"><h1>No pudimos cargar los productos</",
-   "/p><button class=\"btn\" id=\"reint\">Reintentar</button></section></div>`,$(\"#reint\").onclick=()=>route()):toast(\"No pudimos cargar los productos. Revis\\xE1 tu conexi\\xF3n.\")}function ensureLinks(){return LINKS_P||(LINKS_P=loadProducts().then(()=>fetch(DIR()+\"links.json\")).then(e=>e.ok?e.json():{}).catch(()=>({})).then(e=>{for(const[a,t]of Object.entries(e)){const n=BY[a];if(n)for(const s of n.offers)t[s.s]&&Object.assign(s,t[s.s])}LINKS_DONE=!0})),LINKS_P}let AVISO=\"\";function avisoArmar(e,a,t){const n=`${D.updated}|${D.stores.filter(s=>s.viejo).map(s=>s.id).join(\",\")}`;e.remove(),LS.get(\"cs_avi"
+ "https://datos.produccion.gob.ar/api/3/action/package_show?id=sepa-precios": {
+  "status": 200,
+  "n": 9,
+  "ultimos": [
+   [
+    "Viernes",
+    "2026-12-04T16:19:24.405373",
+    "https://datos.produccion.gob.ar/dataset/6f47ec76-d1ce-4e34-a7e1-621fe9b1d0b5/resource/91bc072a-4726-44a1-85ec-4a8467aad27e/download/sepa_viernes.zip"
+   ],
+   [
+    "Sábado",
+    "2026-12-05T16:19:03.724215",
+    "https://datos.produccion.gob.ar/dataset/6f47ec76-d1ce-4e34-a7e1-621fe9b1d0b5/resource/b3c3da5d-213d-41e7-8d74-f23fda0a3c30/download/sepa_sabado.zip"
+   ],
+   [
+    "Domingo",
+    "2026-12-06T16:18:54.588974",
+    "https://datos.produccion.gob.ar/dataset/6f47ec76-d1ce-4e34-a7e1-621fe9b1d0b5/resource/f8e75128-515a-436e-bf8d-5c63a62f2005/download/sepa_domingo.zip"
+   ]
   ],
-  "function DIR": [],
-  "DIR=": [
-   "V=LS.get(\"cs_prov\",null);PROV!==null&&!(typeof PROV==\"string\"&&/^AR-[A-Z]$/.test(PROV))&&(PROV=null,LS.set(\"cs_prov\",null));const AMBA_P=new Set([\"AR-C\",\"AR-B\"]),enAMBA=()=>!PROV||AMBA_P.has(PROV),PCARP=()=>(PROV||\"AR-C\").split(\"-\")[1].toLowerCase(),DIR=()=>enAMBA()?\"data/\":`data/p/${PCARP()}/`,PK=e=>enAMBA()?e:`${e}_${PROV}`;let LISTA=LS.get(PK(\"cs_lista\"),{});(!LISTA||typeof LISTA!=\"object\"||Array.isArray(LISTA))&&(LISTA={});let MEDIOS=LS.get(\"cs_medios\",null),AVISOS={};const LIBS={},elegirProv=e=>lib(\"js/mapa.js\").then(()=>window.abrirMapa(e),()=>(toast(\"No se pudo abrir el mapa. Revis\\xE1 "
-  ],
-  "hist/": [
-   "]}s[o]=c}return e._x[a]=s}const HSH={},nnDe=e=>String(e).replace(/^0+/,\"\").slice(-2).padStart(2,\"0\");async function hist(e){if(HIST)return HIST;if(e&&e.length){const a=await Promise.all([...new Set(e.map(nnDe))].map(t=>HSH[t]||(HSH[t]=fetch(`${DIR()}hist/${t}.json`).then(n=>n.ok?n.json():null).catch(()=>null))));if(a.every(Boolean)){const t={v:2,dates:[],series:{}};for(const n of a)n.dates.length>t.dates.length&&(t.dates=n.dates),Object.assign(t.series,n.series);return t}}return HIST=await fetch(DIR()+\"history.json\").then(a=>a.json()).catch(()=>({dates:[],series:{}})),HIST}const EMO=[[\"leche\","
-  ],
-  "vtex": [
-   "ec sm\" id=\"imadd\">Sumar al m\\xEDo</button><button class=\"btn sm\" id=\"imrep\">Reemplazar el m\\xEDo</button></span></div>`),$(\"#imadd\").onclick=()=>o(\"add\"),$(\"#imrep\").onclick=()=>o(\"rep\")}function cartUrl(e){const a=ST[e.sid].online&&ST[e.sid].online.vtex;return!a||e.miss.length||!e.lines.every(t=>t.o.sku)?null:`https://${a}/checkout/cart/add?`+e.lines.map(t=>`sku=${encodeURIComponent(t.o.sku)}&qty=${t.qty}&seller=${encodeURIComponent(t.o.seller||\"1\")}`).join(\"&\")+\"&sc=1\"}const cartBtn=(e,a)=>{const t=cartUrl(e);return t?`<a class=\"btn ${a?\"sm \":\"\"}cartbtn\" data-salida=\"carrito|${esc(e.sid)}\" h",
-   "1(f,v),!0,base(f,v),[{p:a,qty:1,o:f,lc:{total:price1(f,v)}}]),M=price1(f,v)-g.disc;g.promo&&(!c||M<c.v)&&(c={o:f,c:v,v:M,pay:g})}const r=promoQty(a),l=LISTA[e]||0,d=l?qtyHint(a,l,PREF[e]):\"\",m=f=>{const v=f.url||(f.lk&&ST[f.s].online&&ST[f.s].online.vtex?`https://${ST[f.s].online.vtex}/${f.lk}/p`:null);if(v)return`<a class=\"go\" data-salida=\"producto|${f.s}\" href=\"${esc(v)}\" target=\"_blank\" rel=\"noopener\">Ver en la tienda \\u2197</a>`;const g=goUrl(f.s,a);return g?`<a class=\"go sec\" data-salida=\"buscar|${f.s}\" href=\"${esc(g)}\" target=\"_blank\" rel=\"noopener\" title=\"Abre la b\\xFAsqueda de la tiend",
-   ",o:f,lc:{total:price1(f,v)}}]),M=price1(f,v)-g.disc;g.promo&&(!c||M<c.v)&&(c={o:f,c:v,v:M,pay:g})}const r=promoQty(a),l=LISTA[e]||0,d=l?qtyHint(a,l,PREF[e]):\"\",m=f=>{const v=f.url||(f.lk&&ST[f.s].online&&ST[f.s].online.vtex?`https://${ST[f.s].online.vtex}/${f.lk}/p`:null);if(v)return`<a class=\"go\" data-salida=\"producto|${f.s}\" href=\"${esc(v)}\" target=\"_blank\" rel=\"noopener\">Ver en la tienda \\u2197</a>`;const g=goUrl(f.s,a);return g?`<a class=\"go sec\" data-salida=\"buscar|${f.s}\" href=\"${esc(g)}\" target=\"_blank\" rel=\"noopener\" title=\"Abre la b\\xFAsqueda de la tienda; puede mostrar productos pare"
-  ],
-  "productos": [
-   "son()}).then(prepProducts).catch(e=>{throw PROD_P=null,fallaCarga(),e})),PROD_P}function fallaCarga(){const e=$(\"#view\");e&&e.querySelector(\".loading\")?(e.innerHTML=`<div class=\"wrap\"><section class=\"box empty\" role=\"alert\"><h1>No pudimos cargar los productos</h1>\n      <p>Puede ser la conexi\\xF3n. Revis\\xE1 que tengas internet y prob\\xE1 de nuevo.</p><button class=\"btn\" id=\"reint\">Reintentar</button></section></div>`,$(\"#reint\").onclick=()=>route()):toast(\"No pudimos cargar los productos. Revis\\xE1 tu conexi\\xF3n.\")}function ensureLinks(){return LINKS_P||(LINKS_P=loadProducts().then(()=>fetch",
-   "imos cargar los productos</h1>\n      <p>Puede ser la conexi\\xF3n. Revis\\xE1 que tengas internet y prob\\xE1 de nuevo.</p><button class=\"btn\" id=\"reint\">Reintentar</button></section></div>`,$(\"#reint\").onclick=()=>route()):toast(\"No pudimos cargar los productos. Revis\\xE1 tu conexi\\xF3n.\")}function ensureLinks(){return LINKS_P||(LINKS_P=loadProducts().then(()=>fetch(DIR()+\"links.json\")).then(e=>e.ok?e.json():{}).catch(()=>({})).then(e=>{for(const[a,t]of Object.entries(e)){const n=BY[a];if(n)for(const s of n.offers)t[s.s]&&Object.assign(s,t[s.s])}LINKS_DONE=!0})),LINKS_P}let AVISO=\"\";function avi",
-   "       <div class=\"pbtns\"><button class=\"linkbtn agl\" data-agendar=\"${i.id}\">\\u{1F4C5} Agendar</button> ${basesBtns(i,!0)}</div></div></div>`,o=i=>{const c=(CFG.logos||{})[i.id];return`<a class=\"stile\" href=\"#buscar\" data-tienda=\"${i.id}\" title=\"Ver productos de ${esc(i.name)}\">${c?`<img src=\"${esc(c)}\" alt=\"${esc(i.name)}\" loading=\"lazy\">`:`<span class=\"stn\" style=\"color:${esc(i.color||\"var(--ink)\")}\">${esc(i.name)}</span>`}</a>`};$(\"#view\").innerHTML=`\n  <section class=\"hero2\"><div class=\"wrap\">\n    <h1>Encontr\\xE1 los mejores precios <span class=\"l2\">en un solo lugar</span></h1>\n    <p>Busc",
-   "},{enableHighAccuracy:!1,timeout:8e3,maximumAge:6e5})}function vNosotros(){setTab(\"nosotros\");const e=enAMBA()?\"CABA y el Gran Buenos Aires\":provNombre(PROV),a=[[\"\\xBFEs gratis?\",\"S\\xED. No cobramos nada, no hace falta crear una cuenta y no vendemos productos: te mostramos d\\xF3nde conviene y el bot\\xF3n \\xABVer\\xBB te lleva a la tienda de cada comercio.\"+(aporteUrl()?\" Se sostiene con aportes voluntarios de quienes la usan.\":\"\")],[\"\\xBFPor qu\\xE9 el precio de mi sucursal es distinto?\",\"Mostramos el precio m\\xE1s com\\xFAn entre las sucursales de cada cadena en tu provincia. Algunas sucursales "
-  ],
-  "catalog": [],
-  "buscar(": [
-   "\"tu ubicaci\\xF3n actual\",km:+$(\"#ukm\").value,gps:!0})},s=>{$(\"#umsg\").innerHTML=`${esc(geoError(s))} <button type=\"button\" class=\"linkbtn\" data-marcarmapa>Marcarla en el mapa</button>`})},$(\"#usave\").onclick=()=>{const s=$(\"#uzona\").value.trim(),o=e.buscar(s);if(!o){if(UBIC&&!s){UBIC.km=+$(\"#ukm\").value,n(UBIC);return}$(\"#umsg\").textContent=s?`\\xAB${s}\\xBB no es una localidad de ${provNombre(PROV)||\"tu provincia\"} con comercios cargados. Elegila de la lista.`:\"Eleg\\xED tu barrio o us\\xE1 tu ubicaci\\xF3n actual.\";return}n({...e.centro(o),label:o,km:+$(\"#ukm\").value})}}const CANASTA=[\"leche ente",
-   "e,a,t){if(BUSC.ok&&READY)return buscarFondo(e,a,t);if(!D.products)return null;if(!window.Motor)return motorLocal().then(t,()=>{}),null;MOTOR_N!==D.products.length&&(Motor.indexar(D.products),MOTOR_N=D.products.length);const n=Motor.partir(e),s=Motor.buscar(n,a),o=n[n.length-1]||\"\";return{...s,comp:o?Motor.completar(o,n.slice(0,-1)).map(i=>[...n.slice(0,-1),i].join(\" \")):[],aprox:[],tam:null}}const MARCA_PROPIA=/^(carrefour|cuisine ?& ?co|dia\\b|great value|coto\\b|check\\b|best choice|jumbo\\b|vea\\b|disco\\b)/;function results(){let e=null,a=null;if(S.qfix=\"\",S.qaprox=[],S.qtam=null,nrm(S.q).trim()",
-   "L=`\\u2713 Listo: ${Object.keys(CERCA||{}).length} comercios a menos de 3 km.`},o=>{$(\"#wmsg\").textContent=geoError(o)+\" Tambi\\xE9n pod\\xE9s escribir tu barrio o localidad.\"})},$(\"#wnext\").onclick=()=>{const o=$(\"#wzona\").value.trim();if(o){const i=t.buscar(o);if(!i){$(\"#wmsg\").textContent=`\\xAB${o}\\xBB no es una localidad de ${provNombre(PROV)||\"tu provincia\"} con comercios cargados. Elegila de la lista o dejalo vac\\xEDo.`;return}s({...t.centro(i),label:i,km:3})}wizard(3)}}else{const t=CERCA?Object.keys(CERCA):[],n=[...D.stores].sort((s,o)=>t.includes(o.id)-t.includes(s.id)||s.name.localeCompa"
-  ],
-  "promos.json": [
-   "AR-C\"||UBIC?Promise.all([loadSuc(),fetch(DIR()+\"meta.json\").then(o=>o.ok?o.json():null).catch(()=>null)]).then(([,o])=>o):fetch(DIR()+\"meta.json\").then(o=>o.ok?o.json():null).catch(()=>null),[a,t,n]=await Promise.all([e,fetch(PROV?`data/p/${PCARP()}/promos.json`:\"data/promos.json\").then(o=>o.ok?o.json():Promise.reject()).catch(()=>fetch(\"data/promos.json\").then(o=>o.json())).catch(()=>null),fetch(\"config.json\").then(o=>o.json()).catch(()=>({}))]);if(P=t&&Array.isArray(t.promos)?t:{promos:[],medios:[],formas_pago:{},sinDatos:!0},CFG=n||{},aporteListo(),a)calcFuera(a.stores),a.stores=a.stores.fi",
-   ".all([loadSuc(),fetch(DIR()+\"meta.json\").then(o=>o.ok?o.json():null).catch(()=>null)]).then(([,o])=>o):fetch(DIR()+\"meta.json\").then(o=>o.ok?o.json():null).catch(()=>null),[a,t,n]=await Promise.all([e,fetch(PROV?`data/p/${PCARP()}/promos.json`:\"data/promos.json\").then(o=>o.ok?o.json():Promise.reject()).catch(()=>fetch(\"data/promos.json\").then(o=>o.json())).catch(()=>null),fetch(\"config.json\").then(o=>o.json()).catch(()=>({}))]);if(P=t&&Array.isArray(t.promos)?t:{promos:[],medios:[],formas_pago:{},sinDatos:!0},CFG=n||{},aporteListo(),a)calcFuera(a.stores),a.stores=a.stores.filter(o=>!FUERA.has(",
-   ")=>null)]).then(([,o])=>o):fetch(DIR()+\"meta.json\").then(o=>o.ok?o.json():null).catch(()=>null),[a,t,n]=await Promise.all([e,fetch(PROV?`data/p/${PCARP()}/promos.json`:\"data/promos.json\").then(o=>o.ok?o.json():Promise.reject()).catch(()=>fetch(\"data/promos.json\").then(o=>o.json())).catch(()=>null),fetch(\"config.json\").then(o=>o.json()).catch(()=>({}))]);if(P=t&&Array.isArray(t.promos)?t:{promos:[],medios:[],formas_pago:{},sinDatos:!0},CFG=n||{},aporteListo(),a)calcFuera(a.stores),a.stores=a.stores.filter(o=>!FUERA.has(o.id)),D={...a,products:[]},loadProducts().catch(()=>{}),loadTop();else{cons"
-  ],
-  "precio": [
-   ") no se (acumula|combina|suma)/),n=t&&e.stores.find(s=>ST[s]&&sinTilde(ST[s].name)===t[1].trim());return n?`${ST[n].name}: no \\xB7 los dem\\xE1s: no informado`:\"\"},ACUM={si:[\"si\",\"check\",\"Se acumula\",\"con las ofertas del s\\xFAper (2x1, 2.\\xAA unidad, precios rebajados): el descuento se aplica sobre el precio ya rebajado.\"],no:[\"no\",\"x\",\"No se acumula\",\"con otras promociones: si el producto ya tiene una oferta del s\\xFAper, el descuento del banco o billetera no se suma.\"],banco:[\"ban\",\"info\",\"Se suma a otros descuentos bancarios\",\"pero no aclara si tambi\\xE9n se suma a las ofertas del propio s\\x",
-   "s=>ST[s]&&sinTilde(ST[s].name)===t[1].trim());return n?`${ST[n].name}: no \\xB7 los dem\\xE1s: no informado`:\"\"},ACUM={si:[\"si\",\"check\",\"Se acumula\",\"con las ofertas del s\\xFAper (2x1, 2.\\xAA unidad, precios rebajados): el descuento se aplica sobre el precio ya rebajado.\"],no:[\"no\",\"x\",\"No se acumula\",\"con otras promociones: si el producto ya tiene una oferta del s\\xFAper, el descuento del banco o billetera no se suma.\"],banco:[\"ban\",\"info\",\"Se suma a otros descuentos bancarios\",\"pero no aclara si tambi\\xE9n se suma a las ofertas del propio s\\xFAper.\"],\"?\":[\"nd\",\"circle-help\",\"Acumulaci\\xF3n no ",
-   "img src=\"${esc(c)}\" alt=\"${esc(i.name)}\" loading=\"lazy\">`:`<span class=\"stn\" style=\"color:${esc(i.color||\"var(--ink)\")}\">${esc(i.name)}</span>`}</a>`};$(\"#view\").innerHTML=`\n  <section class=\"hero2\"><div class=\"wrap\">\n    <h1>Encontr\\xE1 los mejores precios <span class=\"l2\">en un solo lugar</span></h1>\n    <p>Busc\\xE1, compar\\xE1 y ahorr\\xE1</p>\n  </div></section>\n  <div class=\"wrap\">\n    <nav class=\"atajos\" aria-label=\"Accesos r\\xE1pidos\">\n      <a href=\"#conviene\">${ic(\"chart-column\")}<span><b>\\xBFD\\xF3nde conviene?</b><small>Tu compra completa, m\\xE1s barata</small></span></a>\n      <a href",
-   "\">Mapa: <a href=\"https://openfreemap.org\" target=\"_blank\" rel=\"noopener\">OpenFreeMap</a> \\xB7 \\xA9 colaboradores de <a href=\"https://www.openstreetmap.org/copyright\" target=\"_blank\" rel=\"noopener\">OpenStreetMap</a>. Ubicaciones de la base oficial de precios; algunas son aproximadas.</p>\n  </section></div>`;let a;try{[a]=await Promise.all([cargarLeaflet(),loadSuc(),Object.keys(LISTA).length?loadProducts():null])}catch{$(\"#mapa\").innerHTML='<div class=\"empty\">No se pudo cargar el mapa. Revis\\xE1 tu conexi\\xF3n.</div>';return}if(!$(\"#mapa\"))return;const t=itemsOf(LISTA),n={};if(t.length)for(const"
-  ],
-  "online": [
-   "toLocaleString(\"es-AR\"),DIAS=[\"Domingo\",\"Lunes\",\"Martes\",\"Mi\\xE9rcoles\",\"Jueves\",\"Viernes\",\"S\\xE1bado\"],DCORTO=[\"Dom\",\"Lun\",\"Mar\",\"Mi\\xE9\",\"Jue\",\"Vie\",\"S\\xE1b\"],HOY=new Date().getDay(),UNIT={kg:\"kg\",l:\"litro\",un:\"unidad\"},CANAL={tienda:\"En el local\",online:\"Online\",ambos:\"En el local y online\"},TIPO_ST={mayorista:\"Mayorista\",app:\"App de delivery\"},GRUPOS=[[\"super\",\"Comercios\"],[\"mayorista\",\"Mayoristas\"],[\"app\",\"Apps de delivery\"]],grupos=()=>GRUPOS.map(([e,a])=>[a,D.stores.filter(t=>t.tipo===e)]).filter(e=>e[1].length),S={canal:\"ambos\",q:\"\",cat:\"\",stores:new Set,onlyPromo:!1,sort:\"relev\",lday:",
-   "o\",\"Lunes\",\"Martes\",\"Mi\\xE9rcoles\",\"Jueves\",\"Viernes\",\"S\\xE1bado\"],DCORTO=[\"Dom\",\"Lun\",\"Mar\",\"Mi\\xE9\",\"Jue\",\"Vie\",\"S\\xE1b\"],HOY=new Date().getDay(),UNIT={kg:\"kg\",l:\"litro\",un:\"unidad\"},CANAL={tienda:\"En el local\",online:\"Online\",ambos:\"En el local y online\"},TIPO_ST={mayorista:\"Mayorista\",app:\"App de delivery\"},GRUPOS=[[\"super\",\"Comercios\"],[\"mayorista\",\"Mayoristas\"],[\"app\",\"Apps de delivery\"]],grupos=()=>GRUPOS.map(([e,a])=>[a,D.stores.filter(t=>t.tipo===e)]).filter(e=>e[1].length),S={canal:\"ambos\",q:\"\",cat:\"\",stores:new Set,onlyPromo:!1,sort:\"relev\",lday:HOY,pday:HOY,pstore:\"\",pmine:!1,ptipo",
-   ";let READY=!1,PROD_P=null,LINKS_P=null,LINKS_DONE=!1,FUERA=new Set,META_STORES=[],FUERA_PEND=!1;const OBELISCO=[-34.6037,-58.3816],RADIO_CABA=45,RADIO_UBIC=50,LEJOS_SIN_DATOS=new Set([\"toledo\",\"unicoop\",\"comodin\",\"california\",\"marianomax\"]),VIRTUAL=/online|e-?commerce|virtual|dep[oó]sito|centro de dist|oficina|administraci/i,CABA_POLY=[[-58.531,-34.615],[-58.529,-34.651],[-58.461,-34.705],[-58.42,-34.668],[-58.392,-34.66],[-58.359,-34.647],[-58.335,-34.628],[-58.35,-34.58],[-58.368,-34.567],[-58.406,-34.548],[-58.462,-34.527],[-58.505,-34.546],[-58.531,-34.57]];function enCABA(e,a){let t=!1;fo",
-   "alim=[\"Electrodom\\xE9sticos\",\"Celulares y tecnolog\\xEDa\",\"Textil\"].some(a=>RUBRO_RX[a].test(nrm(e.name)))))),perUnit=(e,a)=>tamOK(e)?a/e.bq:null,unitTxt=(e,a)=>{const t=perUnit(e,a);return t?`${money(t)} por ${UNIT[e.bu]||e.bu}`:\"\"},base=(e,a)=>a===\"online\"?e.po:e.p,promoOf=(e,a)=>a===\"online\"?e.promoo:e.promo,chans=e=>[\"tienda\",\"online\"].filter(a=>base(e,a)&&(S.canal===\"ambos\"||S.canal===a)),allChans=e=>[\"tienda\",\"online\"].filter(a=>base(e,a)),bultoDe=(e,a)=>a===\"tienda\"&&e.bulto>1?e.bulto:0,usable=(e,a,t=1)=>base(e,a)&&!(bultoDe(e,a)>t);function price1(e,a){const t=promoOf(e,a);return t&&t.n"
-  ],
-  "sucursal": [
-   "olo_app?`<span class=\"go sec nolink${a?\" sm\":\"\"}\" title=\"Se compra desde la app de ${esc(ST[e].name)}\">\\u{1F4F1} Solo desde la app</span>`:`<a class=\"go sec${a?\" sm\":\"\"}\" href=\"#mapa\" data-close title=\"${esc(ST[e].name)} no vende online: mir\\xE1 sus sucursales cercanas\">\\u{1F3EC} Solo en sucursal \\xB7 Ver sucursales</a>`;function mapaUrl(e){const a=ST[e],t=SUC&&SUC[e];if(UBIC&&t&&t.length){let s=null;for(const o of t){const i=dist(UBIC.lat,UBIC.lon,o[0],o[1]);(!s||i<s.d)&&(s={d:i,b:o})}return`https://www.google.com/maps/dir/?api=1&origin=${UBIC.lat},${UBIC.lon}&destination=${s.b[0]},${s.b[1]}`",
-   "\" sm\":\"\"}\" title=\"Se compra desde la app de ${esc(ST[e].name)}\">\\u{1F4F1} Solo desde la app</span>`:`<a class=\"go sec${a?\" sm\":\"\"}\" href=\"#mapa\" data-close title=\"${esc(ST[e].name)} no vende online: mir\\xE1 sus sucursales cercanas\">\\u{1F3EC} Solo en sucursal \\xB7 Ver sucursales</a>`;function mapaUrl(e){const a=ST[e],t=SUC&&SUC[e];if(UBIC&&t&&t.length){let s=null;for(const o of t){const i=dist(UBIC.lat,UBIC.lon,o[0],o[1]);(!s||i<s.d)&&(s={d:i,b:o})}return`https://www.google.com/maps/dir/?api=1&origin=${UBIC.lat},${UBIC.lon}&destination=${s.b[0]},${s.b[1]}`}const n=UBIC&&UBIC.label&&!UBIC.gps&&!",
-   "Se compra desde la app de ${esc(ST[e].name)}\">\\u{1F4F1} Solo desde la app</span>`:`<a class=\"go sec${a?\" sm\":\"\"}\" href=\"#mapa\" data-close title=\"${esc(ST[e].name)} no vende online: mir\\xE1 sus sucursales cercanas\">\\u{1F3EC} Solo en sucursal \\xB7 Ver sucursales</a>`;function mapaUrl(e){const a=ST[e],t=SUC&&SUC[e];if(UBIC&&t&&t.length){let s=null;for(const o of t){const i=dist(UBIC.lat,UBIC.lon,o[0],o[1]);(!s||i<s.d)&&(s={d:i,b:o})}return`https://www.google.com/maps/dir/?api=1&origin=${UBIC.lat},${UBIC.lon}&destination=${s.b[0]},${s.b[1]}`}const n=UBIC&&UBIC.label&&!UBIC.gps&&!UBIC.mapa?\" \"+UBIC",
-   "?\" on\":\"\"}\" data-canal=\"${e}\">${a}</button>`).join(\"\")}</div>`;let UBIC=LS.get(PK(\"cs_ubic\"),null);UBIC&&!(isFinite(UBIC.lat)&&isFinite(UBIC.lon))&&(UBIC=null);let SUC=null;async function loadSuc(){if(!SUC){const[e,a]=await Promise.all([fetch(DIR()+\"sucursales.json\").then(n=>n.ok?n.json():{}).catch(()=>({})),fetch(\"data/sucursales_extra.json\").then(n=>n.ok?n.json():{}).catch(()=>({}))]),t=enAMBA()?[\"AR-C\",\"AR-B\"]:[PROV];for(const[n,s]of Object.entries(a))if(Array.isArray(s)&&!(e[n]||[]).length){const o=s.filter(i=>t.includes(i[4]));o.length&&(e[n]=o)}SUC=e}return SUC}function dist(e,a,t,n){con"
+  "zip": [
+   200,
+   null,
+   "bytes 0-336344426/336344427"
   ]
+ },
+ "https://datos.gob.ar/api/3/action/package_show?id=produccion-precios-claros---base-sepa": "TimeoutError('The read operation timed out')",
+ "Carrefour": {
+  "ean": [
+   200,
+   1,
+   "Galletitas clásicas Traviata x5 108 g",
+   3450.0
+  ],
+  "cats": [
+   200,
+   21,
+   [
+    "Test Category",
+    "Electro y tecnología",
+    "Hogar",
+    "Almacén",
+    "Desayuno y merienda",
+    "Bebidas",
+    "Lácteos y productos frescos",
+    "Carnes y pescados"
+   ]
+  ],
+  "search": [
+   206,
+   1
+  ]
+ },
+ "Jumbo": {
+  "ean": [
+   200,
+   1,
+   "Galletitas Traviata X540g",
+   3451.0
+  ],
+  "cats": [
+   200,
+   23,
+   [
+    "Almacén",
+    "Bebidas",
+    "Frutas y Verduras",
+    "Carnes",
+    "Pescados y Mariscos",
+    "Quesos y Fiambres",
+    "Lácteos",
+    "Congelados"
+   ]
+  ],
+  "search": [
+   206,
+   1
+  ]
+ },
+ "Vea": {
+  "ean": [
+   200,
+   1,
+   "Galletitas Traviata X540g",
+   3390.0
+  ],
+  "cats": [
+   200,
+   23,
+   [
+    "Almacén",
+    "Bebidas",
+    "Frutas y Verduras",
+    "Carnes",
+    "Pescados y Mariscos",
+    "Quesos y Fiambres",
+    "Lácteos",
+    "Congelados"
+   ]
+  ],
+  "search": [
+   206,
+   1
+  ]
+ },
+ "Disco": {
+  "ean": [
+   200,
+   1,
+   "Galletitas Traviata X540g",
+   3548.0
+  ],
+  "cats": [
+   200,
+   23,
+   [
+    "Almacén",
+    "Bebidas",
+    "Frutas y Verduras",
+    "Carnes",
+    "Pescados y Mariscos",
+    "Quesos y Fiambres",
+    "Lácteos",
+    "Congelados"
+   ]
+  ],
+  "search": [
+   206,
+   1
+  ]
+ },
+ "ChangoMâs": {
+  "ean": [
+   200,
+   1,
+   "Galletitas De Agua Traviata 540 G Pack 5u",
+   3549.0
+  ],
+  "cats": [
+   200,
+   19,
+   [
+    "Hogar",
+    "Indumentaria y Calzado",
+    "Mascotas",
+    "Limpieza",
+    "Panadería",
+    "Perfumería y Belleza",
+    "Bebés y Niños",
+    "Almacén"
+   ]
+  ],
+  "search": [
+   206,
+   1
+  ]
+ },
+ "Día": {
+  "ean": [
+   200,
+   1,
+   "Galletitas De Agua x 5 Traviata 540 Gr.",
+   2630.0
+  ],
+  "cats": [
+   200,
+   17,
+   [
+    "Almacén",
+    "Bebés y Niños",
+    "Mascotas",
+    "Desayuno y Merienda",
+    "Frescos",
+    "Bebidas",
+    "Congelados",
+    "Perfumería"
+   ]
+  ],
+  "search": [
+   206,
+   1
+  ]
+ },
+ "Hiper Libertad": {
+  "ean": "<HTTPError 403: 'Forbidden'>",
+  "cats": "<HTTPError 403: 'Forbidden'>",
+  "search": "<HTTPError 403: 'Forbidden'>"
+ },
+ "Makro": {
+  "ean": "<HTTPError 404: 'Not Found'>",
+  "cats": "<HTTPError 404: 'Not Found'>",
+  "search": "<HTTPError 404: 'Not Found'>"
+ },
+ "Toledo": {
+  "ean": [
+   200,
+   0
+  ],
+  "cats": [
+   200,
+   12,
+   [
+    "Hogar",
+    "Bebidas",
+    "Almacén",
+    "Fiambrería",
+    "Frescos",
+    "Congelados",
+    "Perfumeria",
+    "Limpieza"
+   ]
+  ],
+  "search": [
+   206,
+   1
+  ]
+ },
+ "Cooperativa Obrera": {
+  "ean": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')",
+  "cats": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')",
+  "search": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+ },
+ "La Anónima": {
+  "ean": "<HTTPError 403: 'Forbidden'>",
+  "cats": "<HTTPError 403: 'Forbidden'>",
+  "search": "<HTTPError 403: 'Forbidden'>"
+ },
+ "Coto": {
+  "ean": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')",
+  "cats": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')",
+  "search": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+ },
+ "Josimar": {
+  "ean": [
+   200,
+   0
+  ],
+  "cats": [
+   200,
+   14,
+   [
+    "Almacen",
+    "Bebidas",
+    "Perfumeria",
+    "Limpieza",
+    "Bazar y Mascotas",
+    "Carnicería",
+    "Fiambrería",
+    "Congelados"
+   ]
+  ],
+  "search": [
+   206,
+   1
+  ]
+ },
+ "Vital": {
+  "ean": "<HTTPError 404: 'Not Found'>",
+  "cats": "<HTTPError 404: 'Not Found'>",
+  "search": "<HTTPError 404: 'Not Found'>"
+ },
+ "Diarco": {
+  "ean": "<HTTPError 404: 'Not Found'>",
+  "cats": "<HTTPError 404: 'Not Found'>",
+  "search": "<HTTPError 404: 'Not Found'>"
+ },
+ "Maxiconsumo": {
+  "ean": "<HTTPError 404: 'Not Found'>",
+  "cats": "<HTTPError 404: 'Not Found'>",
+  "search": "<HTTPError 404: 'Not Found'>"
+ },
+ "Átomo": {
+  "ean": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')",
+  "cats": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')",
+  "search": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+ },
+ "El Abastecedor": {
+  "ean": "URLError(SSLCertVerificationError(1, \"[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify ",
+  "cats": "URLError(SSLCertVerificationError(1, \"[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify ",
+  "search": "URLError(SSLCertVerificationError(1, \"[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify "
  }
 }
