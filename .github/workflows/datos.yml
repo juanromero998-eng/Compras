@@ -8,6 +8,12 @@ on:
       fotos_max:
         description: "Cuántos productos procesar para fotos"
         default: "5000"
+      saltar_sepa:
+        description: "Saltear SEPA (solo para pruebas)"
+        default: "no"
+      online_max_cat:
+        description: "Límite de categorías por súper en precios online (0 = todas)"
+        default: "0"
 
 permissions:
   contents: write
@@ -37,8 +43,15 @@ jobs:
           python-version: "3.12"
       - run: pip install duckdb==1.4.2
       - name: SEPA (todas las sucursales)
+        if: ${{ github.event.inputs.saltar_sepa != 'si' }}
         run: python scripts/sepa.py
         continue-on-error: true
+      - name: Precios online de todo el catálogo (webs VTEX)
+        run: python scripts/online.py
+        continue-on-error: true
+        timeout-minutes: 40
+        env:
+          ONLINE_MAX_CAT: ${{ github.event.inputs.online_max_cat || '0' }}
       - name: Precios web de frescos
         run: python scripts/precios_frescos.py
         continue-on-error: true

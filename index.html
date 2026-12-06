@@ -993,7 +993,7 @@ async function openChart(e,n){
   $('gtit').textContent=n||'Producto';$('gsum').textContent='Cargando…';$('gdlg').classList.add('on');
   const series=[];let unidad='';
   if(e){const h=await histOf(e);const S=h&&(h.p[e]||h.p['0'+e]||h.p[String(e).replace(/^0+/,'')]);
-    if(S){const C=h.c||PR.cadenas||[];for(let c=0;c<C.length;c++){const pts=h.d.map((d,i)=>({d,v:S[i]&&S[i][c]||0})).filter(x=>x.v>0);if(pts.length)series.push({n:(String(e).startsWith('f:')?'web ':'prom. país ')+C[c],pts})}}
+    if(S){const C=h.c||PR.cadenas||[];for(let c=0;c<C.length;c++){const pts=h.d.map((d,i)=>({d,v:S[i]&&S[i][c]||0})).filter(x=>x.v>0);if(pts.length)series.push({n:(String(e).startsWith('f:')||/^web /.test(C[c])?'':'prom. país ')+(String(e).startsWith('f:')?'web ':'')+C[c],pts})}}
     if(String(e).startsWith('f:')&&FRM[e])unidad=FRM[e].u==='kg'?'/kg':''}
   const mine=pagos(e,n);if(mine.length)series.push({n:'lo que pagaste',pts:mine,mine:true});
   G={series,unidad};drawChart()}
@@ -1069,6 +1069,10 @@ $('px').addEventListener('click',()=>{$('pq').value='';psec=-1;renderP();$('pq')
 // link a la web de cada súper (búsqueda por código de barras)
 const WEB={'Carrefour':'www.carrefour.com.ar','Carrefour Maxi':'www.carrefour.com.ar','Jumbo':'www.jumbo.com.ar','Vea':'www.vea.com.ar','Disco':'www.disco.com.ar',
   'ChangoMâs':'www.masonline.com.ar','Día':'diaonline.supermercadosdia.com.ar','Toledo':'www.toledodigital.com.ar','Josimar':'www.josimar.com.ar'};
+const ONL={};
+const onlineOf=e=>{const k=String(e).slice(-2);if(!ONL[k])ONL[k]=fetch('data/online/'+k+'.json').then(r=>r.ok?r.json():null).catch(()=>null);
+  return ONL[k].then(j=>{if(!j)return[];const a=j.p[e]||j.p['0'+e]||j.p[String(e).replace(/^0+/,'')];if(!a)return[];
+    return a.map((x,i)=>x?{n:j.c[i],v:x[0],l:x[1],pr:x[2],u:x[3]?'https://'+(WEB[j.c[i]]||'')+'/'+x[3]+'/p':'',f:j.f}:null).filter(x=>x&&x.v>0).sort((a,b)=>a.v-b.v)})};
 const webUrl=(c,e)=>c==='Coto'?'https://www.cotodigital.com.ar/sitios/cdigi/browse?Ntt='+encodeURIComponent(e):WEB[c]?`https://${WEB[c]}/${encodeURIComponent(e)}?_q=${encodeURIComponent(e)}&map=ft`:'';
 let fq=1;
 function openFicha(e){if(!e)return;e=String(e);
@@ -1084,8 +1088,8 @@ function openFicha(e){if(!e)return;e=String(e);
   const fd=d=>{const [y,m,dd]=d.split('-');return dd+'/'+m+'/'+y.slice(2)};
   $('fbody').innerHTML=`<div class="fhd"><span class="th" data-img="${esc(e)}" data-ini="${esc(n.charAt(0))}">${esc(n.charAt(0))}</span><div><h3>${esc(n)}</h3><small>${esc(sec||'')}${F?'':' · código '+esc(e)}</small>
       <div data-tr="${esc(e)}" style="margin-top:4px"></div>
-      <button type="button" class="st" data-st-e="${esc(e)}" data-st-n="${esc(n)}" aria-label="Ver evolución del precio" style="margin-top:4px"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 15 L7 9 L11 12 L18 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M2 18 H18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button></div></div>
-    <div class="fsec" style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span>${F?'Precio en la web':'Precios por súper'}</span>${F?'':'<button type="button" class="zbtn"></button>'}</div>
+      <button type="button" class="st" data-st-e="${esc(e)}" data-st-n="${esc(n)}" aria-label="Ver evolución del precio" style="margin-top:4px" title="Ver evolución del precio"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 15 L7 9 L11 12 L18 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M2 18 H18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button></div></div>
+    <div class="fsec" style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span>${F?'Precio en la web':'En el súper (sucursales)'}</span>${F?'':'<button type="button" class="zbtn"></button>'}</div>
     ${filas||'<div style="color:var(--mute);padding:8px 0">Todavía no hay precios informados para este producto'+(PR.zona?' en '+esc(zonaNombre()):'')+'.</div>'}
     <div class="lnote" style="margin-top:8px">${F?'Precio publicado en la web de cada súper (puede tener ofertas online).':PR.zona?'Precio más frecuente en '+esc(zonaNombre())+' según Precios Claros (SEPA), '+esc(PR.fecha||'')+'. Puede variar según la sucursal.':'Promedio de todas las sucursales del país (SEPA), '+esc(PR.fecha||'')+'. Elegí tu zona para ver los de tu provincia.'}</div>
     ${mine.length?'<div class="fsec">Lo que pagaste</div>'+mine.map(x=>`<div style="display:flex;justify-content:space-between;padding:4px 0;font-size:14px"><span>${esc(fd(x.d))}${x.l?' · '+esc(x.l):''}</span><span class="num">${money(x.v)}</span></div>`).join(''):''}
@@ -1099,6 +1103,13 @@ function openFicha(e){if(!e)return;e=String(e);
     if(x){x.q=+(x.q+fq).toFixed(3)}else{x={id:'l'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),e,n,q:fq,s:F?0:(c?c[2]??8:8),done:false};if(uu==='kg')x.u='kg';L.push(x)}
     saveL();if(!$('v-lista').hidden)renderL();$('fdlg').classList.remove('on');toast('En tu lista: '+qtyTxt(x.q,x.u)+' · '+n.slice(0,30),null)};
   upd();renderZona();fillTrends($('fbody'));fillImgs($('fbody'));
+  if(!F){const box=document.createElement('div');box.id='fonl';$('fbody').querySelector('.fsec').before(box);
+    onlineOf(e).then(ol=>{if(!ol.length||!$('fonl'))return;
+      const fo=ol[0].f?ol[0].f.split('-').reverse().join('/'):'';
+      $('fonl').innerHTML='<div class="fsec">Comprando online <span style="font-weight:400">· hoy '+esc(fo)+'</span></div>'+ol.map((x,k)=>`<div class="frow${k===0&&ol.length>1?' best':''}"><div class="c">${esc(x.n)} <small>web</small>${k===0&&ol.length>1?' <small>· más barato</small>':''}</div><b class="num">${money(x.v)}</b>
+        <div class="x">${x.l?`<s style="color:var(--mute)">${money(x.l)}</s>`:''}${x.pr?`<span class="promo">${esc(x.pr)}</span>`:''}${x.u?`<a href="${esc(x.u)}" target="_blank" rel="noopener">Ver en la tienda ↗</a>`:''}</div></div>`).join('');
+      // links directos también en las filas de sucursales
+      for(const a of $('fbody').querySelectorAll('.frow a')){const row=a.closest('.frow'),cn=row.querySelector('.c').firstChild.textContent.trim(),m=ol.find(x=>x.n===cn||(cn==='Carrefour Maxi'&&x.n==='Carrefour'));if(m&&m.u)a.href=m.u}})}
   $('fdlg').classList.add('on');$('fdlg').firstElementChild.scrollTop=0}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-ficha]');if(!b)return;e.preventDefault();openFicha(b.dataset.ficha)});
 $('fcl').addEventListener('click',()=>$('fdlg').classList.remove('on'));

@@ -34,7 +34,7 @@ def _poda(fechas):
 
 
 def agregar(fecha, precios, cadenas=None):
-    """precios: {ean: [precio por cadena]} en el orden de `cadenas`. Reemplaza el día si ya estaba."""
+    """precios: {ean: [precio por cadena]} en el orden de `cadenas`. Reemplaza ese día solo para esas cadenas; las demás columnas se conservan."""
     cadenas = cadenas or VIEJAS
     os.makedirs(DIR, exist_ok=True)
     grupos = {}
@@ -43,7 +43,10 @@ def agregar(fecha, precios, cadenas=None):
     for n in range(100):
         h = _carga(n)
         viejas = [ALIAS.get(c, c) for c in h.get("c", VIEJAS)]
-        remap = [viejas.index(c) if c in viejas else -1 for c in cadenas]
+        # se suman columnas, nunca se pierden: así SEPA y precios web conviven en el mismo archivo
+        final = (viejas + [c for c in cadenas if c not in viejas]) if h["p"] else list(cadenas)
+        remap = [viejas.index(c) if c in viejas else -1 for c in final]
+        pos = [final.index(c) for c in cadenas]
         nuevos = grupos.get(n, {})
         fechas = sorted(set(h["d"]) | {fecha})
         viejo = {d: i for i, d in enumerate(h["d"])}
@@ -52,14 +55,15 @@ def agregar(fecha, precios, cadenas=None):
         for e in set(h["p"]) | set(nuevos):
             serie = []
             for d in keep:
-                if d == fecha:
-                    v = nuevos.get(e, 0)
-                else:
-                    i = viejo.get(d)
-                    a = h["p"][e][i] if i is not None and e in h["p"] else 0
-                    v = [a[j] if j >= 0 and j < len(a) else 0 for j in remap] if a else 0
+                i = viejo.get(d)
+                a = h["p"][e][i] if i is not None and e in h["p"] else 0
+                v = [a[j] if j >= 0 and j < len(a) else 0 for j in remap] if a else [0] * len(final)
+                if d == fecha:  # el día se reemplaza solo en las cadenas que trae esta carga
+                    nv = nuevos.get(e, 0) or [0] * len(cadenas)
+                    for k, j in enumerate(pos):
+                        v[j] = nv[k] if k < len(nv) else 0
                 serie.append(v if v and any(v) else 0)
             if any(serie):
                 p[e] = serie
         with open(f"{DIR}/{n:02d}.json", "w", encoding="utf-8") as f:
-            json.dump({"c": cadenas, "d": keep, "p": p}, f, separators=(",", ":"))
+            json.dump({"c": final, "d": keep, "p": p}, f, separators=(",", ":"))
