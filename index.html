@@ -1106,7 +1106,7 @@ function openFicha(e){if(!e)return;e=String(e);
   if(!F){const box=document.createElement('div');box.id='fonl';$('fbody').querySelector('.fsec').before(box);
     onlineOf(e).then(ol=>{if(!ol.length||!$('fonl'))return;
       const fo=ol[0].f?ol[0].f.split('-').reverse().join('/'):'';
-      $('fonl').innerHTML='<div class="fsec">Comprando online <span style="font-weight:400">· hoy '+esc(fo)+'</span></div>'+ol.map((x,k)=>`<div class="frow${k===0&&ol.length>1?' best':''}"><div class="c">${esc(x.n)} <small>web</small>${k===0&&ol.length>1?' <small>· más barato</small>':''}</div><b class="num">${money(x.v)}</b>
+      $('fonl').innerHTML='<div class="fsec">Comprando online <span style="font-weight:400">· al '+esc(fo)+'</span></div>'+ol.map((x,k)=>`<div class="frow${k===0&&ol.length>1?' best':''}"><div class="c">${esc(x.n)} <small>web</small>${k===0&&ol.length>1?' <small>· más barato</small>':''}</div><b class="num">${money(x.v)}</b>
         <div class="x">${x.l?`<s style="color:var(--mute)">${money(x.l)}</s>`:''}${x.pr?`<span class="promo">${esc(x.pr)}</span>`:''}${x.u?`<a href="${esc(x.u)}" target="_blank" rel="noopener">Ver en la tienda ↗</a>`:''}</div></div>`).join('');
       // links directos también en las filas de sucursales
       for(const a of $('fbody').querySelectorAll('.frow a')){const row=a.closest('.frow'),cn=row.querySelector('.c').firstChild.textContent.trim(),m=ol.find(x=>x.n===cn||(cn==='Carrefour Maxi'&&x.n==='Carrefour'));if(m&&m.u)a.href=m.u}})}

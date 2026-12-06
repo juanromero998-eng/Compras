@@ -176,7 +176,7 @@ def main():
             if not nom:
                 continue
             vs = sorted(todo[c][e]["v"] for c in cad if e in todo[c])
-            cat[e] = [nom, vs[len(vs) // 2], SECCIONES.index(seccion(nom + " " + x["m"]))]
+            cat[e] = [nom, vs[len(vs) // 2], seccion(nom + " " + x["m"])]
             nuevos += 1
         json.dump(cat, open(cp, "w"), ensure_ascii=False, separators=(",", ":"))
         print("catálogo: +", nuevos)
