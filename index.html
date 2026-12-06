@@ -81,7 +81,8 @@ label{display:block;font-size:13px;color:var(--mute);margin-bottom:4px}
 .found.on{display:block}.found b{display:block;font-size:16px}.found small{color:var(--mute)}
 .found button{min-height:32px;padding:0;color:var(--acc);font-size:13px;float:right}
 .ftrend{font-size:13px;margin:2px 0 4px;color:var(--mute);line-height:1.4}
-.ftrend b{font-weight:600}.ftrend .up{color:var(--acc)}.ftrend .dn{color:light-dark(#1f7a4a,#6fd39b)}
+.ftrend b{font-weight:600}
+.trs{font-size:12px;font-weight:600;color:var(--mute);white-space:nowrap}.trs.up{color:var(--acc)}.trs.dn{color:light-dark(#1f7a4a,#6fd39b)}.ftrend .up{color:var(--acc)}.ftrend .dn{color:light-dark(#1f7a4a,#6fd39b)}
 .fref{font-size:13px;color:var(--mute);margin-top:2px}.fref:empty{display:none}.fref b{font-size:16px;color:var(--ink)}
 .found .fref button.info{float:none;min-height:22px;margin-left:4px;padding:0;border:1.5px solid currentColor;border-radius:50%}
 .found .fref button{float:none;min-height:32px;margin-left:6px;padding:0 10px;border:1px solid var(--acc);border-radius:10px}
@@ -627,6 +628,12 @@ function trendCalc(h,e){
   const r1=period(ref);if(!r1)return null;
   const r2=(ref>0&&(D[last]-D[0])/864e5>=80)?period(0):null;
   return{r1,r2}}
+const TRC={};
+function trendShort(e){if(!e)return Promise.resolve('');
+  return TRC[e]||(TRC[e]=histOf(e).then(h=>{const T=trendCalc(h,e);if(!T)return'';const p=T.r1.v*100,[,m,d]=T.r1.desde.split('-');
+    const ab=Math.abs(p).toLocaleString('es-AR',{maximumFractionDigits:1});
+    return Math.abs(p)<.5?`<span class="trs">= estable desde ${d}/${m}</span>`:`<span class="trs ${p>0?'up':'dn'}">${p>0?'▲':'▼'} ${ab}% desde ${d}/${m}</span>`}))}
+function fillTrends(root){for(const el of root.querySelectorAll('[data-tr]')){const e=el.dataset.tr;el.removeAttribute('data-tr');trendShort(e).then(h=>{if(h)el.innerHTML=h})}}
 async function showTrend(code){
   const el=$('ftrend');el.hidden=true;
   const h=await histOf(code);if(ean!==code)return;
@@ -760,10 +767,11 @@ function renderRes(){
   box.innerHTML=`<div class="rhead"><span>${r.length?(r.length>=40?'Primeros 40 resultados':r.length+(r.length===1?' resultado':' resultados'))+' · scrolleá acá adentro':''}</span></div><div class="rbody">`+(r.length?r.map(([e,,n,s])=>{const it=L.find(x=>x.e===e),a=chainPrices(e);
       let pr='';if(a){const v=a.filter(x=>x>0);pr='desde <b class="num">'+money(Math.min(...v))+'</b> · '+v.length+(v.length===1?' cadena':' cadenas')}
       else{const c=catOf(e);pr=c&&c[1]>0?'ref. <span class="num">'+money(c[1])+'</span>':'sin precio de referencia'}
-      return `<div class="rr"><div class="n">${esc(n)}</div><div class="d"><span class="tag">${esc(S2[s]||'')}</span>${pr}</div>
+      return `<div class="rr"><div class="n">${esc(n)}</div><div class="d"><span class="tag">${esc(S2[s]||'')}</span>${pr} <span data-tr="${esc(e)}"></span></div>
         <button type="button" class="add${it?' in':''}" data-add="${esc(e)}" aria-label="Agregar ${esc(n)}">${it?'✓ '+fmt.format(it.q):'+'}</button></div>`}).join('')
     :'<div class="hint">No encontré productos'+(q?' con "'+esc(q)+'"':'')+'.</div>')
     +(q?`<button type="button" class="own" id="lown">+ Agregar "${esc(q)}" como producto propio</button>`:'')+'</div>';
+  fillTrends(box);
 }
 function addL(e,n,s){
   let it=e&&L.find(x=>x.e===e);
@@ -798,8 +806,9 @@ function renderL(){
   $('lmain').innerHTML=groups.map(g=>{const sub=g.items.reduce((a,it)=>a+priceOf(it,LC).v*it.q,0);
     return `<div class="lsec"><h3>${esc(g.s)} <span class="num">${money(sub)}</span></h3>${g.items.map(it=>{const P=priceOf(it,LC);
       return `<div class="li${it.done?' done':''}"><button type="button" class="ck" data-ck="${it.id}" aria-label="${it.done?'Sacar del changuito':'Al changuito'}"><i></i></button>
-        <div><div class="n">${esc(it.n)}</div><div class="d">${P.v?'<span class="num">'+money(P.v)+'</span> c/u · '+(['tu precio','última vez','referencia'].includes(P.src)?esc(P.src):'prom. '+esc(P.src))+' · ':''}<button type="button" data-pp="${it.id}">${it.p>0?'cambiar precio':'poner precio'}</button></div></div>
+        <div><div class="n">${esc(it.n)}</div>${it.e?`<div data-tr="${esc(it.e)}"></div>`:''}<div class="d">${P.v?'<span class="num">'+money(P.v)+'</span> c/u · '+(['tu precio','última vez','referencia'].includes(P.src)?esc(P.src):'prom. '+esc(P.src))+' · ':''}<button type="button" data-pp="${it.id}">${it.p>0?'cambiar precio':'poner precio'}</button></div></div>
         <div class="r"><b class="num">${P.v?money(P.v*it.q):'—'}</b><div class="qs"><button type="button" data-qm="${it.id}" aria-label="Menos">−</button><span class="num">${fmt.format(it.q)}</span><button type="button" data-qp="${it.id}" aria-label="Más">+</button></div></div></div>`}).join('')}</div>`}).join('');
+  fillTrends($('lmain'));
 }
 $('lsel').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;LC=b.dataset.c==='min'?'min':+b.dataset.c;try{localStorage.setItem(LCK,String(LC))}catch(e){}renderL()});
 // marcar = pasa al ticket con su precio; desmarcar = lo saca del ticket
