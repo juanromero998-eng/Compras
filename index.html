@@ -29,6 +29,9 @@ button{cursor:pointer;border:0;border-radius:12px;min-height:44px;padding:0 14px
 .top{position:sticky;top:0;z-index:5;background:var(--bg);color:var(--on);padding:18px max(5vw,16px) 14px}
 .wrap{max-width:560px;margin:0 auto}
 .top h1{margin:0;font-size:15px;font-weight:500;opacity:.85}
+.toprow{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.share{color:#fff;border:1.5px solid rgba(255,255,255,.7);border-radius:12px;min-height:40px;padding:0 12px;font-size:14px;font-weight:600;display:flex;align-items:center;gap:6px}
+.share svg{width:16px;height:16px}
 .tot{font-size:clamp(52px,16vw,88px);line-height:1;font-weight:700;margin:2px 0 4px}
 .meta{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;opacity:.9}
 .bud{margin-top:10px;height:8px;border-radius:8px;background:rgba(255,255,255,.25);overflow:hidden;display:none}
@@ -36,7 +39,7 @@ button{cursor:pointer;border:0;border-radius:12px;min-height:44px;padding:0 14px
 .bud.over i{background:#ffd23f}
 </style>
 <header class="top"><div class="wrap">
-  <h1>Total del carrito</h1>
+  <div class="toprow"><h1>Total del carrito</h1><button type="button" class="share" id="shareb" aria-label="Compartir la app"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>Compartir</button></div>
   <div class="tot num" id="tot">$ 0</div>
   <div class="meta"><span id="cnt">0 productos</span><span id="budtxt"></span><span id="sync"></span></div>
   <div class="bud" id="bud"><i id="budbar"></i></div>
@@ -323,6 +326,14 @@ function renderInf(){
     sv.innerHTML=g};
   if(infRO)infRO.disconnect();infRO=new ResizeObserver(draw);infRO.observe(sv);draw();
 }
+// ---- Compartir la app ----
+$('shareb').addEventListener('click',async()=>{
+  const url=location.origin+location.pathname.replace(/index\.html$/,'');
+  const data={title:'Total de compras',text:'Mirá esta app para sumar lo que comprás en el súper, ver precios por cadena y medir tu inflación:',url};
+  if(navigator.share){try{await navigator.share(data);return}catch(e){if(e&&e.name==='AbortError')return}}
+  try{await navigator.clipboard.writeText(url);toast('Link copiado: '+url,null)}
+  catch(e){toast('Copiá este link: '+url,null)}
+});
 $('closeb').addEventListener('click',()=>{
   if(!S.items.length){toast('El ticket está vacío',null);return}
   $('ctot').textContent=money(S.items.reduce((a,i)=>a+i.p*i.q,0));
