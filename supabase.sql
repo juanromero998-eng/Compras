@@ -34,3 +34,6 @@ create policy "propio" on public.compras_cerradas
 -- Permiso para que la app acceda a las tablas (necesario si el proyecto no expone tablas nuevas automáticamente).
 -- Solo usuarios con sesión (incluida la anónima); las políticas de arriba limitan a cada uno a lo suyo.
 grant select, insert, update, delete on public.compras_estado, public.compras_cerradas to authenticated;
+
+-- Lista de compras (módulo "Mi lista")
+alter table public.compras_estado add column if not exists lista jsonb;

@@ -37,12 +37,18 @@ button{cursor:pointer;border:0;border-radius:12px;min-height:44px;padding:0 14px
 .bud{margin-top:10px;height:8px;border-radius:8px;background:rgba(255,255,255,.25);overflow:hidden;display:none}
 .bud i{display:block;height:100%;background:#fff;width:0;transition:width .3s}
 .bud.over i{background:#ffd23f}
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin-top:12px;background:rgba(0,0,0,.18);border-radius:14px;padding:4px}
+.tabs button{min-height:40px;border-radius:10px;color:#fff;font-weight:600;font-size:15px;padding:0 6px;white-space:nowrap}
+.tabs button.on{background:#fff;color:var(--acc)}
+.view[hidden]{display:none}
+body:not([data-v=comprar]) .top{position:relative}
 </style>
 <header class="top"><div class="wrap">
   <div class="toprow"><h1>Total del carrito</h1><button type="button" class="share" id="shareb" aria-label="Compartir la app"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>Compartir</button></div>
   <div class="tot num" id="tot">$ 0</div>
   <div class="meta"><span id="cnt">0 productos</span><span id="budtxt"></span><span id="sync"></span></div>
   <div class="bud" id="bud"><i id="budbar"></i></div>
+  <nav class="tabs" role="tablist"><button type="button" role="tab" id="t-comprar" class="on">Comprar</button><button type="button" role="tab" id="t-lista">Mi lista</button><button type="button" role="tab" id="t-hist">Historial</button></nav>
 </div></header>
 
 <style>
@@ -85,6 +91,7 @@ label{display:block;font-size:13px;color:var(--mute);margin-bottom:4px}
 .found .falt .alt{float:none;min-height:34px;margin:4px 6px 0 0;padding:0 10px;border:1px solid var(--acc);border-radius:10px}
 </style>
 <main><div class="wrap">
+<div class="view" id="v-comprar">
 <form class="card" id="f" autocomplete="off">
   <input type="file" id="cam" accept="image/*" capture="environment" hidden>
   <button type="button" class="scan" id="scanb"><svg viewBox="0 0 26 20" fill="currentColor" aria-hidden="true"><rect x="0" y="0" width="2" height="20"/><rect x="4" y="0" width="1" height="20"/><rect x="7" y="0" width="3" height="20"/><rect x="12" y="0" width="1" height="20"/><rect x="15" y="0" width="2" height="20"/><rect x="19" y="0" width="1" height="20"/><rect x="22" y="0" width="1" height="20"/><rect x="24" y="0" width="2" height="20"/></svg><span id="scant">Escanear con la cámara</span></button>
@@ -155,6 +162,8 @@ label{display:block;font-size:13px;color:var(--mute);margin-bottom:4px}
 .dlg label{margin-top:10px}
 .dlg .big{font-size:30px;font-weight:700;margin:0 0 4px}
 </style>
+</div>
+<div class="view" id="v-hist" hidden>
 <section class="hist">
   <div class="hhead"><h2>Compras cerradas</h2><button type="button" class="xls" id="xlsb">Descargar Excel</button></div>
   <div class="mt num" id="hmes" style="font-family:Inter,sans-serif"></div>
@@ -186,6 +195,64 @@ label{display:block;font-size:13px;color:var(--mute);margin-bottom:4px}
   <p id="acctt">Tus compras se guardan en internet, asociadas a este celular.</p>
   <form id="acctf"><input class="in sm" type="email" id="accte" placeholder="tu@email.com" autocomplete="email" required><button id="acctb">Guardar con mi email</button></form>
 </section>
+</div>
+<div class="view" id="v-lista" hidden>
+<style>
+.lcard{background:var(--paper);color:var(--ink);border-radius:18px;padding:14px 16px;margin-top:4px;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.ltot{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.ltot b{font-size:clamp(34px,10vw,48px);line-height:1}.ltot span{font-size:14px;color:var(--mute)}
+.lsel{display:flex;gap:6px;overflow-x:auto;padding:8px 0 2px;scrollbar-width:none}.lsel::-webkit-scrollbar{display:none}
+.lsel button{flex:none;min-height:38px;border:1px solid var(--line);border-radius:12px;padding:2px 10px;font-size:13px;display:flex;flex-direction:column;align-items:flex-start;line-height:1.2;background:var(--paper)}
+.lsel button b{font-size:15px}.lsel button.on{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}.lsel button small{color:var(--mute);font-size:11px}
+.lsel button.cheap b{color:light-dark(#1f7a4a,#6fd39b)}
+.lnote{font-size:12px;color:var(--mute);margin-top:4px}
+.lsearch{position:sticky;top:0;z-index:4;background:var(--bg);padding:12px 0 8px;margin-top:6px}
+.lsearch .in{background:var(--paper);border-color:transparent}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-top:8px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;min-height:36px;border-radius:18px;padding:0 12px;font-size:14px;background:rgba(255,255,255,.18);color:var(--on);border:1px solid rgba(255,255,255,.45)}
+.chips button.on{background:var(--paper);color:var(--ink);border-color:var(--paper);font-weight:600}
+.res{background:var(--paper);color:var(--ink);border-radius:18px;padding:4px 14px;box-shadow:0 10px 30px rgba(0,0,0,.18);margin-bottom:14px}
+.rr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center;padding:9px 0;border-top:1px dashed var(--line)}
+.rr:first-child{border-top:0}
+.rr .n{font-weight:500;line-height:1.3}.rr .d{font-size:13px;color:var(--mute)}
+.rr .add{grid-row:1/3;grid-column:2;min-width:48px;min-height:44px;border-radius:12px;background:var(--acc);color:#fff;font-size:22px;font-weight:600;padding:0 10px}
+.rr .add.in{background:transparent;color:var(--acc);border:1.5px solid var(--acc);font-size:15px}
+.rr .tag{display:inline-block;font-size:11px;border:1px solid var(--line);border-radius:8px;padding:0 6px;margin-right:4px;color:var(--mute)}
+.res .hint{color:var(--mute);font-size:14px;padding:12px 0}
+.res .own{width:100%;min-height:44px;color:var(--acc);font-weight:600;border-top:1px dashed var(--line);border-radius:0}
+.lsec{background:var(--paper);color:var(--ink);border-radius:18px;padding:6px 14px 8px;margin-top:12px;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.lsec h3{margin:6px 0 2px;font-size:15px;display:flex;justify-content:space-between}.lsec h3 span{font-weight:500;color:var(--mute)}
+.li{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:0 8px;align-items:center;padding:8px 0;border-top:1px dashed var(--line)}
+.li .ck{width:40px;height:40px;padding:0;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.li .ck i{width:24px;height:24px;border-radius:50%;border:2px solid var(--line);display:block}
+.li.done .ck i{background:var(--acc);border-color:var(--acc);box-shadow:inset 0 0 0 4px var(--paper)}
+.li .n{font-weight:500;line-height:1.3}.li.done .n{text-decoration:line-through;color:var(--mute)}
+.li .d{font-size:13px;color:var(--mute)}.li .d button{min-height:28px;padding:0;color:var(--acc);font-size:13px;text-decoration:underline}
+.li .r{display:flex;flex-direction:column;align-items:flex-end;gap:2px}
+.li .r b{font-size:18px}
+.qs{display:flex;align-items:center;border:1px solid var(--line);border-radius:10px}
+.qs button{min-width:34px;min-height:34px;padding:0;font-size:18px;color:var(--acc)}.qs span{min-width:22px;text-align:center;font-size:15px}
+.lfoot{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.lfoot button{background:var(--paper);color:var(--ink);font-size:14px;box-shadow:0 4px 14px rgba(0,0,0,.15)}
+.lempty{color:var(--on);opacity:.9;padding:16px 2px;font-size:15px}
+</style>
+<div class="lcard">
+  <div class="ltot"><div><span>Total estimado de la lista</span><br><b class="num" id="ltot">$ 0</b></div><span id="lcount"></span></div>
+  <div class="lsel" id="lsel"></div>
+  <div class="lnote" id="lnote"></div>
+</div>
+<div class="lsearch">
+  <input class="in" type="search" id="lq" placeholder="Buscar producto o marca: leche, Serenísima, yerba…" autocomplete="off" enterkeyhint="search">
+  <div class="chips" id="lchips"></div>
+</div>
+<div class="res" id="lres" hidden></div>
+<div id="lmain"></div>
+<div class="lfoot">
+  <button type="button" id="lcopy">Copiar lista</button>
+  <button type="button" id="ldone">Quitar los marcados</button>
+  <button type="button" id="lclear">Vaciar lista</button>
+</div>
+</div>
 </div></main>
 
 <div class="dlg" id="cdlg"><div>
@@ -391,7 +458,7 @@ $('f').addEventListener('submit',e=>{
   const n=$('nm').value.trim();
   const it={p,q,n};
   if(ean){it.e=ean;M[ean]={n:n||(M[ean]&&M[ean].n)||'',p};saveM()}
-  S.items.unshift(it);
+  S.items.unshift(it);markFromTicket(it);
   $('pr').value='';$('qt').value='1';$('nm').value='';clearScan();
   render();
 });
@@ -405,7 +472,7 @@ $('undo').addEventListener('click',()=>{if(typeof undoData==='function')undoData
 
 $('list').addEventListener('click',e=>{
   const d=e.target.closest('[data-d]'),ed=e.target.closest('[data-e]');
-  if(d){const prev=S.items.slice();S.items.splice(+d.dataset.d,1);render();toast('Renglón borrado',prev)}
+  if(d){const prev=S.items.slice(),row=S.items[+d.dataset.d];S.items.splice(+d.dataset.d,1);if(row&&row.lid){const li=L.find(x=>x.id===row.lid);if(li){li.done=false;saveL()}}render();toast('Renglón borrado',prev)}
   if(ed){const k=+ed.dataset.e,it=S.items[k];
     ask('Unidades de '+(it.n||'este producto')+' (precio '+money(it.p)+')',fmt.format(it.q),v=>{const q=parse(v);if(q>0){it.q=q;render()}});}
 });
@@ -430,12 +497,12 @@ const MK='compras-productos-v1';           // lo que ya escaneaste: EAN -> nombr
 let M={};try{M=JSON.parse(localStorage.getItem(MK)||'{}')||{}}catch(e){}
 const saveM=()=>{try{localStorage.setItem(MK,JSON.stringify(M))}catch(e){}pushM()};
 let CAT={},ean='';
-fetch('data/catalogo.json').then(r=>r.ok?r.json():{}).then(j=>{CAT=j||{};CATN=Object.keys(CAT).length;rstat(RS)}).catch(()=>{rstat(RS)});
+fetch('data/catalogo.json').then(r=>r.ok?r.json():{}).then(j=>{CAT=j||{};CATN=Object.keys(CAT).length;rstat(RS);lidx=null;if(!$('v-lista').hidden){renderL();renderRes()}}).catch(()=>{rstat(RS)});
 // catálogo: { ean: [nombre, precio mediano en súper] } (SEPA vía sepita-comida_bebidas-dataset, 04/12/2026)
 const catOf=c=>CAT[c]||CAT['0'+c]||CAT[c.replace(/^0+/,'')]||null;
 // precios por cadena (SEPA vía sepita-comida_bebidas-dataset)
 let PR={cadenas:[],p:{}};
-fetch('data/precios.json').then(r=>r.ok?r.json():null).then(j=>{if(j&&j.p)PR=j}).catch(()=>{});
+fetch('data/precios.json').then(r=>r.ok?r.json():null).then(j=>{if(j&&j.p){PR=j;if(!$('v-lista').hidden)renderL()}}).catch(()=>{});
 const preciosOf=c=>{const a=PR.p[c]||PR.p['0'+c]||PR.p[c.replace(/^0+/,'')];if(!a)return[];
   return a.map((v,i)=>({n:PR.cadenas[i],v})).filter(x=>x.v>0).sort((x,y)=>x.v-y.v)};
 const lookup=c=>(M[c]&&M[c].n)||(catOf(c)||[])[0]||'';
@@ -558,6 +625,121 @@ $('cam').addEventListener('change',async()=>{
   $('scant').textContent='Escanear código de barras';
 });
 
+// ---- Pestañas ----
+const VIEWS=['comprar','lista','hist'];
+function showView(v){if(!VIEWS.includes(v))v='comprar';
+  for(const x of VIEWS){$('v-'+x).hidden=x!==v;$('t-'+x).classList.toggle('on',x===v);$('t-'+x).setAttribute('aria-selected',x===v)}
+  document.body.dataset.v=v;try{localStorage.setItem('compras-vista',v)}catch(e){}
+  if(v==='lista')renderL();window.scrollTo(0,0)}
+for(const x of VIEWS)$('t-'+x).addEventListener('click',()=>showView(x));
+
+// ---- Mi lista ----
+// L: [{id, e?, n, q, s (sección), p? (precio propio), done, lid? (renglón del ticket)}]
+const LK='compras-lista-v1',LCK='compras-lista-cadena';
+let L=[];try{L=JSON.parse(localStorage.getItem(LK)||'[]')||[]}catch(e){}
+let LC='min';try{LC=localStorage.getItem(LCK)||'min'}catch(e){}
+let pushL=()=>{};
+const saveL=()=>{try{localStorage.setItem(LK,JSON.stringify(L))}catch(e){}pushL();renderTabs()};
+const SECS=()=>PR.secciones||['Frescos','Almacén','Desayuno y snacks','Bebidas','Limpieza','Perfumería','Bebés','Mascotas','Otros'];
+const norm=t=>String(t||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+const chainPrices=e=>{if(!e)return null;const a=PR.p[e]||PR.p['0'+e]||PR.p[String(e).replace(/^0+/,'')];return a||null};
+// precio de un ítem según la cadena elegida: {v, src}
+function priceOf(it,cad){
+  if(it.p>0)return{v:it.p,src:'tu precio'};
+  const a=chainPrices(it.e);
+  if(a){const C=PR.cadenas;
+    if(cad==='min'){let bi=-1;a.forEach((v,i)=>{if(v>0&&(bi<0||v<a[bi]))bi=i});if(bi>=0)return{v:a[bi],src:C[bi]}}
+    else if(a[cad]>0)return{v:a[cad],src:C[cad]}}
+  if(it.e&&M[it.e]&&M[it.e].p)return{v:M[it.e].p,src:'última vez'};
+  const c=it.e&&catOf(it.e);if(c&&c[1]>0)return{v:c[1],src:'referencia'};
+  return{v:0,src:''}}
+function renderTabs(){const n=L.filter(x=>!x.done).length;$('t-lista').textContent='Mi lista'+(n?' ('+n+')':'')}
+let lsec=-1,lidx=null;
+function buildIdx(){if(lidx||!Object.keys(CAT).length)return lidx;lidx=[];
+  for(const e in CAT){const c=CAT[e];lidx.push([e,norm(c[0]),c[0],c[2]??8,chainPrices(e)?1:0])}return lidx}
+function search(q){
+  const toks=norm(q).split(' ').filter(Boolean),idx=buildIdx();if(!idx)return null;
+  const out=[];
+  for(const r of idx){if(lsec>=0&&r[3]!==lsec)continue;
+    if(toks.length&&!toks.every(t=>r[1].includes(t)))continue;
+    if(!toks.length&&!r[4]&&(lsec<4||lsec===8))continue;
+    out.push(r);if(out.length>600)break}
+  out.sort((a,b)=>b[4]-a[4]||a[2].length-b[2].length);
+  return out.slice(0,40)}
+function renderRes(){
+  const q=$('lq').value.trim(),box=$('lres');
+  if(!q&&lsec<0){box.hidden=true;return}
+  box.hidden=false;
+  const r=search(q);
+  if(!r){box.innerHTML='<div class="hint">Cargando productos…</div>';return}
+  const S2=SECS();
+  box.innerHTML=(r.length?r.map(([e,,n,s])=>{const it=L.find(x=>x.e===e),a=chainPrices(e);
+      let pr='';if(a){const v=a.filter(x=>x>0);pr='desde <b class="num">'+money(Math.min(...v))+'</b> · '+v.length+(v.length===1?' cadena':' cadenas')}
+      else{const c=catOf(e);pr=c&&c[1]>0?'ref. <span class="num">'+money(c[1])+'</span>':'sin precio de referencia'}
+      return `<div class="rr"><div class="n">${esc(n)}</div><div class="d"><span class="tag">${esc(S2[s]||'')}</span>${pr}</div>
+        <button type="button" class="add${it?' in':''}" data-add="${esc(e)}" aria-label="Agregar ${esc(n)}">${it?'✓ '+fmt.format(it.q):'+'}</button></div>`}).join('')
+    :'<div class="hint">No encontré productos'+(q?' con "'+esc(q)+'"':'')+'.</div>')
+    +(q?`<button type="button" class="own" id="lown">+ Agregar "${esc(q)}" como producto propio</button>`:'');
+}
+function addL(e,n,s){
+  let it=e&&L.find(x=>x.e===e);
+  if(it){it.q+=1}else{it={id:'l'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),e:e||'',n,q:1,s:s??8,done:false};L.push(it)}
+  saveL();renderL();renderRes();toast((it.q>1?'Ahora '+fmt.format(it.q)+' de ':'Agregado: ')+n.slice(0,40),null)}
+$('lres').addEventListener('click',e=>{
+  const b=e.target.closest('[data-add]');
+  if(b){const c=catOf(b.dataset.add)||['Producto',0,8];addL(b.dataset.add,c[0],c[2]);return}
+  if(e.target.id==='lown'){const n=$('lq').value.trim();if(n){addL('',n.charAt(0).toUpperCase()+n.slice(1),8);$('lq').value='';renderRes()}}
+});
+let lqT;$('lq').addEventListener('input',()=>{clearTimeout(lqT);lqT=setTimeout(renderRes,150)});
+function renderChips(){const S2=SECS();
+  $('lchips').innerHTML=['Todas',...S2].map((n,i)=>`<button type="button" data-s="${i-1}" class="${lsec===i-1?'on':''}">${esc(n)}</button>`).join('')}
+$('lchips').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;lsec=+b.dataset.s;renderChips();renderRes()});
+function totals(){const C=PR.cadenas||[],pend=L;
+  const sel=pend.reduce((a,it)=>a+priceOf(it,LC).v*it.q,0);
+  const per=C.map((n,i)=>{let t=0,k=0;for(const it of pend){if(it.p>0){t+=it.p*it.q;k++;continue}const a=chainPrices(it.e);if(a&&a[i]>0){t+=a[i]*it.q;k++}}return{n,i,t,k}}).filter(x=>x.k>0);
+  return{sel,per}}
+function renderL(){
+  renderTabs();renderChips();
+  const T=totals(),S2=SECS(),n=L.length;
+  $('ltot').textContent=money(T.sel);
+  $('lcount').textContent=n?(L.filter(x=>x.done).length+' de '+n+' en el changuito'):'';
+  const maxK=Math.max(0,...T.per.map(x=>x.k)),full=T.per.filter(x=>x.k===maxK).sort((a,b)=>a.t-b.t);
+  const cheapest=full.length?full[0].i:-1;
+  $('lsel').innerHTML=n?[`<button type="button" data-c="min" class="${LC==='min'?'on':''}"><small>Precio</small><b>Más barato</b></button>`,
+    ...T.per.sort((a,b)=>b.k-a.k||a.t-b.t).map(x=>`<button type="button" data-c="${x.i}" class="${String(LC)===String(x.i)?'on':''} ${x.i===cheapest&&full.length>1?'cheap':''}"><small>${esc(x.n)} · ${x.k}/${n}</small><b class="num">${money(x.t)}</b></button>`)].join(''):'';
+  $('lnote').textContent=n?'Precios promedio informados a SEPA el '+(PR.fecha||'')+'. "Más barato" toma, producto por producto, la cadena más barata. En cada cadena, x/'+n+' indica cuántos productos tienen precio ahí.':'Buscá productos o marcas y armá tu changuito antes de ir al súper.';
+  if(!n){$('lmain').innerHTML='<div class="lempty">Tu lista está vacía. Buscá arriba o elegí una sección.</div>';return}
+  const groups=S2.map((s,i)=>({s,i,items:L.filter(x=>(x.s??8)===i)})).filter(g=>g.items.length);
+  $('lmain').innerHTML=groups.map(g=>{const sub=g.items.reduce((a,it)=>a+priceOf(it,LC).v*it.q,0);
+    return `<div class="lsec"><h3>${esc(g.s)} <span class="num">${money(sub)}</span></h3>${g.items.map(it=>{const P=priceOf(it,LC);
+      return `<div class="li${it.done?' done':''}"><button type="button" class="ck" data-ck="${it.id}" aria-label="${it.done?'Sacar del changuito':'Al changuito'}"><i></i></button>
+        <div><div class="n">${esc(it.n)}</div><div class="d">${P.v?'<span class="num">'+money(P.v)+'</span> c/u · '+esc(P.src)+' · ':''}<button type="button" data-pp="${it.id}">${it.p>0?'cambiar precio':'poner precio'}</button></div></div>
+        <div class="r"><b class="num">${P.v?money(P.v*it.q):'—'}</b><div class="qs"><button type="button" data-qm="${it.id}" aria-label="Menos">−</button><span class="num">${fmt.format(it.q)}</span><button type="button" data-qp="${it.id}" aria-label="Más">+</button></div></div></div>`}).join('')}</div>`}).join('');
+}
+$('lsel').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;LC=b.dataset.c==='min'?'min':+b.dataset.c;try{localStorage.setItem(LCK,String(LC))}catch(e){}renderL()});
+// marcar = pasa al ticket con su precio; desmarcar = lo saca del ticket
+function toCart(it,on){
+  if(on){const P=priceOf(it,LC);const row={p:P.v,q:it.q,n:it.n,lid:it.id};if(it.e)row.e=it.e;S.items.unshift(row);it.done=true;
+    toast(P.v?'Al changuito: '+it.n.slice(0,30):'Al changuito. Poné el precio en el ticket',null)}
+  else{S.items=S.items.filter(r=>r.lid!==it.id);it.done=false}
+  saveL();render();renderL()}
+$('lmain').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const id=b.dataset.ck||b.dataset.qm||b.dataset.qp||b.dataset.pp,it=L.find(x=>x.id===id);if(!it)return;
+  if(b.dataset.ck){toCart(it,!it.done);return}
+  if(b.dataset.qp||b.dataset.qm){const d=b.dataset.qp?1:-1;
+    if(it.q+d<=0){const prev=L.slice();L=L.filter(x=>x!==it);if(it.done)S.items=S.items.filter(r=>r.lid!==it.id);saveL();render();renderL();toast('Quitado de la lista',()=>{L=prev;saveL();renderL()});return}
+    it.q+=d;const row=S.items.find(r=>r.lid===it.id);if(row){row.q=it.q;render()}saveL();renderL();return}
+  if(b.dataset.pp){const P=priceOf(it,LC);ask('Precio por unidad de '+it.n.slice(0,40),it.p>0?fmt.format(it.p):(P.v?fmt.format(P.v):''),v=>{const p=parse(v);it.p=p>0?p:0;const row=S.items.find(r=>r.lid===it.id);if(row&&it.p){row.p=it.p;render()}saveL();renderL()})}
+});
+$('lcopy').addEventListener('click',async()=>{if(!L.length){toast('La lista está vacía',null);return}const S2=SECS();
+  const txt=S2.map((s,i)=>{const g=L.filter(x=>(x.s??8)===i);return g.length?s+':\n'+g.map(it=>'- '+it.n+(it.q!==1?' x'+fmt.format(it.q):'')).join('\n'):''}).filter(Boolean).join('\n\n')+'\n\nTotal estimado: '+money(totals().sel);
+  try{await navigator.clipboard.writeText(txt);toast('Lista copiada',null)}catch(e){toast('No se pudo copiar',null)}});
+$('ldone').addEventListener('click',()=>{const prev=L.slice();const n=L.filter(x=>x.done).length;if(!n){toast('No hay productos marcados',null);return}L=L.filter(x=>!x.done);saveL();renderL();toast('Quitados '+n,()=>{L=prev;saveL();renderL()})});
+$('lclear').addEventListener('click',()=>{if(!L.length)return;const prev=L.slice();L=[];saveL();renderL();toast('Lista vaciada',()=>{L=prev;saveL();renderL()})});
+// si escaneás o cargás un producto que está en la lista, se marca solo
+function markFromTicket(row){if(!row.e)return;const it=L.find(x=>x.e===row.e&&!x.done);if(it){it.done=true;row.lid=it.id;saveL();toast('Tachado de tu lista: '+it.n.slice(0,30),null)}}
+renderTabs();
+try{showView(localStorage.getItem('compras-vista')||'comprar')}catch(e){showView('comprar')}
+
 render();
 
 // ---- Guardado en internet (Supabase) ----
@@ -598,6 +780,8 @@ render();
     const [e,cs]=await Promise.all([sb.from('compras_estado').select('*').maybeSingle(),sb.from('compras_cerradas').select('*')]);
     if(e.error||cs.error)throw e.error||cs.error;
     const re=e.data;
+    if(re&&re.lista&&Array.isArray(re.lista.items)){let lts=0;try{lts=+localStorage.getItem('compras-lista-ts')||0}catch(x){}
+      if(!L.length||(re.lista.ts||0)>=lts){L=re.lista.items;try{localStorage.setItem(LK,JSON.stringify(L))}catch(x){}}}
     if(re&&Array.isArray(re.items)&&(re.ts||0)>=(S.ts||0)){S={items:re.items.slice(),budget:+re.budget||0,ts:re.ts||0};sent.estado=JSON.stringify([S.items,S.budget,S.ts])}
     const rm=re&&re.productos||{};for(const k in rm)if(!M[k])M[k]=rm[k];
     sent.productos=JSON.stringify(rm);
@@ -607,12 +791,15 @@ render();
   pushS=()=>{clearTimeout(timer);timer=setTimeout(()=>{const j=JSON.stringify([S.items,S.budget,S.ts||0]);if(sent.estado===j)return;sent.estado=j;
     run('estado',()=>sb.from('compras_estado').upsert({user_id:uid,items:S.items,budget:S.budget,ts:S.ts||0,updated_at:new Date().toISOString()}))},700)};
   pushM=()=>{const j=JSON.stringify(M);if(sent.productos===j)return;sent.productos=j;run('estado',()=>sb.from('compras_estado').upsert({user_id:uid,productos:M}))};
+  let lT,listaOK=true;
+  pushL=()=>{try{localStorage.setItem('compras-lista-ts',String(Date.now()))}catch(x){}if(!listaOK)return;clearTimeout(lT);lT=setTimeout(()=>{
+    chain.lista=(chain.lista||Promise.resolve()).then(()=>sb.from('compras_estado').upsert({user_id:uid,lista:{ts:Date.now(),items:L}})).then(r=>{if(r&&r.error){listaOK=false;console.warn('lista: falta la columna en Supabase',r.error)}})},800)};
   pushH=()=>{const live=new Set();
     for(const c of H){if(!c.ts)c.ts=Date.now();const id=idOf(c),k='c:'+id;live.add(k);const j=JSON.stringify({d:c.d,l:c.l||'',items:c.items,ts:c.ts});
       if(sent[k]!==j){sent[k]=j;run(k,()=>sb.from('compras_cerradas').upsert({user_id:uid,id,d:c.d,l:c.l||'',items:c.items,ts:c.ts}))}}
     for(const k in sent)if(k.startsWith('c:')&&!live.has(k)){delete sent[k];run(k,()=>sb.from('compras_cerradas').delete().eq('id',k.slice(2)))}};
   try{localStorage.setItem(HK,JSON.stringify(H));localStorage.setItem(MK,JSON.stringify(M))}catch(e){}
-  render();pushS();pushM();pushH();ok();
+  render();renderL();pushS();pushM();pushH();if(L.length)pushL();ok();
 })();
 }
 </script>
