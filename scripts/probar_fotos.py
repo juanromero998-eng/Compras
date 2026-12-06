@@ -1,40 +1,39 @@
-import json, urllib.request
+import json, urllib.request, zipfile, io, collections, os, time
 UA = "Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 Chrome/126 Mobile Safari/537.36"
-def get(u, t=30):
-    with urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": UA, "Accept": "application/json"}), timeout=t) as r:
-        return r.status, r.read(400000).decode("utf-8", "replace")
+def get(u, t=60):
+    return urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": UA}), timeout=t)
 out = {}
-for u in ["https://datos.produccion.gob.ar/api/3/action/package_show?id=sepa-precios", "https://datos.gob.ar/api/3/action/package_show?id=produccion-precios-claros---base-sepa"]:
+res = json.load(get("https://datos.produccion.gob.ar/api/3/action/package_show?id=sepa-precios"))["result"]["resources"]
+last = max([x for x in res if (x.get("format") or "").upper() == "ZIP" or x["url"].endswith(".zip")], key=lambda x: x["last_modified"])
+out["recurso"] = [last["name"], last["last_modified"], last["url"]]
+t = time.time()
+with get(last["url"], 300) as r, open("/tmp/sepa.zip", "wb") as f:
+    while (c := r.read(1 << 20)): f.write(c)
+out["descarga_seg"] = round(time.time() - t); out["bytes"] = os.path.getsize("/tmp/sepa.zip")
+outer = zipfile.ZipFile("/tmp/sepa.zip")
+names = outer.namelist(); out["n_internos"] = len(names); out["internos_muestra"] = names[:5]
+banners = collections.Counter(); filas = 0; ejemplo = {}
+for n in names:
+    if not n.endswith(".zip"): continue
+    try: z = zipfile.ZipFile(io.BytesIO(outer.read(n)))
+    except Exception as e: continue
+    zn = z.namelist()
+    def head(name, k=3):
+        with z.open([x for x in zn if x.endswith(name)][0]) as f:
+            return [l.decode("utf-8", "replace").rstrip() for l in f.readlines()[:k]] 
     try:
-        st, b = get(u)
-        j = json.loads(b); res = j["result"]["resources"]
-        out[u] = {"status": st, "n": len(res), "ultimos": [(x.get("name"), x.get("last_modified"), x.get("url")) for x in sorted(res, key=lambda x: x.get("last_modified") or "")[-3:]]}
-        last = sorted(res, key=lambda x: x.get("last_modified") or "")[-1]["url"]
-        req = urllib.request.Request(last, headers={"User-Agent": UA, "Range": "bytes=0-1000"})
-        with urllib.request.urlopen(req, timeout=30) as r: out[u]["zip"] = [r.status, r.headers.get("content-length"), r.headers.get("content-range")]
+        com = head("comercio.csv", 3)
+        banners[com[1].split("|")[4] if len(com) > 1 and len(com[1].split("|")) > 4 else "?"] += 1
+        if not ejemplo:
+            ejemplo = {"archivos": zn, "comercio": com, "sucursales": head("sucursales.csv", 3), "productos": head("productos.csv", 3)}
+        with z.open([x for x in zn if x.endswith("productos.csv")][0]) as f:
+            filas += sum(1 for _ in f)
+        with z.open([x for x in zn if x.endswith("productos.csv")][0]) as f:
+            tail = f.read()[-400:].decode("utf-8", "replace")
+        ejemplo.setdefault("cola_productos", tail)
     except Exception as e:
-        out[u] = repr(e)[:200]
-chains = {"Carrefour": "www.carrefour.com.ar", "Jumbo": "www.jumbo.com.ar", "Vea": "www.vea.com.ar", "Disco": "www.disco.com.ar",
-          "ChangoMâs": "www.masonline.com.ar", "Día": "diaonline.supermercadosdia.com.ar", "Hiper Libertad": "www.hiperlibertad.com.ar",
-          "Makro": "www.makro.com.ar", "Toledo": "www.toledodigital.com.ar", "Cooperativa Obrera": "www.lacoopeencasa.coop",
-          "La Anónima": "www.laanonimaonline.com", "Coto": "www.cotodigital.com.ar", "Josimar": "www.josimar.com.ar", "Vital": "www.vital.com.ar",
-          "Diarco": "www.diarco.com.ar", "Maxiconsumo": "maxiconsumo.com", "Átomo": "atomoconviene.com", "El Abastecedor": "www.elabastecedor.com.ar"}
-for n, h in chains.items():
-    r = {}
-    try:
-        st, b = get(f"https://{h}/api/catalog_system/pub/products/search?fq=alternateIds_Ean:7790040144095", 20)
-        j = json.loads(b); r["ean"] = [st, len(j)] + ([j[0]["productName"], j[0]["items"][0]["sellers"][0]["commertialOffer"]["Price"]] if j else [])
-    except Exception as e:
-        r["ean"] = repr(e)[:90]
-    try:
-        st, b = get(f"https://{h}/api/catalog_system/pub/category/tree/1", 20)
-        j = json.loads(b); r["cats"] = [st, len(j), [c["name"] for c in j][:8]]
-    except Exception as e:
-        r["cats"] = repr(e)[:90]
-    try:
-        st, b = get(f"https://{h}/api/catalog_system/pub/products/search?_from=0&_to=0", 20)
-        r["search"] = [st, len(json.loads(b))]
-    except Exception as e:
-        r["search"] = repr(e)[:90]
-    out[n] = r
+        banners["error " + repr(e)[:40]] += 1
+out["filas_productos"] = filas
+out["banderas"] = banners.most_common(80)
+out["ejemplo"] = ejemplo
 json.dump(out, open("data/fotos/_debug.json", "w"), ensure_ascii=False, indent=1)

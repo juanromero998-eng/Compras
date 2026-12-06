@@ -12,6 +12,7 @@ concurrency:
 jobs:
   probar:
     runs-on: ubuntu-latest
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
       - run: python scripts/probar_fotos.py "${{ github.event.inputs.ean }}"
