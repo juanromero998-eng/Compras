@@ -243,6 +243,7 @@ label{display:block;font-size:13px;color:var(--mute);margin-bottom:4px}
 .qs button{min-width:34px;min-height:34px;padding:0;font-size:18px;color:var(--acc)}.qs span{min-width:22px;text-align:center;font-size:15px}
 .lfoot{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .lfoot button{background:var(--paper);color:var(--ink);font-size:14px;box-shadow:0 4px 14px rgba(0,0,0,.15)}
+.lfoot .main{background:var(--ink);color:var(--paper);font-weight:600}
 .lempty{color:var(--on);opacity:.9;padding:16px 2px;font-size:15px}
 </style>
 <div class="lcard">
@@ -261,6 +262,7 @@ label{display:block;font-size:13px;color:var(--mute);margin-bottom:4px}
 <div class="res" id="lres" hidden></div>
 <div id="lmain"></div>
 <div class="lfoot">
+  <button type="button" id="lshare" class="main">Compartir lista</button>
   <button type="button" id="lcopy">Copiar lista</button>
   <button type="button" id="ldone">Quitar los marcados</button>
   <button type="button" id="lclear">Vaciar lista</button>
@@ -268,6 +270,11 @@ label{display:block;font-size:13px;color:var(--mute);margin-bottom:4px}
 </div>
 </div></main>
 
+<div class="dlg" id="idlg"><div>
+  <p style="margin:0 0 4px;font-weight:600">Te compartieron una lista</p>
+  <p id="itxt" style="margin:0 0 8px;color:var(--mute);font-size:14px"></p>
+  <div class="b" style="flex-wrap:wrap"><button type="button" id="ino">Cancelar</button><button type="button" id="irep">Reemplazar mi lista</button><button type="button" class="ok" id="iadd">Sumar a mi lista</button></div>
+</div></div>
 <div class="dlg" id="cdlg"><div>
   <p style="margin:0">Cerrar esta compra</p>
   <div class="big num" id="ctot"></div>
@@ -766,6 +773,43 @@ $('lclear').addEventListener('click',()=>{if(!L.length)return;const prev=L.slice
 function markFromTicket(row){if(!row.e)return;const it=L.find(x=>x.e===row.e&&!x.done);if(it){it.done=true;row.lid=it.id;saveL();toast('Tachado de tu lista: '+it.n.slice(0,30),null)}}
 renderTabs();
 try{showView(localStorage.getItem('compras-vista')||'comprar')}catch(e){showView('comprar')}
+// ---- Compartir lista por link ----
+// El link lleva la lista adentro (#lista=...): [ean, cantidad, nombre, sección, precio propio]
+const b64u={enc:t=>btoa(String.fromCharCode(...new TextEncoder().encode(t))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''),
+  dec:t=>new TextDecoder().decode(Uint8Array.from(atob(t.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)))};
+function listaTexto(){const S2=SECS();
+  return S2.map((s,i)=>{const g=L.filter(x=>(x.s??8)===i);return g.length?s+':\n'+g.map(it=>'- '+it.n+(it.q!==1?' x'+fmt.format(it.q):'')).join('\n'):''}).filter(Boolean).join('\n\n')}
+$('lshare').addEventListener('click',async()=>{
+  if(!L.length){toast('La lista está vacía',null);return}
+  const data=L.map(it=>[it.e||'',it.q,String(it.n).slice(0,60),it.s??8,it.p>0?it.p:0]);
+  const url=location.origin+location.pathname.replace(/index\.html$/,'')+'#lista='+b64u.enc(JSON.stringify(data));
+  const text='Lista del súper ('+L.length+(L.length===1?' producto':' productos')+'):\n\n'+listaTexto()+'\n\nAbrila en Mis compras:';
+  if(navigator.share){try{await navigator.share({title:'Lista del súper',text,url});return}catch(e){if(e&&e.name==='AbortError')return}}
+  try{await navigator.clipboard.writeText(text+'\n'+url);toast('Link de la lista copiado. Pegalo en WhatsApp',null)}catch(e){toast('No se pudo copiar el link',null)}
+});
+let incoming=null;
+function checkIncoming(){
+  const m=location.hash.match(/^#lista=([A-Za-z0-9_-]+)/);if(!m)return;
+  try{const d=JSON.parse(b64u.dec(m[1]));if(!Array.isArray(d))throw 0;
+    incoming=d.filter(x=>Array.isArray(x)&&x[2]).map(([e,q,n,sec,p])=>({e:String(e||''),q:+q>0?+q:1,n:String(n),s:+sec>=0?+sec:8,p:+p>0?+p:0}))}
+  catch(e){toast('El link de la lista está incompleto',null);history.replaceState(null,'',location.pathname);return}
+  if(!incoming.length)return;
+  $('itxt').textContent=incoming.length+(incoming.length===1?' producto: ':' productos: ')+incoming.slice(0,6).map(x=>x.n).join(', ')+(incoming.length>6?'…':'');
+  $('idlg').classList.add('on')}
+function doImport(mode){
+  if(!incoming)return;
+  if(mode==='rep')L=[];
+  for(const x of incoming){const ex=x.e&&L.find(y=>y.e===x.e&&!y.done);
+    if(ex){ex.q+=x.q;if(x.p&&!ex.p)ex.p=x.p}
+    else L.push({id:'l'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),e:x.e,n:x.n,q:x.q,s:x.s,p:x.p,done:false})}
+  const n=incoming.length;incoming=null;$('idlg').classList.remove('on');history.replaceState(null,'',location.pathname);
+  saveL();showView('lista');toast((mode==='rep'?'Lista reemplazada: ':'Sumados ')+n+(n===1?' producto':' productos'),null)}
+$('iadd').addEventListener('click',()=>doImport('add'));
+$('irep').addEventListener('click',()=>doImport('rep'));
+$('ino').addEventListener('click',()=>{incoming=null;$('idlg').classList.remove('on');history.replaceState(null,'',location.pathname)});
+window.addEventListener('hashchange',checkIncoming);
+checkIncoming();
+
 
 render();
 
