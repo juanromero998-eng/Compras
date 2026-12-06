@@ -21,6 +21,8 @@ jobs:
         with:
           python-version: "3.12"
       - run: python scripts/actualizar.py
+      - run: python scripts/precios_frescos.py
+        continue-on-error: true
       - name: Guardar cambios
         run: |
           if [ -z "$(git status --porcelain data/)" ]; then echo "Sin cambios"; exit 0; fi
