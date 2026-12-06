@@ -1,20 +1,28 @@
-import urllib.request,json,urllib.parse
-UA="Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 Chrome/126 Mobile Safari/537.36"
-def get(u,data=None,h=None):
-  with urllib.request.urlopen(urllib.request.Request(u,data=data,headers={"User-Agent":UA,**(h or {})}),timeout=25) as r:return r.read().decode()
-out={}
-for tienda in ["https://www.carrefour.com.ar","https://www.jumbo.com.ar"]:
-  for q in ["banana x kg","vacio x kg","palta","tomate x kg"]:
+"""Diagnóstico: cómo carga datos superbarato.com.ar (lee su HTML y sus scripts públicos)."""
+import json, re, urllib.request, urllib.parse
+UA = "Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 Chrome/126 Mobile Safari/537.36"
+def get(u):
+    with urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": UA}), timeout=30) as r:
+        return r.read().decode("utf-8", "replace"), r.headers.get("content-type", "")
+out = {}
+base = "https://superbarato.com.ar/"
+html, _ = get(base)
+out["html_len"] = len(html)
+srcs = re.findall(r'<script[^>]+src="([^"]+)"', html) + re.findall(r'<link[^>]+href="([^"]+\.(?:js|json|webmanifest))"', html)
+out["scripts"] = srcs
+out["inline_fetch"] = re.findall(r'fetch\([^)]{0,200}\)', html)[:30]
+hall = {}
+for s in srcs[:15]:
+    u = urllib.parse.urljoin(base, s)
     try:
-      j=json.loads(get(f"{tienda}/api/io/_v/api/intelligent-search/product_search/?count=3&query="+urllib.parse.quote(q)))
-      res=[]
-      for p in j.get("products",[])[:3]:
-        it=p["items"][0];so=it["sellers"][0]["commertialOffer"]
-        res.append({"n":p.get("productName"),"sku":it.get("itemId"),"mu":it.get("measurementUnit"),"um":it.get("unitMultiplier"),"price":so.get("Price"),"list":so.get("ListPrice"),"spot":so.get("spotPrice"),"avail":so.get("AvailableQuantity"),"link":p.get("link")})
-      out[tienda+" | "+q]=res
-    except Exception as e: out[tienda+" | "+q]=repr(e)[:150]
-try:
-  body=json.dumps({"query":'{products(search:"vacio",pageSize:3){items{name sku price_range{minimum_price{final_price{value}}} }}}'}).encode()
-  out["res"]=json.loads(get("https://www.res.com.ar/graphql",body,{"Content-Type":"application/json"}))
-except Exception as e: out["res"]=repr(e)[:200]
-json.dump(out,open("data/fotos/_debug.json","w"),ensure_ascii=False,indent=1)
+        js, ct = get(u)
+    except Exception as e:
+        hall[u] = repr(e)[:100]; continue
+    pats = set()
+    for rx in [r'fetch\(\s*[`\'"][^`\'"]{1,200}', r'[`\'"](?:/|https?://)[^`\'"\s]{2,160}\.(?:json|csv|gz|parquet|bin)[^`\'"]{0,60}[`\'"]',
+               r'[`\'"]/api/[^`\'"]{0,160}[`\'"]', r'https?://[a-z0-9.-]+\.(?:supabase\.co|workers\.dev|vercel\.app|r2\.dev|cloudfront\.net|amazonaws\.com|firebaseio\.com|googleapis\.com|netlify\.app|github\.io|jsdelivr\.net|pages\.dev)[^`\'"\s]{0,120}',
+               r'vtex[^`\'"\s]{0,80}', r'intelligent-search[^`\'"\s]{0,80}', r'alternateIds_Ean[^`\'"\s]{0,40}', r'sepa[^`\'"\s]{0,60}']:
+        pats.update(m[:220] for m in re.findall(rx, js, re.I))
+    hall[u] = {"len": len(js), "hallazgos": sorted(pats)[:80]}
+out["js"] = hall
+json.dump(out, open("data/fotos/_debug.json", "w"), ensure_ascii=False, indent=1)
