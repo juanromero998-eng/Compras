@@ -59,7 +59,7 @@ def main():
     except FileNotFoundError:
         cur = {"f": {}, "match": {}}
     for it in items:
-        if it["id"] in cur["f"]:
+        if it["id"] in cur["f"] or it.get("nofoto"):
             continue
         u, m = (res(it["q"]) if it["src"] == "res" else ("", ""))
         if not u:

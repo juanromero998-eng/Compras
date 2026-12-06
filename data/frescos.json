@@ -101,7 +101,8 @@
 "g": "Frutas",
 "u": "u",
 "src": "carrefour",
-"q": "Ananá x unidad"
+"q": "Ananá x unidad",
+"nofoto": true
 },
 {
 "id": "f:melon",
@@ -245,7 +246,8 @@
 "g": "Verduras",
 "u": "kg",
 "src": "carrefour",
-"q": "Calabaza cabutia x kg"
+"q": "Calabaza cabutia x kg",
+"nofoto": true
 },
 {
 "id": "f:berenjena",
@@ -301,7 +303,8 @@
 "g": "Verduras",
 "u": "u",
 "src": "carrefour",
-"q": "Brócoli x unidad"
+"q": "Brócoli x unidad",
+"nofoto": true
 },
 {
 "id": "f:coliflor",
@@ -581,7 +584,8 @@
 "g": "Carne vacuna",
 "u": "kg",
 "src": "res",
-"q": "Hamburguesa"
+"q": "Hamburguesa",
+"nofoto": true
 },
 {
 "id": "f:pollo-entero",
@@ -621,7 +625,8 @@
 "g": "Pollo",
 "u": "kg",
 "src": "carrefour",
-"q": "Alitas de pollo x kg"
+"q": "Alitas de pollo x kg",
+"nofoto": true
 },
 {
 "id": "f:milanesas-de-pollo",

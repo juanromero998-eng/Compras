@@ -94,14 +94,9 @@
 "f:salame": "https://carrefourar.vtexassets.com/arquivos/ids/372596-200-200/2508119000006_01.jpg?v=638303797380870000",
 "f:mortadela": "https://carrefourar.vtexassets.com/arquivos/ids/844738-200-200/2505247000007_E01.jpg?v=639110905964400000",
 "f:queso-rallado": "https://carrefourar.vtexassets.com/arquivos/ids/843372-200-200/2509719000007_02.jpg?v=639106697980830000",
-"f:anana": "https://carrefourar.vtexassets.com/arquivos/ids/823472-200-200/7798290581820_01.jpg?v=639083182069230000",
-"f:calabaza": "https://carrefourar.vtexassets.com/arquivos/ids/845140-200-200/7798425610036_02.jpg?v=639110999900900000",
 "f:morron-verde": "https://carrefourar.vtexassets.com/arquivos/ids/878913-200-200/2320047000008_02.jpg?v=639149888787430000",
 "f:choclo": "https://carrefourar.vtexassets.com/arquivos/ids/884472-200-200/2921024800002_02.jpg?v=639160062351970000",
-"f:brocoli": "https://carrefourar.vtexassets.com/arquivos/ids/797813-200-200/image-6b4552633905445d98564bc2cd5a20ea.jpg?v=639057406501300000",
-"f:hamburguesas-caseras": "https://www.res.com.ar/media/catalog/product/cache/d15d3fb10f2bb11629087378b0cf2c9d/a/a/aaaasc_3558edit.png",
 "f:pechuga-de-pollo": "https://www.res.com.ar/media/catalog/product/cache/d15d3fb10f2bb11629087378b0cf2c9d/m/i/milanesas-pollo.jpg",
-"f:alitas-de-pollo": "https://carrefourar.vtexassets.com/arquivos/ids/900725-200-200/7790150432440_E01.jpg?v=639191217675430000",
 "f:hamburguesas-de-pollo": "https://carrefourar.vtexassets.com/arquivos/ids/845048-200-200/7790070036117_E01.jpg?v=639110988033500000"
 },
 "match": {
@@ -199,14 +194,9 @@
 "f:salame": "Carrefour · Salame baston Cagnoli picado fino x kg.",
 "f:mortadela": "Carrefour · Mortadela bologna Lario x kg.",
 "f:queso-rallado": "Carrefour · Queso sardo rallado Trelau x kg",
-"f:anana": "Carrefour · Jugo natural Smudis de ananá bañaña y frutilla brick 1 lt",
-"f:calabaza": "Carrefour · Medallón vegano de calabaza Sabores de lo Natural 2 uni",
 "f:morron-verde": "Carrefour · Pimiento verde x kg.",
 "f:choclo": "Carrefour · Choclo con chala x unidad",
-"f:brocoli": "Carrefour · Piso Goma Eva Bebé Gimnasio x 6 Unidades 60x60x10 Rojo (PIS-016)",
-"f:hamburguesas-caseras": "RES · Combo Burger Con Fritas",
 "f:pechuga-de-pollo": "RES · Milanesas De Pechuga De Pollo",
-"f:alitas-de-pollo": "Carrefour · Saborizador gallina Alicante sobre x 4 uni",
 "f:hamburguesas-de-pollo": "Carrefour · Medallones de pollo Lucchetti en bolsa 280 g"
 }
 }
