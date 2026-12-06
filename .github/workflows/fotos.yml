@@ -1,0 +1,39 @@
+name: Buscar fotos
+
+on:
+  schedule:
+    - cron: "43 9 * * *"   # todos los días, 06:43 de Argentina
+  workflow_dispatch:
+    inputs:
+      max:
+        description: "Cuántos productos procesar"
+        default: "5000"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: datos
+  cancel-in-progress: false
+
+jobs:
+  fotos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python scripts/fotos.py
+        env:
+          FOTOS_MAX: ${{ github.event.inputs.max || '5000' }}
+      - name: Guardar cambios
+        run: |
+          if [ -z "$(git status --porcelain data/fotos)" ]; then echo "Sin cambios"; exit 0; fi
+          git config user.name "actualizador"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/fotos
+          git commit -m "Fotos de productos"
+          git pull --rebase
+          git push
