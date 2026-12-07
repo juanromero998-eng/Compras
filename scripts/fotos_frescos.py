@@ -46,7 +46,7 @@ def carrefour(q):
                     for im in it.get("images", []):
                         u = im.get("imageUrl", "")
                         if u.startswith("https://"):
-                            return re.sub(r"/ids/(\d+)(?:-\d+-\d+)?/", r"/ids/\1-200-200/", u, count=1), "Carrefour · " + p.get("productName", "")
+                            return re.sub(r"/ids/(\d+)(?:-\d+-\d+)?/", r"/ids/\1-300-auto/", u, count=1), "Carrefour · " + p.get("productName", "")
         except Exception as e:
             print("carrefour", qq, repr(e)[:80])
     return "", ""

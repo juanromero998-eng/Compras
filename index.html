@@ -756,7 +756,7 @@ function imgOf(e){if(e&&String(e).startsWith('f:')){const u=FF[e];return Promise
 function imgOff(e){
   const c=IMG[e];if(c&&(c.u||Date.now()-c.t<7*864e5))return Promise.resolve(c.u);   // sin foto: reintenta en una semana
   return IMGP[e]||(IMGP[e]=new Promise(ok=>{imgQ.push([e,ok]);imgPump()}))}
-function setImg(el,u){if(!u)return;const im=new Image();im.onload=()=>{el.style.backgroundImage='url("'+u.replace(/"/g,'')+'")';el.classList.add('ok');el.textContent=''};im.src=u}
+function setImg(el,u){if(!u)return;u=u.replace(/\/ids\/(\d+)-200-200\//,'/ids/$1-300-auto/');const im=new Image();im.onload=()=>{el.style.backgroundImage='url("'+u.replace(/"/g,'')+'")';el.classList.add('ok');el.textContent=''};im.src=u}
 const imgIO='IntersectionObserver' in window?new IntersectionObserver(ents=>{for(const en of ents)if(en.isIntersecting){imgIO.unobserve(en.target);imgOf(en.target.dataset.ean).then(u=>setImg(en.target,u))}},{rootMargin:'200px'}):null;
 function fillImgs(root){for(const el of root.querySelectorAll('[data-img]')){const e=el.dataset.img;if(!e){el.removeAttribute('data-img');continue}
   el.dataset.ean=e;if(imgIO)imgIO.observe(el);else imgOf(e).then(u=>setImg(el,u));el.removeAttribute('data-img')}}

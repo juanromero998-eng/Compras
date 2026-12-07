@@ -26,8 +26,8 @@ def get_json(url):
 
 
 def miniatura(url):
-    # .../arquivos/ids/123456/nombre.jpg  ->  .../arquivos/ids/123456-200-200/nombre.jpg
-    return re.sub(r"/ids/(\d+)(?:-\d+-\d+)?/", r"/ids/\1-200-200/", url, count=1)
+    # .../arquivos/ids/123456/nombre.jpg  ->  .../arquivos/ids/123456-300-auto/nombre.jpg
+    return re.sub(r"/ids/(\d+)(?:-\d+-\d+)?/", r"/ids/\1-300-auto/", url, count=1)
 
 
 def buscar(ean):

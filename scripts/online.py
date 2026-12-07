@@ -85,7 +85,7 @@ def promo_txt(of, precio, lista):
 
 
 def miniatura(url):
-    return re.sub(r"/ids/(\d+)(?:-\d+-\d+)?/", r"/ids/\1-200-200/", url or "", count=1)
+    return re.sub(r"/ids/(\d+)(?:-\d+-\d+)?/", r"/ids/\1-300-auto/", url or "", count=1)
 
 
 def bajar(nombre, base):
