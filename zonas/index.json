@@ -1,0 +1,332 @@
+[
+{
+"id": "AR-C",
+"n": "CABA",
+"suc": 1120,
+"cadenas": [
+"Carrefour",
+"Carrefour Maxi",
+"Coto",
+"Jumbo",
+"Vea",
+"Disco",
+"Día",
+"Farmacity",
+"ChangoMâs"
+],
+"productos": 58680
+},
+{
+"id": "AR-B",
+"n": "Buenos Aires",
+"suc": 874,
+"cadenas": [
+"Cooperativa Obrera",
+"La Anónima",
+"Carrefour",
+"Carrefour Maxi",
+"Coto",
+"ChangoMâs",
+"Vea",
+"Jumbo",
+"Disco",
+"Día",
+"Farmacity",
+"Unicoop",
+"Toledo"
+],
+"productos": 69945
+},
+{
+"id": "AR-X",
+"n": "Córdoba",
+"suc": 172,
+"cadenas": [
+"La Anónima",
+"Carrefour",
+"ChangoMâs",
+"Vea",
+"Disco",
+"Jumbo",
+"Día",
+"Farmacity",
+"Mariano Max",
+"Cooperativa Obrera"
+],
+"productos": 58381
+},
+{
+"id": "AR-E",
+"n": "Entre Ríos",
+"suc": 90,
+"cadenas": [
+"Carrefour Maxi",
+"Carrefour",
+"Coto",
+"La Agricola Regional Cooperativa Limitada",
+"Vea",
+"Día",
+"ChangoMâs",
+"Farmacity"
+],
+"productos": 54291
+},
+{
+"id": "AR-M",
+"n": "Mendoza",
+"suc": 71,
+"cadenas": [
+"Carrefour",
+"Carrefour Maxi",
+"Coto",
+"ChangoMâs",
+"Vea",
+"Jumbo"
+],
+"productos": 51418
+},
+{
+"id": "AR-R",
+"n": "Río Negro",
+"suc": 66,
+"cadenas": [
+"Cooperativa Obrera",
+"La Anónima",
+"Carrefour",
+"ChangoMâs",
+"Vea"
+],
+"productos": 44169
+},
+{
+"id": "AR-Q",
+"n": "Neuquén",
+"suc": 61,
+"cadenas": [
+"Cooperativa Obrera",
+"La Anónima",
+"Carrefour",
+"Coto",
+"ChangoMâs",
+"Jumbo",
+"Vea"
+],
+"productos": 50973
+},
+{
+"id": "AR-A",
+"n": "Salta",
+"suc": 51,
+"cadenas": [
+"La Anónima",
+"Carrefour Maxi",
+"Carrefour",
+"ChangoMâs",
+"Vea",
+"Jumbo",
+"Farmacity",
+"Día"
+],
+"productos": 45222
+},
+{
+"id": "AR-U",
+"n": "Chubut",
+"suc": 45,
+"cadenas": [
+"La Anónima",
+"Carrefour",
+"ChangoMâs",
+"Jumbo",
+"Vea",
+"Cooperativa Obrera"
+],
+"productos": 46927
+},
+{
+"id": "AR-S",
+"n": "Santa Fe",
+"suc": 40,
+"cadenas": [
+"La Anónima",
+"Carrefour",
+"Coto",
+"Jumbo",
+"Vea",
+"Disco",
+"Día",
+"ChangoMâs",
+"Cooperativa Obrera"
+],
+"productos": 56152
+},
+{
+"id": "AR-Z",
+"n": "Santa Cruz",
+"suc": 30,
+"cadenas": [
+"La Anónima",
+"Carrefour"
+],
+"productos": 22845
+},
+{
+"id": "AR-L",
+"n": "La Pampa",
+"suc": 25,
+"cadenas": [
+"Cooperativa Obrera",
+"La Anónima",
+"Carrefour",
+"ChangoMâs",
+"Farmacity"
+],
+"productos": 41064
+},
+{
+"id": "AR-W",
+"n": "Corrientes",
+"suc": 24,
+"cadenas": [
+"La Anónima",
+"Carrefour",
+"ChangoMâs",
+"Vea",
+"Día"
+],
+"productos": 47348
+},
+{
+"id": "AR-T",
+"n": "Tucumán",
+"suc": 23,
+"cadenas": [
+"La Anónima",
+"Carrefour",
+"ChangoMâs",
+"Jumbo",
+"Vea"
+],
+"productos": 44964
+},
+{
+"id": "AR-J",
+"n": "San Juan",
+"suc": 20,
+"cadenas": [
+"La Anónima",
+"Carrefour",
+"ChangoMâs",
+"Vea",
+"Día"
+],
+"productos": 40846
+},
+{
+"id": "AR-N",
+"n": "Misiones",
+"suc": 17,
+"cadenas": [
+"ChangoMâs",
+"Farmacity",
+"California",
+"La Anónima"
+],
+"productos": 35279
+},
+{
+"id": "AR-D",
+"n": "San Luis",
+"suc": 15,
+"cadenas": [
+"Carrefour",
+"ChangoMâs",
+"Vea",
+"Farmacity"
+],
+"productos": 43140
+},
+{
+"id": "AR-V",
+"n": "Tierra del Fuego",
+"suc": 14,
+"cadenas": [
+"La Anónima",
+"Carrefour"
+],
+"productos": 18863
+},
+{
+"id": "AR-H",
+"n": "Chaco",
+"suc": 13,
+"cadenas": [
+"La Anónima",
+"Carrefour",
+"Carrefour Maxi",
+"ChangoMâs",
+"Vea",
+"Farmacity"
+],
+"productos": 43061
+},
+{
+"id": "AR-G",
+"n": "Santiago del Estero",
+"suc": 11,
+"cadenas": [
+"Vea",
+"Farmacity",
+"ChangoMâs",
+"La Anónima"
+],
+"productos": 34918
+},
+{
+"id": "AR-Y",
+"n": "Jujuy",
+"suc": 11,
+"cadenas": [
+"Vea",
+"Farmacity",
+"ChangoMâs",
+"Comodín"
+],
+"productos": 33255
+},
+{
+"id": "AR-K",
+"n": "Catamarca",
+"suc": 8,
+"cadenas": [
+"Carrefour",
+"Carrefour Maxi",
+"Vea",
+"ChangoMâs"
+],
+"productos": 40040
+},
+{
+"id": "AR-F",
+"n": "La Rioja",
+"suc": 6,
+"cadenas": [
+"Carrefour",
+"Vea",
+"Farmacity",
+"ChangoMâs"
+],
+"productos": 36742
+},
+{
+"id": "AR-P",
+"n": "Formosa",
+"suc": 6,
+"cadenas": [
+"Carrefour",
+"ChangoMâs",
+"Farmacity"
+],
+"productos": 39458
+}
+]
